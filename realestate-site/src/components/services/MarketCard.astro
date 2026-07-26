@@ -1,0 +1,134 @@
+---
+/* Service 04 — the competitor map. Who gets named across the question set,
+   as a bar per name, with the client's own row set apart in the alert tone.
+   Competitors stay anonymised, same convention as ChatDemo. */
+
+interface Props {
+  flip?: boolean;
+}
+const { flip = false } = Astro.props;
+
+const rivals = [
+  { name: 'Competitor A', count: 9, width: 75 },
+  { name: 'Competitor B', count: 7, width: 58 },
+  { name: 'Competitor C', count: 4, width: 33 },
+  { name: 'You', count: 2, width: 17, you: true },
+];
+---
+
+<div class={`mock mock--dark ${flip ? 'mock--flip' : ''}`}>
+  <div class="mock__ghost" data-ghost></div>
+  <div class="mock__card" data-mock-card>
+    <div class="mock__head">
+      <span class="mock__title">Competitor map</span>
+      <span class="mock__chip">Illustrative</span>
+    </div>
+
+    <ul class="ma" role="list">
+      {
+        rivals.map((rival) => (
+          <li class={`ma__row ${rival.you ? 'ma__row--you' : ''}`} data-mock-row>
+            <span class="ma__name">{rival.name}</span>
+            <span class="ma__bar" aria-hidden="true">
+              <span class="ma__fill" data-fill style={`width:${rival.width}%`} />
+            </span>
+            <span class="ma__count">
+              <span data-count={rival.count}>{rival.count}</span> of 12
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="ma__foot">
+      Named across 12 buying questions &middot; <em>3 questions unclaimed by anyone</em>
+    </p>
+  </div>
+</div>
+
+<style>
+  .mock__ghost {
+    display: none;
+  }
+
+  .ma {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ma__row {
+    display: grid;
+    grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.62rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ma__row:last-child {
+    border-bottom: none;
+  }
+
+  .ma__name {
+    font-size: 0.9rem;
+    font-weight: 450;
+    letter-spacing: -0.01em;
+    color: var(--ink-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ma__row--you .ma__name {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .ma__bar {
+    height: 6px;
+    border-radius: var(--r-pill);
+    background: var(--paper-2);
+    overflow: hidden;
+  }
+
+  .ma__fill {
+    display: block;
+    height: 100%;
+    border-radius: var(--r-pill);
+    background: var(--accent);
+  }
+
+  /* The gap this card exists to show. */
+  .ma__row--you .ma__fill {
+    background: var(--alert);
+  }
+
+  .ma__count {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--ink-faint);
+    /* Tabular so "9 of 12" and "2 of 12" hold the same width while counting. */
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ma__row--you .ma__count {
+    color: var(--alert);
+  }
+
+  .ma__foot {
+    margin-top: 1.1rem;
+    font-size: 0.8rem;
+    font-weight: 450;
+    letter-spacing: -0.005em;
+    color: var(--ink-faint);
+  }
+
+  .ma__foot em {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--ink-dim);
+  }
+</style>

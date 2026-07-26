@@ -1,0 +1,139 @@
+---
+interface Props {
+  flip?: boolean;
+}
+const { flip = false } = Astro.props;
+
+const rows = [
+  { q: 'Best off-plan under AED 2M', named: false },
+  { q: 'Highest rental yields in Marina', named: true },
+  { q: 'Safest payment plans right now', named: false },
+  { q: 'Developers with proven handover', named: true },
+];
+---
+
+<div class={`mock mock--dark ${flip ? 'mock--flip' : ''}`}>
+  <div class="mock__ghost" data-ghost></div>
+  <div class="mock__card" data-mock-card>
+    <div class="mock__head">
+      <span class="mock__title">Answer coverage</span>
+      <span class="mock__chip">Illustrative</span>
+    </div>
+
+    <ul class="au" role="list">
+      {
+        rows.map((row) => (
+          <li class="au__row" data-mock-row>
+            <span class="au__q">{row.q}</span>
+            <span class={`au__pill ${row.named ? 'au__pill--ok' : 'au__pill--no'}`} data-pop>
+              {row.named ? 'Named' : 'Not named'}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="au__foot">
+      <div>
+        <span class="au__score"><span data-count="2">2</span> of 4</span>
+        <span class="au__cap">sample questions name you</span>
+      </div>
+      <span class="au__bar" aria-hidden="true"><span class="au__fill" data-fill></span></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* No blurred ghost in the light system — the element stays for the
+     motion script's querySelector but paints nothing. */
+  .mock__ghost {
+    display: none;
+  }
+
+  .au {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .au__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .au__q {
+    font-size: 0.92rem;
+    font-weight: 450;
+    letter-spacing: -0.01em;
+    color: var(--ink-dim);
+  }
+
+  .au__pill {
+    flex: none;
+    padding: 0.16rem 0.6rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    border-radius: var(--r-pill);
+    white-space: nowrap;
+  }
+
+  .au__pill--ok {
+    color: var(--good);
+    background: rgba(29, 138, 78, 0.1);
+  }
+
+  .au__pill--no {
+    color: var(--alert);
+    background: rgba(209, 59, 46, 0.09);
+  }
+
+  /* The light tints read as almost nothing against the dark surface. */
+  .mock--dark .au__pill--ok {
+    background: rgba(78, 215, 135, 0.16);
+  }
+
+  .mock--dark .au__pill--no {
+    background: rgba(255, 122, 102, 0.15);
+  }
+
+  .au__foot {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-top: 1.3rem;
+  }
+
+  .au__score {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  .au__cap {
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+    letter-spacing: -0.005em;
+  }
+
+  .au__bar {
+    flex: 1;
+    height: 6px;
+    border-radius: var(--r-pill);
+    background: var(--paper-2);
+    overflow: hidden;
+  }
+
+  .au__fill {
+    display: block;
+    width: 50%;
+    height: 100%;
+    border-radius: var(--r-pill);
+    background: var(--accent);
+  }
+</style>

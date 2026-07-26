@@ -1,0 +1,42 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede: string;
+}
+
+const { eyebrow, title, lede } = Astro.props;
+---
+
+<header class="ph">
+  <div class="ph__wrap">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="ph__title display display--xl" set:html={title} />
+    <p class="ph__lede lede">{lede}</p>
+  </div>
+</header>
+
+<style>
+  .ph {
+    padding: clamp(3.5rem, 8vw, 6rem) 1.5rem clamp(2.5rem, 5vw, 3.5rem);
+    background: var(--paper);
+  }
+
+  .ph__wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  /* Tracking tightens as the size grows — a fixed value is wrong somewhere. */
+  .ph__title {
+    margin-top: 0.9rem;
+    max-width: 18ch;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+  }
+
+  .ph__lede {
+    margin-top: 1.4rem;
+    max-width: 34rem;
+    font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  }
+</style>

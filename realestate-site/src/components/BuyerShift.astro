@@ -1,0 +1,151 @@
+---
+import ChatDemo from './ChatDemo.astro';
+
+const points = [
+  {
+    title: 'Research',
+    desc: 'Neighbourhoods, pricing, financing and developer track records — asked in plain language.',
+  },
+  {
+    title: 'Compare',
+    desc: 'Developments are weighed against each other inside the answer itself.',
+  },
+  {
+    title: 'Shortlist',
+    desc: 'Only the names the AI surfaces carry through to an enquiry.',
+  },
+];
+---
+
+<section class="sh" id="shift" data-shift aria-labelledby="sh-heading">
+  <div class="sh__wrap">
+    <div class="sh__split">
+      <div class="sh__copy">
+        <p class="eyebrow" data-shift-item>The shift</p>
+
+        <h2 class="sh__title display" id="sh-heading" data-shift-item>
+          Buyers don&rsquo;t search.<br />They ask.
+        </h2>
+
+        <p class="sh__lede lede" data-shift-item>
+          Millions of property decisions now begin inside an AI conversation — and buyers act on
+          the names the answer gives them.
+        </p>
+      </div>
+
+      <div class="sh__demo">
+        <ChatDemo />
+      </div>
+    </div>
+
+    <ul class="sh__points" role="list" data-shift-points>
+      {
+        points.map((point) => (
+          <li class="sh__point" data-shift-point>
+            <h3 class="sh__pt">{point.title}</h3>
+            <p class="sh__pd">{point.desc}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="sh__closing display" data-closing>This is the problem we engineer away.</p>
+  </div>
+</section>
+
+<style>
+  .sh {
+    background: var(--paper-2);
+    padding: clamp(5rem, 10vw, 8rem) 1.5rem;
+  }
+
+  .sh__wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  /* Copy left, the conversation right. */
+  .sh__split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .sh__split {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 4.5rem;
+    }
+  }
+
+  .sh__copy {
+    text-align: left;
+  }
+
+  .sh__title {
+    margin-top: 0.8rem;
+    font-size: clamp(2.4rem, 4.6vw, 3.9rem);
+  }
+
+  .sh__lede {
+    margin-top: 1.3rem;
+    max-width: 30rem;
+    font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  }
+
+  .sh__demo {
+    min-width: 0;
+  }
+
+  .sh__points {
+    display: grid;
+    gap: 1.2rem;
+    margin: clamp(3.5rem, 7vw, 5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 860px) {
+    .sh__points {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .sh__point {
+    padding: 1.6rem 1.5rem;
+    background: var(--paper);
+    border-radius: var(--r-md);
+    transition:
+      transform 0.4s var(--ease-out),
+      box-shadow 0.4s var(--ease-out);
+  }
+
+  .sh__point:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+  }
+
+  .sh__pt {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .sh__pd {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 450;
+    line-height: 1.55;
+    letter-spacing: -0.008em;
+    color: var(--ink-dim);
+  }
+
+  .sh__closing {
+    margin: clamp(3.5rem, 7vw, 5.5rem) auto 0;
+    max-width: 26ch;
+    font-size: clamp(1.7rem, 3.4vw, 2.8rem);
+    text-align: center;
+  }
+</style>

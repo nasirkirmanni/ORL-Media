@@ -1,0 +1,208 @@
+---
+/* Native <details> rather than a scripted accordion: keyboard and screen
+   reader behaviour comes for free, and it still opens with JavaScript off.
+   The FAQPage JSON-LD is not decoration — this is a site arguing that
+   machine-readable answers get quoted, so it publishes its own that way. */
+
+const faqs = [
+  {
+    q: 'What exactly is an Answer Audit?',
+    a: 'A dated, reproducible reading of how AI assistants answer your market’s buying questions. We build a question set from your real enquiries, run it across ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews, and log for every answer whether you were named, whether you were cited, and which sources the engine leaned on instead.',
+  },
+  {
+    q: 'How is this different from SEO?',
+    a: 'SEO optimises for a position in a list of links. This measures whether you appear inside a synthesised answer — where there are two or three names rather than ten positions, and where the model’s confidence comes from third-party corroboration rather than your own pages. The two overlap, but ranking first for your project name tells you almost nothing about whether an assistant recommends you at the category level.',
+  },
+  {
+    q: 'Which engines do you measure?',
+    a: 'ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews as standard. Each is run in a clean session with no memory or personalisation, because a logged-in account that has been discussing your brand for months produces a flattering and useless reading.',
+  },
+  {
+    q: 'How long before anything moves?',
+    a: 'Readability work — getting prices, payment plans and handover dates into machine-readable form — often shows up within one or two monthly cycles. Corroboration, which means getting your figures reflected in sources you do not control, is measured in months. Citation rate usually moves before named rate; that ordering is the signal the work is landing.',
+  },
+  {
+    q: 'Can we re-run the audit without you?',
+    a: 'Yes, and you should be able to. The question set is yours, in a format you keep. An audit you cannot repeat is a slide, not a baseline — if a vendor will not hand over the question set, they have sold you a number rather than a capability.',
+  },
+  {
+    q: 'Do you guarantee we will appear in the answer?',
+    a: 'No, and be careful of anyone who does. We do not control the engines, and neither does anyone else selling this. What we commit to is a measurable baseline, structural work against the specific gaps it exposes, and honest reporting of what moved and what did not.',
+  },
+  {
+    q: 'Do you work outside real estate?',
+    a: 'Not currently. The questions that decide property purchases — handover risk, payment structures, yield, timing — have their own evidence sources and their own failure modes. Working in one market is what lets us build question sets from experience rather than from scratch each time.',
+  },
+  {
+    q: 'What do you need from us to start?',
+    a: 'Access to your enquiry inbox or CRM free-text, thirty minutes with someone from sales, and the market you actually sell in. The question set comes out of your buyers’ own words, so the raw material has to come from you.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<section class="fq" id="faq" aria-labelledby="fq-heading">
+  <div class="fq__wrap">
+    <div class="fq__head">
+      <p class="eyebrow" data-reveal>Questions</p>
+      <h2 class="fq__title display" id="fq-heading" data-reveal>
+        The things<br />people ask first.
+      </h2>
+      <p class="fq__lede lede" data-reveal>
+        Short answers, including the ones where the honest answer is no.
+      </p>
+    </div>
+
+    <div class="fq__list">
+      {
+        faqs.map((item) => (
+          <details class="fq__item" data-reveal>
+            <summary class="fq__q">
+              <span>{item.q}</span>
+              <svg class="fq__mark" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </summary>
+            <div class="fq__a">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+<style>
+  .fq {
+    background: var(--paper);
+    padding: clamp(5rem, 10vw, 8rem) 1.5rem;
+  }
+
+  .fq__wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 900px) {
+    .fq__wrap {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 4.5rem;
+      align-items: start;
+    }
+
+    .fq__head {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+
+  .fq__title {
+    margin-top: 0.8rem;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+  }
+
+  .fq__lede {
+    margin-top: 1.2rem;
+    max-width: 24rem;
+    font-size: clamp(1rem, 1.3vw, 1.12rem);
+  }
+
+  .fq__item {
+    border-top: 1px solid var(--line);
+  }
+
+  .fq__item:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    /* Comfortably past 44px, and the whole row is the target. */
+    padding: 1.35rem 0;
+    font-size: clamp(1rem, 1.35vw, 1.15rem);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+    transition: color 0.2s var(--ease-apple);
+  }
+
+  /* Suppress the default disclosure triangle in every engine. */
+  .fq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .fq__q:hover {
+    color: var(--ink-dim);
+  }
+
+  .fq__mark {
+    flex: none;
+    color: var(--ink-faint);
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .fq__item[open] .fq__mark {
+    transform: rotate(135deg);
+  }
+
+  .fq__a {
+    padding: 0 0 1.5rem;
+    max-width: 40rem;
+  }
+
+  .fq__a p {
+    font-size: 1rem;
+    font-weight: 450;
+    line-height: 1.68;
+    letter-spacing: -0.008em;
+    color: var(--ink-dim);
+  }
+
+  /* Opening reveals the content, so it can animate in; closing is instant,
+     which is what the native element does and what users expect. */
+  .fq__item[open] .fq__a {
+    animation: fq-open 0.32s var(--ease-out);
+  }
+
+  @keyframes fq-open {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fq__item[open] .fq__a {
+      animation: none;
+    }
+
+    .fq__mark {
+      transition: none;
+    }
+  }
+</style>

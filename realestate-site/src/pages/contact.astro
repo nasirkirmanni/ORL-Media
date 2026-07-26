@@ -1,0 +1,319 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+const expect = [
+  'A 30-minute call to hear the questions your buyers actually ask',
+  'A sample read of three of those questions, across three engines, before you commit',
+  'A scope and a fixed price for the full baseline — no retainer to find out where you stand',
+];
+---
+
+<Base
+  title="Request an audit — ORL Media"
+  description="Request an AI visibility audit: a dated, reproducible read of how AI assistants answer your market's buying questions."
+>
+  <PageHero
+    eyebrow="Request an audit"
+    title="Find out what the answer says about you."
+    lede="Tell us the market you sell in and the questions your buyers ask. We will run three of them across three engines and show you the result before you commit to anything."
+  />
+
+  <section class="ct">
+    <div class="ct__wrap">
+      <form class="ct__form" data-contact novalidate>
+        <div class="field">
+          <label for="name">Name <span aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Work email <span aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+          <p class="field__help" id="email-help">We reply from a person, not a sequence.</p>
+        </div>
+
+        <div class="field">
+          <label for="company">Company</label>
+          <input id="company" name="company" type="text" autocomplete="organization" />
+        </div>
+
+        <div class="field">
+          <label for="market">Market</label>
+          <input id="market" name="market" type="text" placeholder="e.g. Dubai Marina off-plan" />
+          <p class="field__help">The submarket you actually sell in — the tighter the better.</p>
+        </div>
+
+        <div class="field">
+          <label for="questions">Questions your buyers ask</label>
+          <textarea id="questions" name="questions" rows="4"></textarea>
+          <p class="field__help">
+            Two or three, in their words. These become the first prompts we run.
+          </p>
+        </div>
+
+        <p class="ct__required">Fields marked * are required.</p>
+
+        <button class="btn btn--primary ct__submit" type="submit">Request the audit</button>
+
+        <p class="ct__status" data-status role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="ct__aside">
+        <h2 class="ct__asideTitle">What happens next</h2>
+        <ol class="ct__steps" role="list">
+          {
+            expect.map((step, i) => (
+              <li>
+                <span class="ct__step">{String(i + 1).padStart(2, '0')}</span>
+                {step}
+              </li>
+            ))
+          }
+        </ol>
+
+        <p class="ct__direct">
+          Prefer email? <a href="mailto:hello@orlmedia.agency">hello@orlmedia.agency</a>
+        </p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ct {
+    padding: clamp(1.5rem, 4vw, 2.5rem) 1.5rem clamp(4rem, 9vw, 7rem);
+    background: var(--paper);
+  }
+
+  .ct__wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 900px) {
+    .ct__wrap {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 4.5rem;
+    }
+  }
+
+  .ct__form {
+    max-width: 34rem;
+  }
+
+  .field + .field {
+    margin-top: 1.4rem;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    color: var(--ink);
+  }
+
+  .field label span {
+    color: var(--alert);
+  }
+
+  .field input,
+  .field textarea {
+    display: block;
+    width: 100%;
+    /* 16px minimum so iOS doesn't zoom the viewport on focus. */
+    padding: 0.8rem 0.95rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 450;
+    letter-spacing: -0.008em;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-sm);
+    transition:
+      border-color 0.2s var(--ease-apple),
+      box-shadow 0.2s var(--ease-apple);
+  }
+
+  .field textarea {
+    resize: vertical;
+    line-height: 1.55;
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.1);
+  }
+
+  .field input[aria-invalid='true'],
+  .field textarea[aria-invalid='true'] {
+    border-color: var(--alert);
+  }
+
+  .field__help {
+    margin-top: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 450;
+    line-height: 1.45;
+    color: var(--ink-faint);
+  }
+
+  .field__error {
+    margin-top: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--alert);
+  }
+
+  .ct__required {
+    margin-top: 1.4rem;
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+
+  .ct__submit {
+    margin-top: 1rem;
+  }
+
+  .ct__status {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    font-weight: 450;
+    line-height: 1.5;
+    color: var(--ink-dim);
+  }
+
+  .ct__aside {
+    padding: 1.8rem 1.7rem 2rem;
+    background: var(--paper-2);
+    border-radius: var(--r-md);
+    align-self: start;
+  }
+
+  .ct__asideTitle {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .ct__steps {
+    margin: 1.2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ct__steps li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.8rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--line-strong);
+    font-size: 0.95rem;
+    font-weight: 450;
+    line-height: 1.55;
+    letter-spacing: -0.008em;
+    color: var(--ink-dim);
+  }
+
+  .ct__step {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+    padding-top: 0.15rem;
+  }
+
+  .ct__direct {
+    margin-top: 1.4rem;
+    font-size: 0.9rem;
+    color: var(--ink-dim);
+  }
+
+  .ct__direct a {
+    color: var(--accent);
+    font-weight: 500;
+  }
+</style>
+
+<script>
+  /* No backend on a static build, so the form composes a prefilled email
+     rather than pretending to submit. Point `action` at a real endpoint when
+     one exists and delete this. Validation runs on submit and focuses the
+     first invalid field, per WCAG error handling. */
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  const status = document.querySelector<HTMLElement>('[data-status]');
+
+  if (form && status) {
+    const showError = (field: HTMLInputElement, message: string) => {
+      field.setAttribute('aria-invalid', 'true');
+      let error = field.parentElement?.querySelector<HTMLElement>('.field__error');
+      if (!error) {
+        error = document.createElement('p');
+        error.className = 'field__error';
+        field.parentElement?.appendChild(error);
+      }
+      error.textContent = message;
+    };
+
+    const clearError = (field: HTMLInputElement) => {
+      field.removeAttribute('aria-invalid');
+      field.parentElement?.querySelector('.field__error')?.remove();
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = form.querySelector<HTMLInputElement>('#name')!;
+      const email = form.querySelector<HTMLInputElement>('#email')!;
+      const invalid: HTMLInputElement[] = [];
+
+      for (const field of [name, email]) clearError(field);
+
+      if (!name.value.trim()) {
+        showError(name, 'Tell us who you are so we know who we are replying to.');
+        invalid.push(name);
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        showError(email, 'We need a valid address to send the sample read to.');
+        invalid.push(email);
+      }
+
+      if (invalid.length) {
+        invalid[0].focus();
+        status.textContent = '';
+        return;
+      }
+
+      const data = new FormData(form);
+      const body = [
+        `Name: ${data.get('name')}`,
+        `Company: ${data.get('company') || '—'}`,
+        `Market: ${data.get('market') || '—'}`,
+        '',
+        'Questions buyers ask:',
+        `${data.get('questions') || '—'}`,
+      ].join('\n');
+
+      status.textContent = 'Opening your email client with this filled in…';
+      window.location.href =
+        `mailto:hello@orlmedia.agency?subject=${encodeURIComponent('Audit request — ' + data.get('name'))}` +
+        `&body=${encodeURIComponent(body)}`;
+    });
+
+    for (const field of form.querySelectorAll<HTMLInputElement>('input, textarea')) {
+      /* Validate on blur, not on keystroke. */
+      field.addEventListener('blur', () => {
+        if (field.hasAttribute('aria-invalid') && field.value.trim()) clearError(field);
+      });
+    }
+  }
+</script>

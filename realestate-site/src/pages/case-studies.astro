@@ -1,0 +1,329 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+/* These are worked examples, not client reports. They are labelled Illustrative
+   on the page for the same reason the product mocks are: the site's whole
+   argument is that unlabelled numbers are worthless. Replace with real,
+   permissioned engagements — and relabel to Observed — once they exist. */
+const studies = [
+  {
+    tag: 'Illustrative',
+    sector: 'Off-plan developer · Dubai',
+    title: 'Named in two of forty answers, then twenty-six',
+    problem:
+      'A developer with three live towers appeared in 5% of the AI answers for their own submarket. Competitors with weaker handover records were named instead, because their payment plans and completion dates were published in a form engines could read.',
+    work: [
+      'Built a 40-question set from the developer’s own enquiry inbox',
+      'Baselined across five engines, logged with prompts and dates',
+      'Structured pricing, availability and handover into machine-readable data',
+      'Pursued the third-party sources the engines were already citing',
+    ],
+    metrics: [
+      { label: 'Share of Answer', before: '5%', after: '65%', note: 'across the same 40 questions' },
+      { label: 'Engines naming the brand', before: '1 of 5', after: '4 of 5' },
+      { label: 'Time to re-measure', before: '—', after: '1 day', note: 'baseline is re-runnable' },
+    ],
+  },
+  {
+    tag: 'Illustrative',
+    sector: 'Brokerage · secondary market',
+    title: 'Winning the question nobody was optimising for',
+    problem:
+      'A brokerage ranked well for "apartments for sale" and appeared nowhere in answers to "is now a good time to buy in [area]" — the question their buyers actually asked first, and the one that decides who gets the enquiry.',
+    work: [
+      'Mapped the problem-first phrasings buyers used on real calls',
+      'Found the answer space was dominated by two portals and one competitor',
+      'Published dated, sourced market reads engines could quote',
+      'Tracked movement monthly against the original baseline',
+    ],
+    metrics: [
+      { label: 'Buying-window questions won', before: '0 of 12', after: '7 of 12' },
+      { label: 'Cited as a source', before: 'Never', after: '3 engines' },
+      { label: 'Enquiries citing an AI answer', before: 'Not tracked', after: 'Tracked monthly' },
+    ],
+  },
+];
+---
+
+<Base
+  title="Case studies — ORL Media"
+  description="Worked examples of AI visibility engagements in real estate: the question set, the baseline, the structural work, and what moved."
+>
+  <PageHero
+    eyebrow="Case studies"
+    title="What an engagement<br />actually looks like."
+    lede="Two worked examples, end to end: the questions we started from, what the baseline read, what we changed, and what moved."
+  />
+
+  <div class="note" role="note">
+    <p>
+      <strong>These are illustrative composites, not client reports.</strong> They show the shape and
+      the arithmetic of an engagement. Named references from live engagements are available on
+      request, under NDA — and when they appear here they will be labelled Observed, with the prompts
+      and dates attached.
+    </p>
+  </div>
+
+  <section class="cs" aria-label="Worked examples">
+    <div class="cs__wrap">
+      {
+        studies.map((study) => (
+          <article class="cs__item">
+            <header class="cs__head">
+              <div class="cs__meta">
+                <span class="cs__sector">{study.sector}</span>
+                <span class="cs__tag">{study.tag}</span>
+              </div>
+              <h2 class="cs__title display">{study.title}</h2>
+            </header>
+
+            <div class="cs__body">
+              <div class="cs__col">
+                <h3 class="cs__label">The problem</h3>
+                <p class="cs__text">{study.problem}</p>
+
+                <h3 class="cs__label cs__label--spaced">The work</h3>
+                <ul class="cs__work" role="list">
+                  {study.work.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <dl class="cs__metrics">
+                {study.metrics.map((metric) => (
+                  <div class="cs__metric">
+                    <dt>{metric.label}</dt>
+                    <dd>
+                      <span class="cs__before">{metric.before}</span>
+                      <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+                        <path d="M1 5h13m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                      <span class="cs__after">{metric.after}</span>
+                    </dd>
+                    {metric.note && <p class="cs__note">{metric.note}</p>}
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand
+    title="Your baseline is the first study."
+    lede="Before there is a before-and-after, there is a dated reading of where you stand. That is where every engagement starts."
+    tone="plain"
+  />
+</Base>
+
+<style>
+  .note {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .note p {
+    padding: 1.1rem 1.3rem;
+    background: var(--paper-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    font-size: 0.93rem;
+    font-weight: 450;
+    line-height: 1.6;
+    letter-spacing: -0.008em;
+    color: var(--ink-dim);
+  }
+
+  .note strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Tinted ground so each study reads as a surface on the page rather than a
+     stretch of text divided by a rule. */
+  .cs {
+    padding: clamp(2.5rem, 5vw, 3.5rem) 1.5rem clamp(4rem, 9vw, 7rem);
+    background: var(--paper-2);
+  }
+
+  .cs__wrap {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3vw, 2.2rem);
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .cs__item {
+    padding: clamp(1.8rem, 4vw, 2.8rem);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      0 10px 30px rgba(0, 0, 0, 0.07);
+    transition:
+      transform 0.4s var(--ease-out),
+      box-shadow 0.4s var(--ease-out);
+  }
+
+  .cs__item:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.05),
+      0 20px 50px rgba(0, 0, 0, 0.11);
+  }
+
+  .cs__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .cs__sector {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--ink-faint);
+  }
+
+  .cs__tag {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-dim);
+    background: var(--paper-2);
+    border-radius: var(--r-pill);
+  }
+
+  .cs__title {
+    margin-top: 0.8rem;
+    max-width: 20ch;
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+  }
+
+  .cs__body {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 900px) {
+    .cs__body {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 4rem;
+    }
+  }
+
+  .cs__label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .cs__label--spaced {
+    margin-top: 1.8rem;
+  }
+
+  .cs__text {
+    margin-top: 0.7rem;
+    font-size: 1rem;
+    font-weight: 450;
+    line-height: 1.65;
+    letter-spacing: -0.008em;
+    color: var(--ink-dim);
+  }
+
+  .cs__work {
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cs__work li {
+    position: relative;
+    padding: 0.5rem 0 0.5rem 1.2rem;
+    font-size: 0.96rem;
+    font-weight: 450;
+    line-height: 1.55;
+    letter-spacing: -0.008em;
+    color: var(--ink-dim);
+  }
+
+  .cs__work li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.05rem;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .cs__metrics {
+    margin: 0;
+    padding: 1.6rem 1.5rem;
+    background: var(--paper-2);
+    border-radius: var(--r-md);
+  }
+
+  .cs__metric + .cs__metric {
+    margin-top: 1.4rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .cs__metric dt {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    color: var(--ink-dim);
+  }
+
+  .cs__metric dd {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin: 0.4rem 0 0;
+  }
+
+  .cs__metric dd svg {
+    align-self: center;
+    color: var(--ink-faint);
+  }
+
+  .cs__before {
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink-faint);
+  }
+
+  .cs__after {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    /* Tabular figures so the before/after columns don't shift. */
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cs__note {
+    margin-top: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 450;
+    color: var(--ink-faint);
+  }
+</style>

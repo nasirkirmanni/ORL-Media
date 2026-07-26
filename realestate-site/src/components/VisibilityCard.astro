@@ -1,0 +1,246 @@
+---
+import openai from '../assets/ai/openai.svg?raw';
+import claude from '../assets/ai/claude.svg?raw';
+import gemini from '../assets/ai/gemini.svg?raw';
+import perplexity from '../assets/ai/perplexity.svg?raw';
+import google from '../assets/ai/google.svg?raw';
+
+const rows = [
+  { icon: openai, name: 'ChatGPT', status: 'Cited', tone: 'ok' },
+  { icon: claude, name: 'Claude', status: 'Recommended', tone: 'ok' },
+  { icon: gemini, name: 'Gemini', status: 'Mentioned', tone: 'ok' },
+  { icon: perplexity, name: 'Perplexity', status: 'Cited', tone: 'ok' },
+  { icon: google, name: 'Google AI Overviews', status: 'Partial', tone: 'warn' },
+];
+
+const chartPoints =
+  '0,86 24,78 48,82 72,64 96,70 120,56 144,60 168,44 192,50 216,36 240,42 264,26 288,31 312,16';
+const dots = chartPoints.split(' ').map((pair) => pair.split(',').map(Number));
+---
+
+<div class="tilt" data-tilt>
+  <aside class="vx" data-card aria-label="AI visibility overview — illustrative product view">
+    <header class="vx__head">
+      <span class="vx__title">AI Visibility Overview</span>
+      <span class="vx__chip">Illustrative</span>
+    </header>
+
+    <ul class="vx__rows" role="list">
+      {
+        rows.map((row) => (
+          <li class="vx__row" data-row>
+            <span class="vx__icon" aria-hidden="true" set:html={row.icon} />
+            <span class="vx__name">{row.name}</span>
+            <span class={`vx__status vx__status--${row.tone}`}>
+              <svg class="vx-check" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                {row.tone === 'ok' ? (
+                  <path d="m3.5 8.4 3 3 6-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                ) : (
+                  <>
+                    <circle cx="8" cy="8" r="6.4" stroke="currentColor" stroke-width="1.4" />
+                    <path d="M8 5v3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    <circle cx="8" cy="11" r="0.75" fill="currentColor" />
+                  </>
+                )}
+              </svg>
+              {row.status}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <footer class="vx__foot" data-yield>
+      <div class="vx__stat">
+        <span class="vx__label">Answer Yield</span>
+        <span class="vx__value" data-count data-target="42">42%</span>
+        <span class="vx__delta">
+          <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M6 10V2M6 2 2.5 5.5M6 2l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          18% vs. last month
+        </span>
+      </div>
+      <svg class="vx__chart" viewBox="0 0 312 110" preserveAspectRatio="none" aria-hidden="true">
+        <polyline class="vx__line" data-chart-line points={chartPoints}></polyline>
+        {dots.map(([x, y]) => <circle class="vx__dot" data-chart-dot cx={x} cy={y} r="2.6" />)}
+      </svg>
+    </footer>
+  </aside>
+</div>
+
+<style>
+  .tilt {
+    perspective: 1400px;
+    width: 100%;
+    max-width: 560px;
+  }
+
+  /* Apple's card: soft, deeply rounded, floating on a diffuse shadow. */
+  .vx {
+    width: 100%;
+    padding: 1.6rem 1.6rem 1.7rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.04),
+      0 18px 50px rgba(0, 0, 0, 0.08);
+    will-change: transform;
+  }
+
+  .vx__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding-bottom: 1rem;
+  }
+
+  .vx__title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .vx__chip {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--ink-faint);
+    background: var(--paper-2);
+    border-radius: var(--r-pill);
+  }
+
+  .vx__rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .vx__row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 0.1rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .vx__icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    color: var(--ink);
+  }
+
+  .vx__icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .vx__name {
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .vx__status {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .vx__status--ok {
+    color: var(--good);
+  }
+
+  .vx__status--warn {
+    color: #b26a00;
+  }
+
+  .vx__foot {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding-top: 1.3rem;
+    text-align: left;
+  }
+
+  .vx__stat {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+  }
+
+  .vx__label {
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    letter-spacing: -0.005em;
+  }
+
+  .vx__value {
+    margin-top: 0.2rem;
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vx__delta {
+    margin-top: 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--good);
+  }
+
+  .vx__chart {
+    flex: 1;
+    min-width: 0;
+    height: 104px;
+    overflow: visible;
+  }
+
+  .vx__line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .vx__dot {
+    fill: var(--accent);
+  }
+
+  @media (max-width: 520px) {
+    .vx__foot {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .vx__chart {
+      width: 100%;
+      height: 84px;
+    }
+
+    .vx__status {
+      font-size: 0.78rem;
+    }
+  }
+</style>

@@ -1,0 +1,241 @@
+@import 'tailwindcss';
+
+/* Apple-style system: one typeface (Inter standing in for SF Pro), a light
+   palette, generous radii, and springs instead of linear easings. */
+
+:root {
+  --sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --serif: var(--sans);
+
+  /* Apple's text ramp */
+  --ink: #1d1d1f;
+  --ink-dim: #424245;
+  /* Apple's secondary label grey. #86868b reads 3.33:1 on paper and 3.62:1 on
+     paper-2 — under AA for the small meta text (dates, captions, labels) that
+     uses it everywhere. This clears 4.5:1 on both. */
+  --ink-faint: #6e6e73;
+
+  --paper: #ffffff;
+  --paper-2: #f5f5f7;
+
+  /* Monochrome: the accent is black, so emphasis comes from weight and
+     contrast rather than colour. */
+  --accent: #1d1d1f;
+  --accent-hover: #000000;
+  --alert: #d13b2e;
+  --good: #1d8a4e;
+
+  --line: #e8e8ed;
+  --line-strong: #d2d2d7;
+
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-pill: 980px;
+
+  /* Motion. Springs where something is grabbed or lands; ease-out elsewhere. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --spring: linear(
+    0, 0.006, 0.025, 0.101, 0.539, 0.721, 0.849, 0.937, 0.98, 1.003, 1.011, 1.012, 1.007, 1.002, 1
+  );
+
+  --track-display: -0.035em;
+}
+
+html,
+body {
+  background: var(--paper);
+}
+
+body {
+  font-family: var(--sans);
+  font-weight: 400;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Display type — tracking tightens as size grows, Apple's rule. */
+.display {
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: var(--track-display);
+  color: var(--ink);
+}
+
+.display--xl {
+  font-weight: 800;
+  line-height: 0.97;
+  letter-spacing: -0.045em;
+}
+
+.eyebrow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--accent);
+}
+
+.lede {
+  font-weight: 450;
+  line-height: 1.58;
+  letter-spacing: -0.012em;
+  color: var(--ink-dim);
+}
+
+/* Apple's pill buttons: instant press feedback, no hover-only affordance. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.78rem 1.5rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border-radius: var(--r-pill);
+  text-decoration: none;
+  transition:
+    background-color 0.25s var(--ease-apple),
+    color 0.25s var(--ease-apple),
+    transform 0.12s ease-out;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn--ghost {
+  color: var(--accent);
+  border: 1px solid var(--line-strong);
+}
+
+.btn--ghost:hover {
+  background: var(--paper-2);
+}
+
+/* Text link with Apple's chevron */
+.tlink {
+  display: inline-flex;
+  align-items: center;
+  /* Standalone CTA, so it carries a full touch target even though it reads as
+     text. Inline prose links are exempt; these are not inline. */
+  min-height: 44px;
+  gap: 0.28rem;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.tlink:hover {
+  text-decoration: underline;
+}
+
+.tlink svg {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.tlink:hover svg {
+  transform: translateX(3px);
+}
+
+/* Shared card shell — soft, elevated, Apple-round. */
+.mock {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+}
+
+.mock__card {
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  padding: 1.5rem 1.5rem 1.6rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+  transition:
+    box-shadow 0.4s var(--ease-out),
+    transform 0.4s var(--ease-out);
+}
+
+.mock__card:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.09);
+  transform: translateY(-4px);
+}
+
+/* Dark variant. The cards' own CSS already reads the tokens, so redefining
+   them on the shell flips every child — including scoped component styles —
+   without touching each card's rules. */
+.mock--dark {
+  --paper: #1c1c1e;
+  --paper-2: rgba(255, 255, 255, 0.08);
+  --ink: #f5f5f7;
+  --ink-dim: rgba(255, 255, 255, 0.68);
+  /* 0.58, not the light theme's fainter step: the "Illustrative" chip sits on
+     a lifted --paper-2 pill and needs 4.5:1 at 0.68rem. */
+  --ink-faint: rgba(255, 255, 255, 0.58);
+  --line: rgba(255, 255, 255, 0.11);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  /* The light system's accent is black; on dark its counterpart is white. */
+  --accent: #ffffff;
+  --good: #4ed787;
+  --alert: #ff7a66;
+}
+
+.mock--dark .mock__card {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.22);
+}
+
+.mock--dark .mock__card:hover {
+  box-shadow: 0 14px 44px rgba(0, 0, 0, 0.3);
+}
+
+.mock__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 1.1rem;
+}
+
+.mock__title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.mock__chip {
+  flex: none;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--ink-faint);
+  background: var(--paper-2);
+  border-radius: var(--r-pill);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(29, 29, 31, 0.15);
+}

@@ -1,0 +1,73 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/cormorant-garamond/600.css';
+import '../styles/global.css';
+
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /* The homepage runs its own showreel chrome; inner pages sit on the
+     standard page background with the nav always visible. */
+  showreel?: boolean;
+}
+
+const { title, description, showreel = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site ?? 'https://orlmedia.agency')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class={showreel ? '' : 'is-inner'}>
+    <a class="skip" href="#main">Skip to content</a>
+    <SiteNav path={path} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    <slot name="after-footer" />
+  </body>
+</html>
+
+<style is:global>
+  /* Inner pages have no showreel to sit under, so the fixed nav needs
+     clearance rather than overlapping the first heading. */
+  body.is-inner main {
+    padding-top: 86px;
+  }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    background: var(--paper);
+    border-radius: var(--r-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .skip:focus {
+    left: 1rem;
+    top: 1rem;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>

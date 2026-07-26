@@ -1,0 +1,251 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const all = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const more = all.filter((p) => p.id !== post.id).slice(0, 2);
+
+const fmt = (date: Date) =>
+  date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<Base
+  title={`${post.data.seoTitle ?? post.data.title} — ORL Media`}
+  description={post.data.description}
+>
+  <article class="po">
+    <header class="po__head">
+      <div class="po__wrap">
+        <a class="po__back" href="/blog">
+          <svg width="7" height="11" viewBox="0 0 7 11" fill="none" aria-hidden="true">
+            <path d="M5.7 1.2 1.4 5.5l4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          All articles
+        </a>
+
+        <div class="po__meta">
+          <span class="po__cat">{post.data.category}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+          <span aria-hidden="true">·</span>
+          <span>{post.data.readTime}</span>
+        </div>
+
+        <h1 class="po__title display">{post.data.title}</h1>
+        <p class="po__stand lede">{post.data.description}</p>
+      </div>
+    </header>
+
+    <div class="po__body">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  {
+    more.length > 0 && (
+      <section class="po__more" aria-labelledby="more-heading">
+        <div class="po__wrap">
+          <h2 class="po__moreTitle" id="more-heading">Keep reading</h2>
+          <ul role="list">
+            {more.map((item) => (
+              <li>
+                <a href={`/blog/${item.id}/`}>
+                  <span class="po__moreCat">{item.data.category}</span>
+                  <span class="po__moreLink">{item.data.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand
+    title="Measure it on your own market."
+    lede="An audit turns the ideas here into a dated reading you can act on and re-run."
+  />
+</Base>
+
+<style>
+  .po__wrap {
+    max-width: 44rem;
+    margin: 0 auto;
+  }
+
+  .po__head {
+    padding: clamp(2.5rem, 6vw, 4rem) 1.5rem clamp(1.5rem, 3vw, 2.2rem);
+    background: var(--paper);
+  }
+
+  .po__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    /* 44px tall tap target without shifting the layout. */
+    padding: 0.6rem 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    color: var(--ink-faint);
+    text-decoration: none;
+    transition: color 0.2s var(--ease-apple);
+  }
+
+  .po__back:hover {
+    color: var(--ink);
+  }
+
+  .po__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1.2rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink-faint);
+  }
+
+  .po__cat {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .po__title {
+    margin-top: 0.9rem;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    /* Large text takes tighter leading and negative tracking. */
+    line-height: 1.08;
+  }
+
+  .po__stand {
+    margin-top: 1.2rem;
+    font-size: clamp(1.05rem, 1.4vw, 1.22rem);
+  }
+
+  .po__body {
+    padding: clamp(1.5rem, 3vw, 2.5rem) 1.5rem clamp(3.5rem, 7vw, 5.5rem);
+    background: var(--paper);
+  }
+
+  .po__more {
+    padding: clamp(2.5rem, 5vw, 3.5rem) 1.5rem;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+
+  .po__moreTitle {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .po__more ul {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .po__more li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .po__more a {
+    display: block;
+    padding: 1.1rem 0;
+    text-decoration: none;
+  }
+
+  .po__moreCat {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .po__moreLink {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .po__more a:hover .po__moreLink {
+    text-decoration: underline;
+  }
+</style>
+
+<style is:global>
+  /* Long-form measure: ~68 characters, leading loosened for body reading. */
+  .prose {
+    max-width: 44rem;
+    margin: 0 auto;
+    font-size: 1.08rem;
+    font-weight: 400;
+    line-height: 1.72;
+    letter-spacing: -0.009em;
+    color: var(--ink-dim);
+  }
+
+  .prose > * + * {
+    margin-top: 1.4rem;
+  }
+
+  .prose h2 {
+    margin-top: 2.8rem;
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .prose h3 {
+    margin-top: 2rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .prose strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.3rem;
+  }
+
+  .prose li + li {
+    margin-top: 0.6rem;
+  }
+
+  .prose li::marker {
+    color: var(--ink-faint);
+  }
+
+  .prose a {
+    color: var(--accent);
+    text-underline-offset: 3px;
+  }
+</style>

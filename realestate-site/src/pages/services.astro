@@ -1,0 +1,199 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ServicePanel from '../components/ServicePanel.astro';
+
+const services = [
+  {
+    num: '01',
+    name: 'Answer Audit',
+    panel: 'What the audit includes',
+    lead: 'Know exactly how AI sees you.',
+    desc: 'A dated, reproducible read of how ChatGPT, Claude, Gemini, Perplexity and Google AI answer your market’s buying questions — who gets named, who doesn’t, and why.',
+    includes: [
+      'A question set built from your real enquiries, not a keyword tool',
+      'Every answer logged across five engines, with the date and the prompt',
+      'Named / cited / absent scored per question, so the gap is a number',
+      'The competitors AI recommends in your place, and the sources it trusts',
+      'A findings session with the three moves that shift the most answers',
+    ],
+    deliverable: 'A re-runnable baseline you own',
+    timeline: '2–3 weeks',
+  },
+  {
+    num: '02',
+    name: 'Answer Engineering',
+    panel: 'What engineering covers',
+    lead: 'Become the name the answer gives.',
+    desc: 'We restructure how your projects, pricing and track record appear to AI systems — entities, schema, provenance, citations — so assistants can read, trust and recommend you.',
+    includes: [
+      'Entity and schema work across projects, pricing and availability',
+      'Provenance: the third-party sources engines actually cite, pursued deliberately',
+      'Content built to answer the questions buyers ask, in the shape answers take',
+      'Machine-readable handover, yield and payment-plan data',
+      'Re-measurement against your audit baseline, monthly',
+    ],
+    deliverable: 'Structural change, tracked against the baseline',
+    timeline: 'Ongoing, quarterly cycles',
+  },
+  {
+    num: '03',
+    name: 'AI Market Intelligence',
+    panel: 'What the brief covers',
+    lead: 'A monthly read on how buyers ask.',
+    desc: 'Strategic intelligence for leadership, sales and marketing: what buyers asked AI this month, how you were compared, and where attention is shifting — with the moves that follow.',
+    includes: [
+      'Month-over-month Share of Answer across your question set',
+      'Shifts in what buyers ask, and the phrasings that are gaining',
+      'Which competitors gained ground in the answer, and on what evidence',
+      'The sources engines started citing that they weren’t before',
+      'A short brief written for the leadership meeting, not the marketing team',
+    ],
+    deliverable: 'A monthly brief and a live dashboard',
+    timeline: 'Monthly',
+  },
+  {
+    num: '04',
+    name: 'Market Analysis',
+    panel: 'What the analysis maps',
+    lead: 'Know who wins your answers — and why.',
+    desc: 'A competitive read of the answer layer in your submarket: who AI recommends where you are absent, what they published that earned the recommendation, and the questions nobody has claimed yet.',
+    includes: [
+      'Every competitor named across your question set, ranked by recurrence',
+      'The published footprint behind each rival — the data and coverage that earns them the answer',
+      'Their citation sources: which portals, registries and press the engines lean on',
+      'Head-to-head reads: where buyers see you compared directly, and how the answer decides',
+      'The unclaimed questions — where nothing good exists and the first specific answer wins',
+    ],
+    deliverable: 'A competitor map of the answer layer',
+    timeline: 'One-off, 2 weeks · quarterly refresh',
+  },
+];
+---
+
+<Base
+  title="Services — ORL Media"
+  description="Four engagements: Answer Audit, Answer Engineering, AI Market Intelligence and Market Analysis. Evidence-first AI demand engineering for real estate."
+>
+  <PageHero
+    eyebrow="What we do"
+    title="Four engagements.<br />One outcome."
+    lede="When a buyer asks an AI assistant about your market, you are either in the answer or you are not. Everything below works toward being in it — and being able to prove it."
+  />
+
+  <section class="sp" aria-label="Services">
+    <div class="sp__wrap">
+      {
+        services.map((service) => (
+          <article class="sp__row" id={service.name.toLowerCase().replace(/\s+/g, '-')}>
+            <div class="sp__head">
+              <p class="sp__num">
+                {service.num} — {service.name}
+              </p>
+              <h2 class="sp__title display">{service.lead}</h2>
+              <p class="sp__desc lede">{service.desc}</p>
+
+              <dl class="sp__meta">
+                <div>
+                  <dt>Deliverable</dt>
+                  <dd>{service.deliverable}</dd>
+                </div>
+                <div>
+                  <dt>Cadence</dt>
+                  <dd>{service.timeline}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <ServicePanel label={service.panel} items={service.includes} />
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand
+    title="Start with the audit."
+    lede="Every engagement begins with a dated baseline. You cannot engineer an answer you have not measured."
+  />
+</Base>
+
+<style>
+  .sp {
+    padding: clamp(2rem, 5vw, 3rem) 1.5rem clamp(4rem, 9vw, 7rem);
+    background: var(--paper);
+  }
+
+  .sp__wrap {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3.5rem, 7vw, 5.5rem);
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .sp__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: clamp(2.5rem, 5vw, 3.5rem);
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 900px) {
+    .sp__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  .sp__num {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--ink-faint);
+  }
+
+  .sp__title {
+    margin-top: 0.7rem;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+  }
+
+  .sp__desc {
+    margin-top: 1.1rem;
+    max-width: 30rem;
+    font-size: clamp(1rem, 1.25vw, 1.1rem);
+  }
+
+  .sp__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.2rem;
+    margin: 1.8rem 0 0;
+  }
+
+  .sp__meta dt {
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .sp__meta dd {
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: -0.008em;
+    color: var(--ink);
+  }
+
+  @media (min-width: 900px) {
+    /* The panel is shorter than the copy column, so centre it rather than
+       leaving it stranded at the top. */
+    .sp__row {
+      align-items: center;
+    }
+  }
+</style>

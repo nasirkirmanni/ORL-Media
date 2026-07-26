@@ -1,0 +1,91 @@
+---
+/* The closing wordmark: ORL MEDIA sized to span the viewport, sitting on the
+   footer's tint so the two read as one block.
+
+   Set in Helvetica Now Display Black, self-hosted from public/fonts. Only the
+   Black weight is served — it dresses this one word and nothing else. */
+---
+
+<section class="bm" aria-hidden="true">
+  <p class="bm__word" data-brand-word data-reveal>ORL MEDIA</p>
+</section>
+
+<style>
+  @font-face {
+    font-family: 'Helvetica Now Display';
+    src:
+      url('/fonts/HelveticaNowDisplay-Black.woff2') format('woff2'),
+      url('/fonts/HelveticaNowDisplay-Black.woff') format('woff');
+    font-weight: 900;
+    font-style: normal;
+    /* swap, not block: the fallback shows immediately and the fit script
+       re-measures once the real face lands. */
+    font-display: swap;
+  }
+
+  /* Sits below the footer as the last thing on the page, on the same tint so
+     the two read as one closing block. Caps have no descenders, so it can sit
+     almost flush with the bottom edge. */
+  .bm {
+    background: var(--paper-2);
+    padding: clamp(1rem, 2.5vw, 2rem) 0.6rem clamp(0.6rem, 1.4vw, 1.1rem);
+    overflow: hidden;
+  }
+
+  .bm__word {
+    display: block;
+    margin: 0 auto;
+    font-family: 'Helvetica Now Display', 'Helvetica Neue', 'Inter Variable', 'Arial Black', sans-serif;
+    /* A black grotesque at display size needs the tracking pulled in. */
+    font-size: min(14.6vw, 17rem);
+    font-weight: 900;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+</style>
+
+<script>
+  /* The stack may resolve to any of several faces with very different widths,
+     so the size is measured rather than assumed: render once, read the actual
+     glyph run, then scale to fill the measure. The CSS value above is a sane
+     default for no-JS and for the frame before this runs. */
+  const word = document.querySelector<HTMLElement>('[data-brand-word]');
+  const section = word?.parentElement;
+
+  if (word && section) {
+    const FILL = 0.94;
+    const MAX = 420; // px — only bites on ultrawide, so the word fills normally.
+
+    const fit = () => {
+      const style = getComputedStyle(section);
+      const avail =
+        section.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      if (avail <= 0) return;
+
+      /* Measure at a known size to get this face's width-per-em, then solve. */
+      const probe = 100;
+      word.style.fontSize = `${probe}px`;
+      const range = document.createRange();
+      range.selectNodeContents(word);
+      const width = [...range.getClientRects()].reduce((m, r) => Math.max(m, r.width), 0);
+      if (!width) return;
+
+      const ratio = width / probe;
+      word.style.fontSize = `${Math.min(MAX, (avail * FILL) / ratio)}px`;
+    };
+
+    (document.fonts?.ready ?? Promise.resolve()).then(fit);
+
+    let timer = 0;
+    let lastWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      clearTimeout(timer);
+      timer = window.setTimeout(fit, 120);
+    });
+  }
+</script>

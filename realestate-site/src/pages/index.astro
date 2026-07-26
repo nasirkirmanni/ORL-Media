@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+
+import BCHero from '../components/BCHero.astro';
+import Hero from '../components/Hero.astro';
+import HonestyBar from '../components/HonestyBar.astro';
+import BrandStrip from '../components/BrandStrip.astro';
+import CardWall from '../components/CardWall.astro';
+import BuyerShift from '../components/BuyerShift.astro';
+import VaporText from '../components/VaporText.astro';
+import Services from '../components/Services.astro';
+import WhyOrl from '../components/WhyOrl.astro';
+import Faq from '../components/Faq.astro';
+import LatestPosts from '../components/LatestPosts.astro';
+import BrandMark from '../components/BrandMark.astro';
+---
+
+<Base
+  title="ORL Media — AI Demand Engineering for Real Estate"
+  description="ORL Media helps real estate brokerages, developers, and teams become the trusted recommendation across ChatGPT, Claude, Gemini, Perplexity, and Google AI."
+  showreel
+>
+  <BCHero />
+  <Hero />
+  <HonestyBar />
+  <BrandStrip />
+  <CardWall />
+  <BuyerShift />
+  <VaporText />
+  <Services />
+  <WhyOrl />
+  <Faq />
+  <LatestPosts />
+
+  <script>
+    /* hero-motion first: it starts Lenis, whose ticker callback must update
+       scroll BEFORE the showreel renders against it — otherwise every frame
+       draws one frame behind and the wipe judders. */
+    import '../scripts/hero-motion';
+    import '../scripts/bch-motion';
+    import '../scripts/cardwall-motion';
+    import '../scripts/shift-motion';
+    import '../scripts/vapor-motion';
+    import '../scripts/services-motion';
+    import '../scripts/why-motion';
+    import '../scripts/reveal-motion';
+  </script>
+
+  <BrandMark slot="after-footer" />
+</Base>

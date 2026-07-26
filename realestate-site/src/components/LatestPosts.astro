@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const fmt = (date: Date) =>
+  date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+<section class="lp" id="latest" aria-labelledby="lp-heading">
+  <div class="lp__wrap">
+    <header class="lp__head">
+      <div>
+        <p class="eyebrow" data-reveal>Latest from ORL</p>
+        <h2 class="lp__title display" id="lp-heading" data-reveal>Field notes on the answer layer.</h2>
+      </div>
+
+      <a class="tlink lp__all" href="/blog" data-reveal>
+        All articles
+        <svg width="7" height="11" viewBox="0 0 7 11" fill="none" aria-hidden="true">
+          <path d="M1.3 1.2 5.6 5.5l-4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </header>
+
+    <ul class="lp__grid" role="list">
+      {
+        posts.map((post) => (
+          <li data-reveal>
+            <a class="lp__card" href={`/blog/${post.id}/`}>
+              <div class="lp__meta">
+                <span class="lp__cat">{post.data.category}</span>
+                <span aria-hidden="true">·</span>
+                <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+              </div>
+              <h3 class="lp__cardTitle">{post.data.title}</h3>
+              <p class="lp__desc">{post.data.description}</p>
+              <span class="lp__read">{post.data.readTime}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .lp {
+    background: var(--paper-2);
+    padding: clamp(5rem, 10vw, 8rem) 1.5rem;
+  }
+
+  .lp__wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .lp__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .lp__title {
+    margin-top: 0.8rem;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+  }
+
+  .lp__grid {
+    display: grid;
+    gap: 1.2rem;
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 700px) {
+    .lp__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* Same card treatment as the blog index — white on tint, elevated at rest
+     rather than only on hover. */
+  .lp__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.6rem 1.5rem 1.7rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      0 6px 20px rgba(0, 0, 0, 0.06);
+    text-decoration: none;
+    transition:
+      transform 0.4s var(--ease-out),
+      box-shadow 0.4s var(--ease-out),
+      border-color 0.4s var(--ease-out);
+  }
+
+  .lp__card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.05),
+      0 16px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  .lp__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: var(--ink-faint);
+  }
+
+  .lp__cat {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .lp__cardTitle {
+    margin-top: 0.8rem;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .lp__desc {
+    margin-top: 0.6rem;
+    font-size: 0.93rem;
+    font-weight: 450;
+    line-height: 1.55;
+    letter-spacing: -0.008em;
+    color: var(--ink-dim);
+  }
+
+  .lp__read {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-faint);
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+interface Props {
+  title: string;
+  lede: string;
+  cta?: string;
+  /* `plain` when the section above is already tinted, so two grey bands don't
+     run together. */
+  tone?: 'tint' | 'plain';
+}
+
+const { title, lede, cta = 'Request an AI visibility audit', tone = 'tint' } = Astro.props;
+---
+
+<section class:list={['cb', tone === 'plain' && 'cb--plain']}>
+  <div class="cb__wrap">
+    <h2 class="cb__title display">{title}</h2>
+    <p class="cb__lede lede">{lede}</p>
+    <a class="btn btn--primary cb__btn" href="/contact">{cta}</a>
+  </div>
+</section>
+
+<style>
+  .cb {
+    padding: clamp(4rem, 9vw, 7rem) 1.5rem;
+    background: var(--paper-2);
+  }
+
+  .cb--plain {
+    background: var(--paper);
+  }
+
+  .cb__wrap {
+    max-width: 44rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .cb__title {
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+  }
+
+  .cb__lede {
+    margin: 1.1rem auto 0;
+    max-width: 30rem;
+    font-size: clamp(1rem, 1.3vw, 1.12rem);
+  }
+
+  .cb__btn {
+    margin-top: 2rem;
+  }
+</style>

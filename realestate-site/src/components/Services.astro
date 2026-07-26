@@ -1,0 +1,179 @@
+---
+import AuditCard from './services/AuditCard.astro';
+import EngineeringCard from './services/EngineeringCard.astro';
+import IntelCard from './services/IntelCard.astro';
+import MarketCard from './services/MarketCard.astro';
+
+const rows = [
+  {
+    num: '01',
+    name: 'Answer Audit',
+    lead: 'Know exactly how AI sees you.',
+    desc: 'A dated, reproducible read of how ChatGPT, Claude, Gemini and Perplexity answer your market’s buying questions — who gets named, who doesn’t, and why. Every finding is labelled and re-runnable.',
+    cta: 'Start with an audit',
+    card: AuditCard,
+  },
+  {
+    num: '02',
+    name: 'Answer Engineering',
+    lead: 'Become the name the answer gives.',
+    desc: 'We restructure how your projects, pricing and track record appear to AI systems — entities, schema, provenance, citations — so assistants can read, trust and recommend you.',
+    cta: 'See what engineering covers',
+    card: EngineeringCard,
+  },
+  {
+    num: '03',
+    name: 'AI Market Intelligence',
+    lead: 'A monthly read on how buyers ask.',
+    desc: 'Strategic intelligence for leadership, sales and marketing: what buyers asked AI this month, how you were compared, and where attention is shifting — with the moves that follow.',
+    cta: 'Get the monthly brief',
+    card: IntelCard,
+  },
+  {
+    num: '04',
+    name: 'Market Analysis',
+    lead: 'Know who wins your answers.',
+    desc: 'A competitive read of the answer layer in your submarket: who AI recommends where you are absent, what they published that earned it, and the questions nobody has claimed yet.',
+    cta: 'Map the competition',
+    card: MarketCard,
+  },
+];
+---
+
+<section class="sv" id="services" aria-labelledby="sv-heading">
+  <div class="sv__wrap">
+    <div class="sv__head" data-svc-row>
+      <h2 class="sv__heading display" id="sv-heading" data-svc-item>
+        From invisible<br />to the answer.
+      </h2>
+      <p class="sv__sub lede" data-svc-item>
+        One outcome: when buyers ask, you&rsquo;re the name that comes back.
+      </p>
+    </div>
+
+    <div class="sv__rows">
+      {
+        rows.map((row, i) => {
+          const Card = row.card;
+          const flip = i % 2 === 1;
+          return (
+            <div class={`sv__row ${flip ? 'sv__row--flip' : ''}`} data-svc-row>
+              <div class="sv__copy">
+                <p class="sv__num" data-svc-item>
+                  {row.num} — {row.name}
+                </p>
+                <h3 class="sv__title display" data-svc-item>
+                  {row.lead}
+                </h3>
+                <p class="sv__desc lede" data-svc-item>
+                  {row.desc}
+                </p>
+                <a class="tlink sv__link" href="#contact" data-svc-item>
+                  {row.cta}
+                  <svg width="7" height="11" viewBox="0 0 7 11" fill="none" aria-hidden="true">
+                    <path d="M1.3 1.2 5.6 5.5l-4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+
+              <div class="sv__demo">
+                <Card flip={flip} />
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .sv {
+    background: var(--paper);
+    padding: clamp(5rem, 10vw, 8rem) 1.5rem;
+  }
+
+  .sv__wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .sv__head {
+    max-width: 44rem;
+  }
+
+  .sv__heading {
+    margin-top: 0.9rem;
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+  }
+
+  .sv__sub {
+    margin-top: 1.3rem;
+    max-width: 32rem;
+    font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+  }
+
+  .sv__rows {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(4rem, 8vw, 7rem);
+    margin-top: clamp(4rem, 8vw, 6.5rem);
+  }
+
+  .sv__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .sv__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4.5rem;
+    }
+
+    .sv__row--flip .sv__copy {
+      order: 2;
+    }
+
+    .sv__row--flip .sv__demo {
+      order: 1;
+    }
+
+    .sv__demo {
+      justify-content: flex-end;
+    }
+
+    .sv__row--flip .sv__demo {
+      justify-content: flex-start;
+    }
+  }
+
+  .sv__demo {
+    display: flex;
+    min-width: 0;
+  }
+
+  .sv__num {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--ink-faint);
+  }
+
+  .sv__title {
+    margin-top: 0.7rem;
+    font-size: clamp(1.9rem, 3.2vw, 2.9rem);
+  }
+
+  .sv__desc {
+    margin-top: 1.1rem;
+    max-width: 30rem;
+    font-size: clamp(1rem, 1.25vw, 1.12rem);
+  }
+
+  .sv__link {
+    margin-top: 1.4rem;
+  }
+</style>

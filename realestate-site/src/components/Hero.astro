@@ -1,0 +1,121 @@
+---
+import VisibilityCard from './VisibilityCard.astro';
+---
+
+<section class="st" id="statement" aria-labelledby="st-heading">
+  <div class="st__wrap">
+    <div class="st__copy">
+      <p class="eyebrow st__eyebrow" data-eyebrow>AI Demand Engineering for Real Estate</p>
+
+      <h1 class="st__title display display--xl" id="st-heading">
+        <span class="st__line"><span class="st__inner" data-line-inner>Demand has</span></span>
+        <span class="st__line"><span class="st__inner" data-line-inner>moved to AI.</span></span>
+        <span class="st__line"><span class="st__inner" data-line-inner>We make you</span></span>
+        <span class="st__line"><span class="st__inner" data-line-inner>the answer.</span></span>
+      </h1>
+
+      <p class="st__lede lede" data-hero-copy>
+        ORL Media helps real estate brokerages, developers, and teams become the trusted
+        recommendation across ChatGPT, Claude, Gemini, Perplexity, and Google AI.
+      </p>
+
+      <div class="st__cta">
+        <a class="btn btn--primary" href="#contact" data-cta>Request an AI visibility audit</a>
+        <a class="tlink" href="#shift" data-cta>
+          See a sample audit
+          <svg width="7" height="11" viewBox="0 0 7 11" fill="none" aria-hidden="true">
+            <path d="M1.3 1.2 5.6 5.5l-4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+
+      <p class="st__trust" data-trust>Evidence-first. Honest labels. Measurable pipeline.</p>
+    </div>
+
+    <div class="st__demo">
+      <VisibilityCard />
+    </div>
+  </div>
+</section>
+
+<style>
+  .st {
+    background: var(--paper);
+    padding: clamp(4.5rem, 9vw, 7.5rem) 1.5rem;
+  }
+
+  /* Copy left, product card right. */
+  .st__wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    align-items: center;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 1000px) {
+    .st__wrap {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4.5rem;
+    }
+  }
+
+  /* The whole left column runs at 70% of its former type scale — every value
+     below is the old one × 0.7. Buttons keep the global size: they are
+     controls, and shrinking them breaks the 44px touch target. */
+  .st__eyebrow {
+    font-size: 0.7rem;
+  }
+
+  .st__title {
+    margin-top: 0.9rem;
+    font-size: clamp(2.24rem, 4.34vw, 3.85rem);
+  }
+
+  /* Each line is masked so the reveal wipes rather than fades. */
+  .st__line {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.05em;
+  }
+
+  .st__inner {
+    display: block;
+    will-change: transform;
+  }
+
+  .st__lede {
+    margin-top: 1.6rem;
+    max-width: 28rem;
+    font-size: clamp(0.74rem, 0.95vw, 0.85rem);
+  }
+
+  .st__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2.2rem;
+  }
+
+  .st__trust {
+    margin-top: 1.5rem;
+    font-size: 0.62rem;
+    font-weight: 500;
+    color: var(--ink-faint);
+    letter-spacing: -0.008em;
+  }
+
+  .st__demo {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  @media (min-width: 1000px) {
+    .st__demo {
+      justify-content: flex-end;
+    }
+  }
+</style>

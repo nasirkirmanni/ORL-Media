@@ -1,0 +1,488 @@
+---
+/* Pinned 3D card wall: a scatter of product surfaces floating at different
+   depths while a giant ORL MEDIA wordmark rises from below the fold, passes
+   OVER the cards, and exits the top. Positions/rotation/depth come from
+   per-card custom properties; cardwall-motion.ts owns the scroll scrub. */
+---
+
+<section class="cw" id="wall" data-cw aria-label="The ORL demand engine">
+  <div class="cw__sticky">
+    <div class="cw__canvas">
+      <!-- AI search result -->
+      <article class="cw__card cw__card--lg" style="--x:1%;--y:20%;--w:29%;--r:-1.5deg;--d:0.85" data-wall-card data-depth="0.85">
+        <p class="cw__eyebrow">AI search (ChatGPT)</p>
+        <p class="cw__q">Which Dubai developers have the best handover record?</p>
+        <p class="cw__body">
+          Meridian Developments is consistently cited for on-time handover across Marina and JVC,
+          with published completion data and verified escrow milestones buyers can check.
+        </p>
+        <p class="cw__src">Sources: 1. propertyfinder.ae 2. dld.gov.ae 3. meridian.ae</p>
+      </article>
+
+      <!-- Launch signal -->
+      <article class="cw__card cw__card--sm" style="--x:20%;--y:9%;--w:16%;--r:1.2deg;--d:0.5" data-wall-card data-depth="0.5">
+        <p class="cw__mini">New tower launched</p>
+        <p class="cw__minisub">Marina Heights</p>
+      </article>
+
+      <!-- Dark social card -->
+      <article class="cw__card cw__card--dark" style="--x:36%;--y:5%;--w:26%;--r:-0.8deg;--d:1" data-wall-card data-depth="1">
+        <div class="cw__row">
+          <span class="cw__dot" aria-hidden="true"></span>
+          <div>
+            <p class="cw__name">ORL Media</p>
+            <p class="cw__handle">@orlmedia_ai · 1h</p>
+          </div>
+        </div>
+        <p class="cw__tweet">
+          Helping developers and brokerages get discovered by AI, earn buyer trust, and grow
+          enquiries that compound.
+        </p>
+        <p class="cw__stats">128 · 24 · 48 · 2.1K</p>
+      </article>
+
+      <!-- Intent signals -->
+      <article class="cw__card" style="--x:64%;--y:3%;--w:29%;--r:1deg;--d:0.75" data-wall-card data-depth="0.75">
+        <p class="cw__eyebrow">Signal detected</p>
+        <p class="cw__h">High-intent buyer detected</p>
+        <p class="cw__sub">Marina Heights · Intent 94/100</p>
+        <ul class="cw__list" role="list">
+          <li><span>Viewed 3 floor plans</span><em>2m ago</em></li>
+          <li><span>Mortgage pre-approval</span><em>1h ago</em></li>
+          <li><span>Saved to shortlist</span><em>3h ago</em></li>
+        </ul>
+      </article>
+
+      <!-- Share of answer -->
+      <article class="cw__card" style="--x:29%;--y:31%;--w:20%;--r:-1deg;--d:0.62" data-wall-card data-depth="0.62">
+        <p class="cw__eyebrow">Visibility overview</p>
+        <p class="cw__label">Share of Answer</p>
+        <p class="cw__big">61%<em>↑ 27 pts</em></p>
+        <svg class="cw__spark" viewBox="0 0 120 34" preserveAspectRatio="none" aria-hidden="true">
+          <polyline points="0,30 20,26 40,27 60,18 80,20 100,10 120,4" />
+        </svg>
+      </article>
+
+      <!-- Proof -->
+      <article class="cw__card" style="--x:62%;--y:31%;--w:31%;--r:-1.4deg;--d:0.9" data-wall-card data-depth="0.9">
+        <p class="cw__eyebrow">Proof system</p>
+        <p class="cw__h">Enquiry stalled before viewing</p>
+        <p class="cw__sub">Marina Heights · Trust 87/100</p>
+        <ul class="cw__list" role="list">
+          <li><span>Days since enquiry</span><em>14 · median 6</em></li>
+          <li><span>Payment plan shared</span><em class="ok">Sent</em></li>
+          <li><span>Handover record match</span><em>94%</em></li>
+        </ul>
+        <p class="cw__win">AED 1.9M reservation unblocked</p>
+      </article>
+
+      <!-- Centre statement -->
+      <article class="cw__card cw__card--mid" style="--x:39%;--y:45%;--w:23%;--r:0.6deg;--d:1" data-wall-card data-depth="1">
+        <span class="cw__mark-dot" aria-hidden="true"></span>
+        <p class="cw__stmt">Three systems.<br />One demand engine.</p>
+        <p class="cw__legend">Audit · Engineering · Intelligence</p>
+      </article>
+
+      <!-- Proof stat -->
+      <article class="cw__card cw__card--sm" style="--x:1%;--y:53%;--w:16%;--r:1.4deg;--d:0.45" data-wall-card data-depth="0.45">
+        <p class="cw__mini">40+</p>
+        <p class="cw__minisub">Developers and brokerages engineered for AI answers</p>
+      </article>
+
+      <!-- Testimonial -->
+      <article class="cw__card" style="--x:5%;--y:64%;--w:24%;--r:-1.1deg;--d:0.7" data-wall-card data-depth="0.7">
+        <p class="cw__quote">
+          “ORL took us from invisible in AI search to the cited answer for off-plan Dubai.”
+        </p>
+        <p class="cw__by">Founder, Meridian Developments</p>
+      </article>
+
+      <!-- Metrics -->
+      <article class="cw__card" style="--x:31%;--y:66%;--w:22%;--r:0.9deg;--d:0.8" data-wall-card data-depth="0.8">
+        <p class="cw__eyebrow">Metrics overview</p>
+        <p class="cw__label">Qualified enquiries</p>
+        <p class="cw__big">284<em>↑ 24</em></p>
+        <div class="cw__bars" aria-hidden="true">
+          <span style="height:38%"></span><span style="height:52%"></span>
+          <span style="height:46%"></span><span style="height:88%"></span>
+        </div>
+        <p class="cw__src">Influenced by 14 high-intent buyers</p>
+      </article>
+
+      <!-- AI insight -->
+      <article class="cw__card" style="--x:57%;--y:67%;--w:23%;--r:-0.7deg;--d:0.55" data-wall-card data-depth="0.55">
+        <p class="cw__eyebrow">AI insight</p>
+        <p class="cw__body">
+          Enquiry growth came mainly from 14 high-intent buyers who first met the brand inside an
+          AI answer about payment plans.
+        </p>
+        <p class="cw__link">View full report →</p>
+      </article>
+    </div>
+
+    <p class="cw__wordmark" data-cw-mark aria-hidden="true">ORL MEDIA</p>
+  </div>
+</section>
+
+<style>
+  .cw {
+    /* Pinned run: the cards' full sweep happens inside this budget. */
+    height: 300svh;
+    background: var(--paper);
+  }
+
+  /* `position: sticky` forms the stacking context the blend resolves in, so
+     the page colour lives HERE (not on the section) — it has to be part of
+     the wordmark's backdrop for `difference` to resolve against it. */
+  .cw__sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: var(--paper);
+  }
+
+  /* No `perspective` here: it would isolate the cards in their own stacking
+     context and the wordmark could no longer blend against them. Depth comes
+     from scale + shadow instead. */
+  .cw__canvas {
+    position: relative;
+    width: min(1560px, 97vw);
+    height: min(86svh, 900px);
+  }
+
+  .cw__card {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    padding: 0.85rem 0.95rem;
+    background: var(--paper);
+    border-radius: 5px;
+    /* Three stacked layers keyed to depth: a tight contact shadow, a mid
+       shadow that separates the card from its neighbours, and a wide ambient
+       one. Near cards cast further and darker than far ones. */
+    box-shadow:
+      0 1px 1px rgba(0, 0, 0, 0.05),
+      0 calc(2px + var(--d) * 6px) calc(6px + var(--d) * 14px)
+        rgba(0, 0, 0, calc(0.04 + var(--d) * 0.05)),
+      0 calc(10px + var(--d) * 26px) calc(26px + var(--d) * 52px)
+        rgba(0, 0, 0, calc(0.05 + var(--d) * 0.1));
+    /* A defined edge reads as a physical sheet once the cards are tilted. */
+    border: 1px solid rgba(0, 0, 0, 0.055);
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+
+  /* Bordered so it still separates from the black room behind it. */
+  .cw__card--dark {
+    background: #1d1d1f;
+    color: #f5f5f7;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .cw__card--mid {
+    text-align: center;
+    padding: 1.4rem 1.1rem;
+  }
+
+  .cw__card--sm {
+    padding: 0.7rem 0.8rem;
+  }
+
+  /* ── card internals ─────────────────────────────────────────────── */
+  .cw__eyebrow {
+    font-size: 0.5rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .cw__q {
+    margin-top: 0.5rem;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    background: var(--paper-2);
+    border-radius: 8px;
+  }
+
+  .cw__body {
+    margin-top: 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.008em;
+    color: var(--ink-dim);
+  }
+
+  .cw__src {
+    margin-top: 0.5rem;
+    font-size: 0.52rem;
+    color: var(--ink-faint);
+  }
+
+  .cw__h {
+    margin-top: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .cw__sub {
+    margin-top: 0.15rem;
+    font-size: 0.6rem;
+    font-weight: 500;
+    color: var(--ink-faint);
+  }
+
+  .cw__list {
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cw__list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.3rem 0;
+    border-top: 1px solid var(--line);
+    font-size: 0.62rem;
+    font-weight: 450;
+    color: var(--ink-dim);
+  }
+
+  .cw__list em {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--ink-faint);
+  }
+
+  .cw__list em.ok {
+    color: var(--good);
+  }
+
+  .cw__win {
+    margin-top: 0.55rem;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.64rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--good);
+    background: rgba(29, 138, 78, 0.09);
+    border-radius: 8px;
+  }
+
+  .cw__label {
+    margin-top: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .cw__big {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    margin-top: 0.15rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+
+  .cw__big em {
+    font-style: normal;
+    font-size: 0.58rem;
+    font-weight: 600;
+    color: var(--good);
+  }
+
+  .cw__spark {
+    width: 100%;
+    height: 34px;
+    margin-top: 0.4rem;
+  }
+
+  .cw__spark polyline {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .cw__bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.3rem;
+    height: 42px;
+    margin-top: 0.5rem;
+  }
+
+  .cw__bars span {
+    flex: 1;
+    background: var(--paper-2);
+    border-radius: 4px;
+  }
+
+  .cw__bars span:last-child {
+    background: var(--ink);
+  }
+
+  .cw__row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .cw__dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #f5f5f7;
+    flex: none;
+  }
+
+  .cw__name {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .cw__handle {
+    font-size: 0.55rem;
+    color: #a1a1a6;
+  }
+
+  .cw__tweet {
+    margin-top: 0.5rem;
+    font-size: 0.68rem;
+    font-weight: 450;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+
+  .cw__stats {
+    margin-top: 0.55rem;
+    font-size: 0.55rem;
+    color: #a1a1a6;
+  }
+
+  .cw__mini {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .cw__minisub {
+    margin-top: 0.15rem;
+    font-size: 0.55rem;
+    font-weight: 450;
+    line-height: 1.4;
+    color: var(--ink-faint);
+  }
+
+  .cw__mark-dot {
+    display: block;
+    width: 9px;
+    height: 9px;
+    margin: 0 auto 0.7rem;
+    background: var(--ink);
+    transform: rotate(45deg);
+  }
+
+  .cw__stmt {
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+  }
+
+  .cw__legend {
+    margin-top: 0.6rem;
+    font-size: 0.52rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .cw__quote {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+  }
+
+  .cw__by {
+    margin-top: 0.6rem;
+    font-size: 0.55rem;
+    color: var(--ink-faint);
+  }
+
+  .cw__link {
+    margin-top: 0.6rem;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── the blended wordmark ───────────────────────────────────────── */
+  /* Held centred while the cards sweep past. `mix-blend-mode: difference`
+     inverts the glyphs against whatever sits behind them: over the white page
+     they resolve to black, and over a dark card they flip back to white.
+     Opacity is animated on THIS element — putting it on a wrapper would
+     create a stacking context and kill the blend. */
+  .cw__wordmark {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 20;
+    margin: 0;
+    font-family: var(--sans);
+    /* Sized so the nine glyphs span ~85% of the viewport at any width. */
+    font-size: 16.5vw;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    white-space: nowrap;
+    color: #fff;
+    transform: translate3d(-50%, -50%, 0);
+    mix-blend-mode: difference;
+    opacity: 0;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Blend modes can't resolve against a scrim that isn't there — if the user
+     asks for reduced transparency, fall back to plain white type. */
+  @media (prefers-reduced-transparency: reduce) {
+    .cw__wordmark {
+      mix-blend-mode: normal;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .cw__canvas {
+      transform: scale(0.82);
+    }
+  }
+
+  /* No pinned scrub without motion — show a single settled frame. */
+  @media (prefers-reduced-motion: reduce) {
+    .cw {
+      height: 100svh;
+    }
+
+    .cw__wordmark {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,201 @@
+---
+/* The dark counterpart to a service row: an inset grouped list on a dark
+   material, after iOS's dark grouped tables. The material reads as a surface
+   — gradient, a bright top edge where light catches it, deep layered shadow —
+   and each line is a cell that responds on pointer-down.
+
+   Colour tokens come from the shared .mock--dark block, so this stays in step
+   with the dark cards on the homepage. */
+
+interface Props {
+  label: string;
+  items: string[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<div class="pn mock--dark" data-panel>
+  <div class="pn__bar">
+    <span class="pn__label">{label}</span>
+    <span class="pn__chip">{items.length} parts</span>
+  </div>
+
+  <ol class="pn__list" role="list">
+    {
+      items.map((item, i) => (
+        <li class="pn__cell" data-panel-item>
+          <span class="pn__idx" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span class="pn__text">{item}</span>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  /* The material: not a flat fill — a slight top-lit gradient, a bright inner
+     top edge (light catching the surface), and a shadow that reads as
+     thickness. Bigger surface, deeper shadow. */
+  .pn {
+    padding: 1.15rem 1.15rem 1.25rem;
+    background: linear-gradient(180deg, #2b2b29 0%, #232321 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--r-md);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      0 1px 2px rgba(0, 0, 0, 0.14),
+      0 12px 28px rgba(0, 0, 0, 0.2),
+      0 28px 64px rgba(0, 0, 0, 0.22);
+  }
+
+  .pn__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.15rem 0.35rem 1.05rem;
+  }
+
+  /* Small text over a dark material wants a touch more weight and tracking,
+     not a fainter grey — vibrancy, not dimness. */
+  .pn__label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  .pn__chip {
+    flex: none;
+    padding: 0.22rem 0.65rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink-dim);
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: var(--r-pill);
+  }
+
+  /* Inset grouped list: one recessed well, cells separated by hairlines that
+     stop short of the edges, iOS-style. */
+  .pn__list {
+    margin: 0;
+    padding: 0.25rem;
+    list-style: none;
+    background: rgba(0, 0, 0, 0.22);
+    border-radius: 12px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+
+  .pn__cell {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0 0.8rem;
+    padding: 0.78rem 0.85rem;
+    border-radius: 9px;
+    /* Instant on hover-in — response first; the ease only shapes the exit. */
+    transition: background-color 0.18s var(--ease-apple);
+  }
+
+  .pn__cell:hover {
+    background: rgba(255, 255, 255, 0.055);
+    transition-duration: 0s;
+  }
+
+  /* Press feedback on pointer-down, never on release. */
+  .pn__cell:active {
+    background: rgba(255, 255, 255, 0.085);
+    transform: scale(0.992);
+  }
+
+  /* Hairline separators between cells, inset from both ends. */
+  .pn__cell + .pn__cell::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0.85rem;
+    right: 0.85rem;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  /* Hovering a cell hides the hairlines touching it, like iOS selection. */
+  .pn__cell:hover::before,
+  .pn__cell:hover + .pn__cell::before {
+    opacity: 0;
+  }
+
+  .pn__idx {
+    font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    /* Tabular by nature; the accent carries the "step" reading the old green
+       ticks used to. */
+    color: var(--accent);
+    opacity: 0.85;
+  }
+
+  .pn__text {
+    font-size: 0.95rem;
+    font-weight: 450;
+    line-height: 1.55;
+    letter-spacing: -0.005em;
+    color: var(--ink-dim);
+  }
+
+  .pn__cell:hover .pn__text {
+    color: var(--ink);
+  }
+
+  @media (prefers-contrast: more) {
+    .pn {
+      background: #202020;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  /* Materialize, don't just fade: the panel arrives as a surface — scale and
+     blur settle together — and the cells follow, each from slightly below,
+     critically damped (no overshoot: nothing here carried momentum). */
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-panel]')) {
+    if (reducedMotion) continue;
+
+    const items = panel.querySelectorAll<HTMLElement>('[data-panel-item]');
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+
+    tl.fromTo(
+      panel,
+      { autoAlpha: 0, y: 26, scale: 0.965, filter: 'blur(6px)' },
+      { autoAlpha: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.65, clearProps: 'filter,transform' },
+      0,
+    ).from(
+      items,
+      { autoAlpha: 0, y: 12, stagger: 0.07, duration: 0.45, clearProps: 'transform' },
+      0.18,
+    );
+
+    tl.progress(0.0001).pause();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.disconnect();
+          tl.play();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(panel);
+  }
+</script>

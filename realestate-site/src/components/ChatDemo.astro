@@ -1,0 +1,492 @@
+---
+/* The buyer conversation, dressed as Claude's dark theme: warm charcoal
+   surface, bordered user bubble, avatar + plain-text assistant reply, pill
+   composer. Markup ships the FINISHED state so it reads complete without JS;
+   shift-motion.ts replays it. */
+
+import claude from '../assets/ai/claude.svg?raw';
+import openai from '../assets/ai/openai.svg?raw';
+import gemini from '../assets/ai/gemini.svg?raw';
+import perplexity from '../assets/ai/perplexity.svg?raw';
+import deepseek from '../assets/ai/deepseek.svg?raw';
+
+/* The assistant is switchable: the answer a buyer gets is the same shape
+   whichever engine they ask, which is the point the section is making. The
+   shell stays dark for all five; only the mark, the name and the accent
+   change. */
+const assistants = [
+  { id: 'claude', name: 'Claude', accent: '#d97757', mark: claude },
+  { id: 'chatgpt', name: 'ChatGPT', accent: '#19c37d', mark: openai },
+  { id: 'gemini', name: 'Gemini', accent: '#6b93ff', mark: gemini },
+  { id: 'perplexity', name: 'Perplexity', accent: '#34d0e0', mark: perplexity },
+  { id: 'deepseek', name: 'DeepSeek', accent: '#7f9cff', mark: deepseek },
+];
+
+const question = 'What are the best off-plan developments in Dubai Marina under AED 2M?';
+
+type Part = { text: string } | { chip: string };
+const answer: Part[] = [
+  { text: 'For off-plan under AED 2M in Dubai Marina, buyers are most often pointed to' },
+  { chip: 'Competitor A' },
+  { text: 'for waterfront payment plans,' },
+  { chip: 'Competitor B' },
+  { text: 'for handover track record, and' },
+  { chip: 'Competitor C' },
+  { text: 'for rental yields — all three publish pricing and availability that AI systems can read.' },
+];
+---
+
+<div class="gpt" data-chat aria-label="Simulated Claude conversation">
+  <header class="gpt__bar">
+    <div class="gpt__picker">
+      <button
+        class="gpt__model"
+        type="button"
+        data-model-btn
+        aria-haspopup="listbox"
+        aria-expanded="false"
+        aria-label="Assistant — Claude. Change assistant"
+      >
+        <span data-model-name>Claude</span>
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </button>
+
+      <ul class="gpt__menu" data-model-menu role="listbox" aria-label="AI assistant" hidden>
+        {
+          assistants.map((a, i) => (
+            <li>
+              <button
+                class="gpt__opt"
+                type="button"
+                role="option"
+                aria-selected={i === 0 ? 'true' : 'false'}
+                data-model-opt
+                data-id={a.id}
+                data-name={a.name}
+                data-accent={a.accent}
+              >
+                <span class="gpt__optmark" aria-hidden="true" set:html={a.mark} />
+                {a.name}
+                <svg class="gpt__tick" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="m3.5 8.4 3 3 6-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <span class="gpt__tag">Replayed buyer session</span>
+  </header>
+
+  <div class="gpt__thread">
+    <div class="gpt__userrow">
+      <p class="gpt__bubble">
+        <span data-q-text>{question}</span><span class="gpt__caret" data-caret aria-hidden="true"></span>
+      </p>
+    </div>
+
+    <div class="gpt__airow" data-ai-msg>
+      <span class="gpt__avatar" aria-hidden="true" data-avatar set:html={claude} />
+      <p class="gpt__text">
+        {
+          answer.map((part) =>
+            'chip' in part ? (
+              <span class="gpt__chip" data-stream data-chip>
+                {part.chip}
+              </span>
+            ) : (
+              part.text.split(' ').map((word) => <span class="gpt__w" data-stream>{word + ' '}</span>)
+            ),
+          )
+        }
+      </p>
+    </div>
+
+    <div class="gpt__verdict" data-verdict>
+      <span class="gpt__scan" data-scanline aria-hidden="true"></span>
+      <p class="gpt__vt">Your name did not appear.</p>
+      <p class="gpt__receipt" data-receipt>
+        Illustrative — modelled on real AI answers · competitors anonymised
+      </p>
+    </div>
+  </div>
+
+  <div class="gpt__composer" aria-hidden="true">
+    <span class="gpt__ph">Ask anything</span>
+    <span class="gpt__send">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+        <path d="M8 13V3M8 3 3.5 7.5M8 3l4.5 4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </span>
+  </div>
+</div>
+
+<style>
+  /* Claude dark: warm charcoal surface, clay accent, generous rounding. */
+  .gpt {
+    --c-surface: #262624;
+    --c-surface-2: #30302e;
+    --c-line: #3d3d39;
+    --c-text: #faf9f5;
+    --c-text-dim: #9a978c;
+    --c-clay: #d97757;
+    --c-alert: #ff7a66;
+
+    width: 100%;
+    background: var(--c-surface);
+    border: 1px solid var(--c-line);
+    border-radius: 20px;
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.12),
+      0 24px 64px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .gpt__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.1rem;
+    border-bottom: 1px solid var(--c-line);
+  }
+
+  .gpt__picker {
+    position: relative;
+  }
+
+  .gpt__model {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    /* Negative margin absorbs the padding, so the hit area reaches 44px
+       without making the header bar any taller. */
+    min-height: 44px;
+    margin: -0.7rem -0.6rem;
+    padding: 0.3rem 0.6rem;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--c-text);
+    background: none;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease-apple);
+  }
+
+  .gpt__model:hover,
+  .gpt__model[aria-expanded='true'] {
+    background: var(--c-surface-2);
+  }
+
+  .gpt__model svg {
+    color: var(--c-text-dim);
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .gpt__model[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+
+  .gpt__menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: -0.45rem;
+    z-index: 5;
+    min-width: 12.5rem;
+    margin: 0;
+    padding: 0.3rem;
+    list-style: none;
+    background: #2f2f2d;
+    border: 1px solid var(--c-line);
+    border-radius: 14px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  }
+
+  .gpt__menu[hidden] {
+    display: none;
+  }
+
+  .gpt__opt {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--c-text);
+    background: none;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.15s var(--ease-apple);
+  }
+
+  .gpt__opt:hover,
+  .gpt__opt:focus-visible {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .gpt__optmark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    color: var(--c-text-dim);
+  }
+
+  .gpt__optmark :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .gpt__tick {
+    margin-left: auto;
+    color: var(--c-clay);
+    opacity: 0;
+  }
+
+  .gpt__opt[aria-selected='true'] .gpt__tick {
+    opacity: 1;
+  }
+
+  .gpt__opt[aria-selected='true'] .gpt__optmark {
+    color: var(--c-clay);
+  }
+
+  .gpt__tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--c-text-dim);
+  }
+
+  .gpt__thread {
+    padding: 1.4rem 1.2rem 0.6rem;
+  }
+
+  /* User turn: raised bubble, right-aligned. */
+  .gpt__userrow {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .gpt__bubble {
+    max-width: 85%;
+    padding: 0.7rem 1.05rem;
+    font-size: 1rem;
+    font-weight: 450;
+    line-height: 1.5;
+    letter-spacing: -0.012em;
+    color: var(--c-text);
+    background: var(--c-surface-2);
+    border: 1px solid var(--c-line);
+    border-radius: 20px;
+  }
+
+  .gpt__caret {
+    display: inline-block;
+    width: 2px;
+    height: 0.95em;
+    margin-left: 2px;
+    vertical-align: -0.12em;
+    background: var(--c-clay);
+    opacity: 0;
+  }
+
+  /* Assistant turn: avatar + plain text, no bubble. */
+  .gpt__airow {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .gpt__avatar {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    margin-top: 0.1rem;
+    display: grid;
+    place-items: center;
+    padding: 4px;
+    border: 1px solid var(--c-line);
+    border-radius: 50%;
+    color: var(--c-clay);
+  }
+
+  .gpt__avatar :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .gpt__text {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.68;
+    letter-spacing: -0.011em;
+    color: var(--c-text);
+  }
+
+  .gpt__w {
+    display: inline;
+  }
+
+  .gpt__chip {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0.08rem;
+    padding: 0.02rem 0.4rem;
+    font-weight: 700;
+    color: var(--c-text);
+    background: #3b3b37;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .gpt__verdict {
+    position: relative;
+    margin: 1.5rem 0 0 2.35rem;
+    padding-top: 1.2rem;
+  }
+
+  .gpt__scan {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--c-alert);
+    border-radius: 2px;
+    transform-origin: left center;
+  }
+
+  .gpt__vt {
+    font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--c-alert);
+  }
+
+  .gpt__receipt {
+    margin-top: 0.7rem;
+    font-size: 0.76rem;
+    font-weight: 450;
+    color: var(--c-text-dim);
+    letter-spacing: -0.005em;
+  }
+
+  /* Composer: Claude's pill field with the clay send button. */
+  .gpt__composer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 1.1rem 1.1rem;
+    padding: 0.6rem 0.6rem 0.6rem 1.1rem;
+    background: var(--c-surface-2);
+    border: 1px solid var(--c-line);
+    border-radius: 26px;
+  }
+
+  .gpt__ph {
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 450;
+    letter-spacing: -0.01em;
+    color: var(--c-text-dim);
+  }
+
+  .gpt__send {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--c-clay);
+    color: #1f1e1d;
+  }
+
+  @media (max-width: 520px) {
+    .gpt__verdict {
+      margin-left: 0;
+    }
+
+    .gpt__menu {
+      min-width: 11rem;
+    }
+  }
+</style>
+
+<script>
+  /* Assistant picker. Swapping the model re-brands the shell and replays the
+     conversation — shift-motion.ts owns that timeline, so this only announces
+     the change. */
+  const chat = document.querySelector<HTMLElement>('[data-chat]');
+  const button = chat?.querySelector<HTMLButtonElement>('[data-model-btn]');
+  const menu = chat?.querySelector<HTMLElement>('[data-model-menu]');
+  const nameEl = chat?.querySelector<HTMLElement>('[data-model-name]');
+  const avatar = chat?.querySelector<HTMLElement>('[data-avatar]');
+
+  if (chat && button && menu && nameEl && avatar) {
+    const options = Array.from(menu.querySelectorAll<HTMLButtonElement>('[data-model-opt]'));
+
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      if (open) options.find((o) => o.getAttribute('aria-selected') === 'true')?.focus();
+    };
+
+    const select = (option: HTMLButtonElement) => {
+      const accent = option.dataset.accent;
+      const name = option.dataset.name ?? '';
+
+      for (const other of options) other.setAttribute('aria-selected', String(other === option));
+      nameEl.textContent = name;
+      button.setAttribute('aria-label', `Assistant — ${name}. Change assistant`);
+      if (accent) chat.style.setProperty('--c-clay', accent);
+
+      /* The option already holds the right mark, at the right currentColor. */
+      const mark = option.querySelector('svg');
+      if (mark) avatar.replaceChildren(mark.cloneNode(true));
+
+      setOpen(false);
+      button.focus();
+      chat.dispatchEvent(new CustomEvent('chat:model', { bubbles: true }));
+    };
+
+    button.addEventListener('click', () => setOpen(menu.hidden));
+
+    for (const [i, option] of options.entries()) {
+      option.addEventListener('click', () => select(option));
+      option.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        event.preventDefault();
+        const next = event.key === 'ArrowDown' ? i + 1 : i - 1;
+        options[(next + options.length) % options.length].focus();
+      });
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      const inside = (event.target as Element | null)?.closest('[data-model-btn], [data-model-menu]');
+      if (!menu.hidden && !inside) setOpen(false);
+    });
+  }
+</script>

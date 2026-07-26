@@ -1,0 +1,233 @@
+---
+/* The showreel hero, after bennettandclive.com: full-bleed video panels that
+   wipe up over each other on scroll.
+
+   Titles do NOT ride with the panels — they live in a fixed top-left roller
+   (verified frame-by-frame against the reference): the outgoing title fades
+   and lifts away while the incoming one grows in beneath it. Upcoming titles
+   stack bottom-right and roll up as they are consumed.
+
+   Markup default = slide 1 (no-JS / reduced motion get a clean still). */
+
+const slides = [
+  { id: 1, title: 'Answer Audit', sub: 'Know how AI sees you' },
+  { id: 2, title: 'Real Estate', sub: 'Demand engineering for property brands' },
+  { id: 3, title: 'Market Intelligence', sub: 'Read what buyers ask next' },
+  { id: 4, title: 'ORL Media', sub: 'AI demand engineering for real estate' },
+];
+---
+
+<section class="bch" data-bch aria-label="ORL Media showreel">
+  <div class="bch__sticky">
+    {
+      slides.map((slide, i) => (
+        <div class="bch__panel" data-panel style={`z-index: ${i + 1}`}>
+          <video
+            class="bch__video"
+            src={`/hero/${slide.id}.mp4`}
+            poster={`/hero/${slide.id}.jpg`}
+            muted
+            loop
+            playsinline
+            preload="auto"
+            data-video
+            aria-hidden="true"
+            tabindex="-1"
+          />
+          <span class="bch__scrim" aria-hidden="true" />
+        </div>
+      ))
+    }
+
+    <div class="bch__titles" data-titles>
+      {
+        slides.map((slide) => (
+          <div class="bch__t" data-title>
+            <h2 class="bch__title">{slide.title}</h2>
+            <p class="bch__sub">{slide.sub}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="bch__mark" aria-hidden="true">
+      <span>ORL</span>
+      <span class="bch__amp">&amp;</span>
+      <span>Media</span>
+    </p>
+
+    <ul class="bch__queue" data-queue role="list" aria-hidden="true">
+      {slides.slice(1).map((slide) => <li data-queue-item>{slide.title}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .bch {
+    /* Scroll budget = 100svh (first panel at rest) + 75svh per transition,
+       so a panel covers the screen over three-quarters of a viewport of
+       scroll — quicker than 1:1, still fully parkable at any fraction.
+       This height IS the sensitivity control: raise it to slow the wipe,
+       lower it to speed the wipe up. */
+    height: 325svh;
+    background: #000;
+  }
+
+  .bch__sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  /* Each panel is its own compositor layer, so a wipe is a GPU transform of
+     an already-rasterised surface rather than a repaint of video + scrim. */
+  .bch__panel {
+    position: absolute;
+    inset: 0;
+    transform: translate3d(0, 100%, 0);
+    will-change: transform;
+    backface-visibility: hidden;
+    contain: layout paint;
+  }
+
+  .bch__panel:first-child {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .bch__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  /* Legibility only — one soft pass top-left for the titles, one bottom-right
+     for the queue. The footage stays in charge. */
+  .bch__scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(155deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 42%),
+      linear-gradient(335deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0) 45%);
+  }
+
+  .bch__title,
+  .bch__queue {
+    font-family: var(--sans);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: #fff;
+  }
+
+  /* The roller sits above every panel and never moves with them. Flush to the
+     top-left corner, aligned with the wordmark's inset. */
+  .bch__titles {
+    position: absolute;
+    top: 0;
+    left: 0.9vw;
+    z-index: 30;
+    width: 92vw;
+    height: 1px;
+  }
+
+  .bch__t {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    transform-origin: 0% 0%;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+
+  .bch__t + .bch__t {
+    opacity: 0;
+  }
+
+  /* At this size the font's ascender gap plus the negative half-leading of a
+     0.9 line-height lifts the cap line ~0.26em above the box, which would crop
+     it against the viewport edge. This margin puts the caps back on 0. */
+  .bch__title {
+    margin: 0.2em 0 0;
+    font-size: clamp(3rem, 9vw, 9.5rem);
+    line-height: 0.9;
+  }
+
+  .bch__sub {
+    margin: 0.9rem 0 0 0.15rem;
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .bch__queue {
+    position: absolute;
+    right: 2.2vw;
+    bottom: -0.16em;
+    z-index: 30;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: right;
+    font-size: clamp(2.6rem, 9vw, 9.5rem);
+    line-height: 0.92;
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+
+  .bch__queue li {
+    transform-origin: 100% 50%;
+    will-change: transform, opacity;
+  }
+
+  .bch__mark {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    margin: 0;
+    padding: 0 0.9vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bch {
+      height: 100svh;
+    }
+
+    .bch__queue {
+      display: none;
+    }
+  }
+
+  /* Sized so the longest title ("Market Intelligence") still holds one line —
+     the roller spaces every slide by the FIRST title's height, so a wrapped
+     slide would overlap its neighbours. */
+  @media (max-width: 640px) {
+    .bch__titles {
+      width: 96vw;
+    }
+
+    .bch__title {
+      font-size: clamp(2.15rem, 10.5vw, 4.4rem);
+    }
+
+    .bch__queue {
+      font-size: clamp(1.8rem, 10.5vw, 4.4rem);
+    }
+  }
+</style>

@@ -1,0 +1,194 @@
+---
+/* The labelling system, stated up front. Four bare words carried no meaning on
+   their own, so the band now says what they are for — and reads as a scale
+   running from what we measured to what we are still testing, with a rail that
+   draws through the nodes as it enters view. */
+
+const items = [
+  { title: 'Observed', desc: 'Real AI responses collected' },
+  { title: 'Verified', desc: 'Evidence-backed metrics' },
+  { title: 'Modelled', desc: 'Statistical confidence applied' },
+  { title: 'Experimental', desc: 'Continually improving' },
+];
+---
+
+<section class="hb" data-bar aria-labelledby="hb-heading">
+  <div class="hb__wrap">
+    <p class="hb__lede" id="hb-heading" data-bar-lede>
+      Every figure we publish carries one of these labels &mdash; and a label only ever moves down.
+    </p>
+
+    <ol class="hb__scale" role="list">
+      <span class="hb__rail" data-bar-rail aria-hidden="true"></span>
+
+      {
+        items.map((item) => (
+          <li class="hb__item" data-bar-item>
+            <span class="hb__node" data-bar-node aria-hidden="true" />
+            <span class="hb__title">{item.title}</span>
+            <span class="hb__desc">{item.desc}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .hb {
+    background: var(--paper-2);
+    padding: clamp(3rem, 6vw, 4.5rem) 1.5rem;
+  }
+
+  .hb__wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .hb__lede {
+    max-width: 34rem;
+    margin: 0 auto;
+    font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+    font-weight: 450;
+    line-height: 1.6;
+    letter-spacing: -0.008em;
+    text-align: center;
+    color: var(--ink-dim);
+  }
+
+  .hb__scale {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.2rem 1.5rem;
+    margin: clamp(2.2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 860px) {
+    .hb__scale {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* The rail threads the nodes. It only makes sense as one continuous run, so
+     it is hidden where the scale wraps to two rows. */
+  .hb__rail {
+    display: none;
+    position: absolute;
+    top: 4px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: var(--line-strong);
+    transform-origin: left center;
+  }
+
+  @media (min-width: 860px) {
+    .hb__rail {
+      display: block;
+    }
+  }
+
+  .hb__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    text-align: center;
+  }
+
+  .hb__node {
+    width: 9px;
+    height: 9px;
+    margin-bottom: 0.9rem;
+    border-radius: 50%;
+    background: var(--paper-2);
+    box-shadow: inset 0 0 0 2px var(--accent);
+    /* No transform transition here — the entrance tween owns transform, and a
+       CSS transition on the same property fights it. */
+    transition: box-shadow 0.3s var(--ease-apple);
+  }
+
+  /* The last step is the least settled, so it reads as an outline only. */
+  .hb__item:last-child .hb__node {
+    box-shadow: inset 0 0 0 2px var(--line-strong);
+  }
+
+  /* Ring thickens on hover rather than scaling, for the same reason. */
+  .hb__item:hover .hb__node {
+    box-shadow: inset 0 0 0 4px var(--accent);
+  }
+
+  .hb__item:last-child:hover .hb__node {
+    box-shadow: inset 0 0 0 4px var(--line-strong);
+  }
+
+  .hb__title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .hb__desc {
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    letter-spacing: -0.005em;
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+
+  /* Plays when the band is scrolled to, not on page load — it sits below the
+     fold, so the old hero-timeline entrance had always finished before anyone
+     saw it. The rail draws first and each node lands as it is reached. */
+  const section = document.querySelector<HTMLElement>('[data-bar]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (section && !reducedMotion) {
+    const rail = section.querySelector<HTMLElement>('[data-bar-rail]');
+    const nodes = section.querySelectorAll<HTMLElement>('[data-bar-node]');
+    const items = section.querySelectorAll<HTMLElement>('[data-bar-item]');
+    const lede = section.querySelector<HTMLElement>('[data-bar-lede]');
+
+    const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+
+    if (lede) tl.from(lede, { autoAlpha: 0, y: 14, duration: 0.6 }, 0);
+    if (rail) tl.from(rail, { scaleX: 0, duration: 0.9, ease: 'power2.inOut' }, 0.25);
+
+    tl.fromTo(
+      nodes,
+      { scale: 0 },
+      {
+        scale: 1,
+        transformOrigin: '50% 50%',
+        stagger: 0.16,
+        duration: 0.4,
+        ease: 'back.out(2.4)',
+        clearProps: 'transform',
+      },
+      0.35,
+    ).from(
+      items,
+      { autoAlpha: 0, y: 14, stagger: 0.16, duration: 0.5 },
+      0.42,
+    );
+
+    tl.progress(0.0001).pause();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.disconnect();
+          tl.play();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(section);
+  }
+</script>

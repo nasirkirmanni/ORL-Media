@@ -1,0 +1,166 @@
+---
+import ComparisonCard from './ComparisonCard.astro';
+
+/* Figures from the V2 real-estate market research (mid-2026), all graded
+   medium confidence there. Keep the grade note below honest if these move. */
+const stats = [
+  { value: '82%', label: 'Use AI for housing-market research' },
+  { value: '61.3%', label: 'Of buyer searches now start in AI' },
+  { value: '68%', label: 'Of Google searches end with zero clicks' },
+  { value: '91%', label: 'Of agents are invisible to AI' },
+];
+---
+
+<section class="wy" id="why" aria-labelledby="wy-heading">
+  <div class="wy__wrap">
+    <div class="wy__head">
+      <p class="eyebrow" data-wy-item>Why ORL Media</p>
+      <h2 class="wy__title display" id="wy-heading" data-wy-item>
+        Agencies sell activity.<br />We install infrastructure.
+      </h2>
+      <p class="wy__sub lede" data-wy-item>
+        The playbook most agencies still run was built for a world that no longer exists — portal
+        listings, paid clicks, buyers who called an agent before deciding. Discovery moved into the
+        answer.
+      </p>
+    </div>
+
+    <ul class="wy__stats" role="list" data-wy-item>
+      {
+        stats.map((stat) => (
+          <li class="wy__stat" data-stat>
+            <span class="wy__value">{stat.value}</span>
+            <span class="wy__label">{stat.label}</span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="wy__grade" data-wy-item>
+      Observed — residential real-estate market research, 2025&ndash;2026 · medium confidence
+    </p>
+
+    <div class="wy__card" data-wy-card>
+      <ComparisonCard />
+    </div>
+
+    <div class="wy__close">
+      <p class="wy__punch display" data-wy-item>Don&rsquo;t rent your growth. Own it.</p>
+      <div class="wy__cta" data-wy-item>
+        <a class="btn btn--primary" href="#contact">Book a call</a>
+        <a class="tlink" href="#services">
+          See how the engine works
+          <svg width="7" height="11" viewBox="0 0 7 11" fill="none" aria-hidden="true">
+            <path d="M1.3 1.2 5.6 5.5l-4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .wy {
+    background: var(--paper-2);
+    padding: clamp(5rem, 10vw, 8rem) 1.5rem;
+  }
+
+  .wy__wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .wy__head {
+    max-width: 46rem;
+  }
+
+  .wy__title {
+    margin-top: 0.9rem;
+    font-size: clamp(2.6rem, 5vw, 4.4rem);
+  }
+
+  .wy__sub {
+    margin-top: 1.3rem;
+    max-width: 34rem;
+    font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+  }
+
+  .wy__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 900px) {
+    .wy__stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .wy__stat {
+    padding: 1.6rem 1.5rem;
+    background: var(--paper);
+    border-radius: var(--r-md);
+    transition:
+      transform 0.4s var(--ease-out),
+      box-shadow 0.4s var(--ease-out);
+  }
+
+  .wy__stat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+  }
+
+  .wy__value {
+    display: block;
+    font-size: clamp(2.4rem, 3.6vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+  }
+
+  .wy__label {
+    display: block;
+    margin-top: 0.7rem;
+    font-size: 0.88rem;
+    font-weight: 450;
+    line-height: 1.45;
+    letter-spacing: -0.008em;
+    color: var(--ink-faint);
+  }
+
+  .wy__grade {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    letter-spacing: -0.005em;
+  }
+
+  .wy__card {
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .wy__close {
+    margin-top: clamp(4rem, 8vw, 6rem);
+    text-align: center;
+  }
+
+  .wy__punch {
+    font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+    max-width: 20ch;
+    margin: 0 auto;
+  }
+
+  .wy__cta {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+</style>

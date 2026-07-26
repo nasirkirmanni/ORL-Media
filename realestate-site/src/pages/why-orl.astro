@@ -1,0 +1,221 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const principles = [
+  {
+    title: 'Evidence before opinion',
+    body: 'Every claim we make about your visibility comes with the prompt, the engine and the date that produced it. If we cannot show you the answer we read, we do not report it.',
+  },
+  {
+    title: 'Honest labels',
+    body: 'Findings are labelled Observed, Verified, Modelled or Experimental — and the label never quietly upgrades itself. You always know which numbers are readings and which are estimates.',
+  },
+  {
+    title: 'Re-runnable, not one-off',
+    body: 'An audit you cannot repeat is a slide, not a baseline. Ours is a question set you keep, so next quarter measures the same thing this quarter did.',
+  },
+  {
+    title: 'Built for the buying question',
+    body: 'We work from the questions your buyers actually ask — pulled from enquiries and sales calls — not from search volume for terms nobody says out loud.',
+  },
+];
+
+const contrasts = [
+  {
+    them: 'Reports a "visibility score" with no method attached',
+    us: 'Publishes the question set, the engines and the dates behind every number',
+  },
+  {
+    them: 'Optimises for search rankings and hopes AI follows',
+    us: 'Measures the answer itself, because the answer is what the buyer reads',
+  },
+  {
+    them: 'Delivers a PDF and moves on',
+    us: 'Leaves you a baseline you own and can re-run without us',
+  },
+  {
+    them: 'Treats every market the same',
+    us: 'Works only in real estate, where handover, yield and payment plans decide answers',
+  },
+];
+---
+
+<Base
+  title="Why ORL — ORL Media"
+  description="Evidence-first AI demand engineering: honest labels, re-runnable baselines, and a method built for how property buyers actually ask."
+>
+  <PageHero
+    eyebrow="Why ORL"
+    title="Anyone can claim visibility.<br />We show the answer."
+    lede="The AI visibility market is full of scores nobody can reproduce. Our whole method is built so you can check our work — and re-run it without us."
+  />
+
+  <section class="pr" aria-label="Principles">
+    <div class="pr__wrap">
+      {
+        principles.map((principle, i) => (
+          <article class="pr__card">
+            <span class="pr__num">{String(i + 1).padStart(2, '0')}</span>
+            <h2 class="pr__title">{principle.title}</h2>
+            <p class="pr__body">{principle.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="cmp" aria-labelledby="cmp-heading">
+    <div class="cmp__wrap">
+      <h2 class="cmp__heading display" id="cmp-heading">What that looks like in practice</h2>
+
+      <ul class="cmp__list" role="list">
+        {
+          contrasts.map((row) => (
+            <li class="cmp__row">
+              <p class="cmp__them">
+                <span class="cmp__label">Common practice</span>
+                {row.them}
+              </p>
+              <p class="cmp__us">
+                <span class="cmp__label cmp__label--us">ORL</span>
+                {row.us}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Check our work."
+    lede="Ask for the audit and you will get the prompts, the engines and the dates alongside every finding."
+  />
+</Base>
+
+<style>
+  .pr {
+    padding: clamp(2rem, 5vw, 3rem) 1.5rem clamp(3.5rem, 7vw, 5rem);
+    background: var(--paper);
+  }
+
+  .pr__wrap {
+    display: grid;
+    gap: 1.2rem;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 720px) {
+    .pr__wrap {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .pr__card {
+    padding: 1.8rem 1.7rem 2rem;
+    background: var(--paper-2);
+    border-radius: var(--r-md);
+    transition:
+      transform 0.4s var(--ease-out),
+      box-shadow 0.4s var(--ease-out);
+  }
+
+  .pr__card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+  }
+
+  .pr__num {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+  }
+
+  .pr__title {
+    margin-top: 0.8rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .pr__body {
+    margin-top: 0.7rem;
+    font-size: 0.98rem;
+    font-weight: 450;
+    line-height: 1.6;
+    letter-spacing: -0.008em;
+    color: var(--ink-dim);
+  }
+
+  .cmp {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 1.5rem;
+    background: var(--paper);
+  }
+
+  .cmp__wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .cmp__heading {
+    font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  }
+
+  .cmp__list {
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cmp__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 800px) {
+    .cmp__row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3rem;
+      align-items: start;
+    }
+  }
+
+  .cmp__them,
+  .cmp__us {
+    font-size: 1rem;
+    font-weight: 450;
+    line-height: 1.6;
+    letter-spacing: -0.008em;
+  }
+
+  .cmp__them {
+    color: var(--ink-faint);
+  }
+
+  .cmp__us {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .cmp__label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .cmp__label--us {
+    color: var(--accent);
+  }
+</style>

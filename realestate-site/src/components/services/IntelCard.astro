@@ -1,0 +1,132 @@
+---
+interface Props {
+  flip?: boolean;
+}
+const { flip = false } = Astro.props;
+
+const chartPoints = '0,54 28,48 56,50 84,40 112,44 140,32 168,36 196,24 224,28 252,16 280,10';
+const dots = chartPoints.split(' ').map((pair) => pair.split(',').map(Number));
+
+/* `count` marks the chips that tick up rather than simply popping in. */
+const insights = [
+  { text: 'Payment-plan questions rising', chip: '+38%', tone: 'up', count: '38', prefix: '+', suffix: '%' },
+  { text: 'Yield queries shifting to JVC', chip: 'New', tone: 'new' },
+  { text: 'Compared against 3 new projects', chip: 'Watch', tone: 'watch' },
+] as { text: string; chip: string; tone: string; count?: string; prefix?: string; suffix?: string }[];
+---
+
+<div class={`mock mock--dark ${flip ? 'mock--flip' : ''}`}>
+  <div class="mock__ghost" data-ghost></div>
+  <div class="mock__card" data-mock-card>
+    <div class="mock__head">
+      <span class="mock__title">Monthly brief · March</span>
+      <span class="mock__chip">Illustrative</span>
+    </div>
+
+    <svg class="in__chart" viewBox="0 0 280 64" preserveAspectRatio="none" aria-hidden="true">
+      <polyline class="in__line" data-draw points={chartPoints}></polyline>
+      {dots.map(([x, y]) => <circle class="in__dot" data-dot cx={x} cy={y} r="2.6" />)}
+    </svg>
+
+    <ul class="in" role="list">
+      {
+        insights.map((item) => (
+          <li class="in__item" data-mock-row>
+            <span>{item.text}</span>
+            <span
+              class={`in__chip in__chip--${item.tone}`}
+              data-pop
+              data-count={item.count}
+              data-prefix={item.prefix}
+              data-suffix={item.suffix}
+            >
+              {item.chip}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .mock__ghost {
+    display: none;
+  }
+
+  .in__chart {
+    width: 100%;
+    height: 68px;
+    overflow: visible;
+    margin-top: 0.3rem;
+  }
+
+  .in__line {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .in__dot {
+    fill: var(--accent);
+  }
+
+  .in {
+    margin: 1.3rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .in__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+    font-weight: 450;
+    letter-spacing: -0.01em;
+    color: var(--ink-dim);
+  }
+
+  .in__item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .in__chip {
+    flex: none;
+    padding: 0.16rem 0.6rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    border-radius: var(--r-pill);
+  }
+
+  .in__chip--up {
+    color: var(--good);
+    background: rgba(29, 138, 78, 0.1);
+  }
+
+  .in__chip--new {
+    color: var(--ink);
+    background: var(--paper-2);
+  }
+
+  .in__chip--watch {
+    color: #b26a00;
+    background: rgba(178, 106, 0, 0.1);
+  }
+
+  .mock--dark .in__chip--up {
+    background: rgba(78, 215, 135, 0.16);
+  }
+
+  /* The amber has to lighten to clear contrast on the dark surface. */
+  .mock--dark .in__chip--watch {
+    color: #ffbe4d;
+    background: rgba(255, 190, 77, 0.16);
+  }
+</style>

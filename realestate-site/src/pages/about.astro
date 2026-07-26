@@ -1,0 +1,170 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const labels = [
+  { name: 'Observed', body: 'A reading we took ourselves, with the prompt, engine and date attached.' },
+  { name: 'Verified', body: 'An observation confirmed against an independent second source.' },
+  { name: 'Modelled', body: 'A projection built from observations, with the method stated.' },
+  { name: 'Experimental', body: 'A method we are still testing. Reported, but never as a finding.' },
+];
+
+const beliefs = [
+  {
+    title: 'The buying question moved',
+    body: 'Property buyers used to open ten tabs. Now they open one conversation, ask it in plain language, and act on the two or three names it gives back. The shortlist is formed before anyone visits a website.',
+  },
+  {
+    title: 'Being unreadable is a choice',
+    body: 'Engines recommend what they can read and verify. Pricing locked in a PDF, handover dates buried in a brochure and a track record nobody has published are all decisions — and all of them cost answers.',
+  },
+  {
+    title: 'Unlabelled numbers are noise',
+    body: 'The AI visibility market is full of scores with no method behind them. We would rather show you a smaller number you can reproduce than a bigger one you have to take on faith.',
+  },
+];
+---
+
+<Base
+  title="About — ORL Media"
+  description="ORL Media is an AI demand engineering practice for real estate. Evidence-first method, honest labels, re-runnable baselines."
+>
+  <PageHero
+    eyebrow="About"
+    title="We work on one problem."
+    lede="Buyers ask AI about your market every day. ORL Media exists to make sure the answer includes you — and to prove whether it does."
+  />
+
+  <section class="ab" aria-label="What we believe">
+    <div class="ab__wrap">
+      {
+        beliefs.map((belief) => (
+          <article class="ab__row">
+            <h2 class="ab__title display">{belief.title}</h2>
+            <p class="ab__body lede">{belief.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="lb" aria-labelledby="lb-heading">
+    <div class="lb__wrap">
+      <h2 class="lb__heading display" id="lb-heading">The labels we use</h2>
+      <p class="lb__lede lede">
+        Every figure we hand you carries one of these. They are the reason our reports are shorter
+        than most — and the reason you can act on them.
+      </p>
+
+      <dl class="lb__grid">
+        {
+          labels.map((label) => (
+            <div class="lb__item">
+              <dt>{label.name}</dt>
+              <dd>{label.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Ask us something hard."
+    lede="The fastest way to judge a method is to point it at your own market and read what comes back."
+    cta="Talk to ORL"
+  />
+</Base>
+
+<style>
+  .ab {
+    padding: clamp(2rem, 5vw, 3rem) 1.5rem clamp(3.5rem, 7vw, 5rem);
+    background: var(--paper);
+  }
+
+  .ab__wrap {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .ab__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 860px) {
+    .ab__row {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  .ab__title {
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  }
+
+  .ab__body {
+    font-size: clamp(1rem, 1.3vw, 1.12rem);
+  }
+
+  .lb {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 1.5rem;
+    background: var(--paper-2);
+  }
+
+  .lb__wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .lb__heading {
+    font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  }
+
+  .lb__lede {
+    margin-top: 1.1rem;
+    max-width: 32rem;
+  }
+
+  .lb__grid {
+    display: grid;
+    gap: 1.2rem;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+  }
+
+  @media (min-width: 720px) {
+    .lb__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .lb__item {
+    padding: 1.5rem 1.5rem 1.7rem;
+    background: var(--paper);
+    border-radius: var(--r-md);
+  }
+
+  .lb__item dt {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .lb__item dd {
+    margin: 0.5rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 450;
+    line-height: 1.6;
+    letter-spacing: -0.008em;
+    color: var(--ink-dim);
+  }
+</style>

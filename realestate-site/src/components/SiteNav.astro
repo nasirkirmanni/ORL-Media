@@ -1,0 +1,228 @@
+---
+interface Props {
+  path?: string;
+}
+
+const { path = '/' } = Astro.props;
+
+const links = [
+  { label: 'Services', href: '/services' },
+  { label: 'Case studies', href: '/case-studies' },
+  { label: 'Why ORL', href: '/why-orl' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'About', href: '/about' },
+];
+
+/* A blog post highlights Blog, so match the section rather than the exact
+   path. Current location has to be visible in the nav, not inferred. */
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="nav" data-nav>
+  <div class="nav__inner">
+    <a href="/" class="nav__brand" aria-label="ORL Media — home">
+      <span class="nav__orl">ORL</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Main">
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a href="/contact" class="nav__cta">Request an audit</a>
+  </div>
+</header>
+
+<script>
+  /* Real refraction at the pill's rim (Chromium); Safari and Firefox fall back
+     to frosted blur automatically. The radius is passed explicitly — the pill
+     token is 980px, far larger than the element, which would degenerate the
+     displacement map's rounded rect. */
+  import '../lib/liquid-glass.js';
+
+  const pill = document.querySelector<HTMLElement>('.nav__inner');
+
+  if (pill) {
+    const glass = (window as any).liquidGlass;
+    const apply = () =>
+      glass?.(pill, {
+        scale: -64,
+        chroma: 3,
+        blur: 5,
+        saturate: 1.6,
+        border: 0.14,
+        mapBlur: 9,
+        radius: pill.offsetHeight / 2,
+      });
+
+    /* The pill shrink-wraps its content, so its width settles only once the
+       webfont has swapped in — measure after that, not before. */
+    if (document.fonts?.ready) document.fonts.ready.then(apply);
+    else apply();
+  }
+</script>
+
+<style>
+  /* A floating pill rather than a full-bleed bar: the page runs edge to edge
+     underneath it. Over the showreel it disappears entirely. */
+  .nav {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 40;
+    padding: 0.7rem 0.85rem;
+    transition:
+      opacity 0.4s var(--ease-apple),
+      transform 0.5s var(--ease-out);
+  }
+
+  /* Over the video showreel: lift away entirely. */
+  .nav.is-showreel {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+
+  /* Shrink-wrapped around its own content, centred — a short pill, not a bar.
+     The tint stays translucent so the refraction has something to bend;
+     liquid-glass.js owns the backdrop-filter, this is the dressing. */
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+    width: max-content;
+    max-width: calc(100vw - 1.7rem);
+    height: 58px;
+    margin: 0 auto;
+    padding: 0 0.45rem 0 1.15rem;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.6));
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-radius: var(--r-pill);
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.1),
+      inset 0 1px 1px rgba(255, 255, 255, 0.75),
+      inset 0 -6px 16px rgba(255, 255, 255, 0.12),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    transition: box-shadow 0.4s var(--ease-apple);
+  }
+
+  .nav.is-scrolled .nav__inner {
+    box-shadow:
+      0 14px 38px rgba(0, 0, 0, 0.14),
+      inset 0 1px 1px rgba(255, 255, 255, 0.75),
+      inset 0 -6px 16px rgba(255, 255, 255, 0.12),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  }
+
+  .nav__brand {
+    display: flex;
+    align-items: center;
+    line-height: 1;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  /* Set in Cormorant Garamond. A serif at this size wants open tracking, not
+     the negative display tracking the sans wordmark used. */
+  .nav__orl {
+    font-family: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+    font-size: 1.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .nav__links {
+    display: none;
+    margin-inline: auto;
+    gap: 2.2rem;
+  }
+
+  @media (min-width: 860px) {
+    .nav__links {
+      display: flex;
+    }
+  }
+
+  .nav__links a {
+    position: relative;
+    /* The label is only ~19px tall; the hit area has to be 44px regardless. */
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    text-decoration: none;
+    opacity: 0.85;
+    transition: opacity 0.25s var(--ease-apple);
+  }
+
+  .nav__links a:hover {
+    opacity: 1;
+  }
+
+  /* Weight plus a marker, so the current page isn't signalled by colour
+     alone. */
+  .nav__links a[aria-current='page'] {
+    font-weight: 600;
+    opacity: 1;
+  }
+
+  /* Anchored to the label, not the box — the box is 44px for touch, so a
+     bottom-relative dot would sit outside the pill. */
+  .nav__links a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 0.6rem);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateX(-50%);
+  }
+
+  .nav__cta {
+    margin-left: auto;
+    padding: 0.62rem 1.25rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: #fff;
+    background: var(--accent);
+    border-radius: var(--r-pill);
+    text-decoration: none;
+    transition:
+      background-color 0.25s var(--ease-apple),
+      transform 0.12s ease-out;
+  }
+
+  @media (min-width: 860px) {
+    .nav__cta {
+      margin-left: 0;
+    }
+  }
+
+  .nav__cta:hover {
+    background: var(--accent-hover);
+  }
+
+  .nav__cta:active {
+    transform: scale(0.96);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .nav__inner {
+      background: #fff;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+</style>

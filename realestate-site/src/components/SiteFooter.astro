@@ -1,0 +1,144 @@
+---
+/* Wayfinding for a multi-page site: every page answers "where else can I go"
+   without needing the floating nav pill. */
+const groups = [
+  {
+    label: 'Work',
+    links: [
+      { label: 'Services', href: '/services' },
+      { label: 'Case studies', href: '/case-studies' },
+      { label: 'Why ORL', href: '/why-orl' },
+    ],
+  },
+  {
+    label: 'Company',
+    links: [
+      { label: 'About', href: '/about' },
+      { label: 'Blog', href: '/blog' },
+      { label: 'Request an audit', href: '/contact' },
+    ],
+  },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="ft">
+  <div class="ft__wrap">
+    <div class="ft__brand">
+      <a href="/" class="ft__mark" aria-label="ORL Media — home">ORL</a>
+      <p class="ft__line">AI Demand Engineering &amp; Market Intelligence for real estate.</p>
+    </div>
+
+    <nav class="ft__nav" aria-label="Footer">
+      {
+        groups.map((group) => (
+          <div class="ft__group">
+            <h2 class="ft__label">{group.label}</h2>
+            <ul role="list">
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+
+  <p class="ft__base">&copy; {year} ORL Media. Evidence-first. Honest labels.</p>
+</footer>
+
+<style>
+  .ft {
+    padding: clamp(3.5rem, 7vw, 5.5rem) 1.5rem 2.5rem;
+    background: var(--paper-2);
+    border-top: 1px solid var(--line);
+  }
+
+  .ft__wrap {
+    display: grid;
+    gap: 3rem;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 760px) {
+    .ft__wrap {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  .ft__mark {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .ft__line {
+    margin-top: 0.7rem;
+    max-width: 24rem;
+    font-size: 0.95rem;
+    font-weight: 450;
+    line-height: 1.6;
+    letter-spacing: -0.008em;
+    color: var(--ink-dim);
+  }
+
+  .ft__nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .ft__label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .ft__group ul {
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ft__group li + li {
+    margin-top: 0.1rem;
+  }
+
+  .ft__group a {
+    display: inline-flex;
+    align-items: center;
+    /* Full touch target — the label alone is only ~19px. */
+    min-height: 44px;
+    font-size: 0.95rem;
+    font-weight: 450;
+    letter-spacing: -0.008em;
+    color: var(--ink-dim);
+    text-decoration: none;
+    transition: color 0.2s var(--ease-apple);
+  }
+
+  .ft__group a:hover {
+    color: var(--ink);
+  }
+
+  .ft__base {
+    max-width: 1180px;
+    margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+    font-weight: 450;
+    color: var(--ink-faint);
+  }
+</style>

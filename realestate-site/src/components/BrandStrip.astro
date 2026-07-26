@@ -1,0 +1,55 @@
+---
+/* Wordmarks are typeset approximations, not official logo assets. */
+const brands = ['EMAAR', 'DAMAC', 'COMPASS', "Sotheby's", 'Betterhomes', 'ELLINGTON'];
+---
+
+<section class="bs" data-brands aria-label="Real estate brands">
+  <p class="bs__title">Built for the brands buyers ask AI about</p>
+  <ul class="bs__row" role="list">
+    {brands.map((brand) => <li data-brand>{brand}</li>)}
+  </ul>
+</section>
+
+<style>
+  .bs {
+    background: var(--paper);
+    padding: clamp(3rem, 6vw, 4.5rem) 1.5rem;
+  }
+
+  .bs__title {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    letter-spacing: -0.005em;
+  }
+
+  .bs__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem 3rem;
+    max-width: 1000px;
+    margin: 2rem auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bs__row li {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink-faint);
+    opacity: 0.75;
+    transition:
+      opacity 0.35s var(--ease-apple),
+      color 0.35s var(--ease-apple),
+      transform 0.35s var(--ease-out);
+  }
+
+  .bs__row li:hover {
+    opacity: 1;
+    color: var(--ink);
+    transform: translateY(-2px);
+  }
+</style>

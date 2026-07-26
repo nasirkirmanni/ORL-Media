@@ -1,0 +1,111 @@
+---
+interface Props {
+  flip?: boolean;
+}
+const { flip = false } = Astro.props;
+
+const code = [
+  { key: '"@type"', value: '"ApartmentComplex"' },
+  { key: '"priceRange"', value: '"AED 1.8M – 2.4M"' },
+  { key: '"handover"', value: '"Q4 2027"' },
+  { key: '"yieldObserved"', value: '"7.1%"' },
+];
+
+const checks = ['Pricing — structured', 'Availability — machine-readable', 'Track record — verified'];
+---
+
+<div class={`mock mock--dark ${flip ? 'mock--flip' : ''}`}>
+  <div class="mock__ghost" data-ghost></div>
+  <div class="mock__card" data-mock-card>
+    <div class="mock__head">
+      <span class="mock__title">What AI can read</span>
+      <span class="mock__chip">Illustrative</span>
+    </div>
+
+    <pre class="en__code" aria-label="Structured data example">{
+      code.map((line) => (
+        <span class="en__line" data-code><span class="en__key" data-type>{line.key}</span><span data-type>: {line.value}</span></span>
+      ))
+    }<span class="en__caret" data-code-caret aria-hidden="true"></span></pre>
+
+    <ul class="en" role="list">
+      {
+        checks.map((label) => (
+          <li class="en__item" data-mock-row>
+            <span>{label}</span>
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="m3.5 8.4 3 3 6-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-draw-check />
+            </svg>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  .mock__ghost {
+    display: none;
+  }
+
+  .en__code {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    background: var(--paper-2);
+    border-radius: var(--r-sm);
+    font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+    font-size: 0.76rem;
+    line-height: 1.75;
+    color: var(--ink-dim);
+    overflow-x: auto;
+  }
+
+  .en__line {
+    display: block;
+    white-space: pre;
+  }
+
+  .en__key {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Rides at the end of whichever line is currently being typed. */
+  .en__caret {
+    display: inline-block;
+    width: 0.5em;
+    height: 1.05em;
+    vertical-align: -0.18em;
+    background: var(--accent);
+    opacity: 0;
+  }
+
+  .en {
+    margin: 1.2rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .en__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.62rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+    font-weight: 450;
+    letter-spacing: -0.01em;
+    color: var(--ink-dim);
+  }
+
+  .en__item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .en__item svg {
+    flex: none;
+    color: var(--good);
+  }
+</style>
