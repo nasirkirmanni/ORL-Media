@@ -3,7 +3,7 @@ import Seo from '../components/Seo.astro';
 import { graph, organization, website, faqPage } from '../lib/schema';
 
 import '../styles/global.css';
-import '../styles/revenue-leak.css';
+import '../styles/unseen.css';
 import '../styles/mobile-home.css';
 import { getCollection } from 'astro:content';
 
@@ -532,7 +532,7 @@ import GlassNav from '../components/GlassNav.astro';
     <a href="/audit" class="sitenav__link">Audit</a>
     <a href="/about" class="sitenav__link">About us</a>
     <a href="/results" class="sitenav__link">Case Studies</a>
-    <a href="/blog" class="sitenav__link">Blog</a>
+    <a href="/resources" class="sitenav__link">Resources</a>
     <a href="#" class="sitenav__link">Pricing</a>
   </div>
   <a class="sitenav__pill" href="/book">Book a call</a>
@@ -1035,339 +1035,58 @@ import GlassNav from '../components/GlassNav.astro';
   </div>
 </section>
 
-<!-- ══════════ SECTION 2B — where growth actually breaks ══════════
-     Editorial column grid: four measures divided by hairlines, one selected
-     at a time, its breakdown opening beneath the row.
+<!-- ══════════ SECTION 2B — UNSEEN: the live proof of invisibility ══════════
+     Replaces the Revenue Leak Map (2026-07). Compact two-column beat: the
+     claim on the left ("LLMs don't see you"), and on the right a dark,
+     deliberately generic AI-assistant window that types a buyer's question
+     and answers it with three FICTIONAL brands — the visitor's company
+     conspicuously absent. Same choreography family as the archived AI-demo
+     hero (typed prompt → streamed answers → absence line).
 
-     Loud without dark. The previous dark-slab version got its volume from
-     inversion; this gets it from scale and structure — display-size heading,
-     oversized numerals, 2px rules against 1px dividers, and a tinted active
-     column. Ivory ground throughout, so section 2 → 2B → the vapour bridge
-     stay one continuous environment.
+     Resting DOM is the FINISHED state: every answer line, the full query and
+     the absence line are present in HTML. JS applies the hidden states only
+     when it runs and motion is allowed, so no-JS and reduced-motion visitors
+     see the complete scene. Keeps id="section2b" so nothing anchored breaks. -->
+<section class="unseen" id="section2b" aria-labelledby="unseen-title">
+  <div class="unseen__wrap">
 
-     Tabs, not accordion: there is a single panel region and four controls
-     selecting into it, which is what the tab pattern describes. -->
-<section class="rl" id="section2b" aria-labelledby="rl-title">
-  <div class="rl__wrap">
-
-    <div class="rl__head">
-      <h2 class="rl__title" id="rl-title" data-rl-in>Where brands<br />lose <em>the answer.</em></h2>
-      <p class="rl__lede" data-rl-in>Revenue doesn&rsquo;t disappear. It leaks&mdash;quietly, at every stage of the buyer journey.</p>
+    <div class="unseen__copy">
+      <p class="unseen__eyebrow mono" data-us-in>The blind spot</p>
+      <h2 class="unseen__title" id="unseen-title" data-us-in>LLMs don&rsquo;t<br />see <em>you.</em></h2>
+      <p class="unseen__sub" data-us-in>AI systems can&rsquo;t detect you. When a buyer asks, the assistant answers with total confidence &mdash; names three options, cites its sources &mdash; and you are in none of it.</p>
+      <ul class="unseen__points" data-us-in>
+        <li><b>94%</b> of B2B buyers now use generative AI somewhere in their purchase process.</li>
+        <li>A typical AI answer names <b>two or three</b> brands. There is no page two.</li>
+        <li>Absence isn&rsquo;t ranked lower &mdash; it&rsquo;s <b>never compared at all</b>.</li>
+      </ul>
+      <p class="unseen__hint mono" data-us-in>Watch the answer form. Notice who isn&rsquo;t in it.</p>
     </div>
 
-    <!-- ── the horizontal revenue journey ── -->
-    <div class="rl__journey">
-      <p class="rl__oppo mono" data-rl-in><b>$1M revenue opportunity</b><i>illustrative</i></p>
-      <div class="rl__rail" role="tablist" aria-label="Four stages where revenue leaks">
-        <span class="rl__line" aria-hidden="true"></span>
-        {STAGES.map((s, i) => {
-          const disc = ({
-            visibility: '<circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="1.6"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
-            signals: '<circle cx="12" cy="12" r="2.3" fill="currentColor"/><path d="M7.6 16.4a6 6 0 0 1 0-8.8M16.4 7.6a6 6 0 0 1 0 8.8M5 19a9.5 9.5 0 0 1 0-14M19 5a9.5 9.5 0 0 1 0 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>',
-            proof: '<path d="M12 3l7 3v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z" stroke="currentColor" stroke-width="1.5"/><path d="M9 12l2 2 4-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
-            pricing: '<path d="M4 15l5-5 3 3 8-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
-          })[s.key];
-          return (
-            <button
-              class="rl__stage"
-              role="tab"
-              id={`rl-tab-${i}`}
-              aria-controls={`rl-panel-${i}`}
-              aria-selected={i === 0 ? 'true' : 'false'}
-              tabindex={i === 0 ? '0' : '-1'}
-              data-rl-tab
-              data-rl-in
-              style={`--acc:${s.acc}; --acc-soft:${s.soft}`}
-            >
-              <span class="rl__badge mono">{s.n}</span>
-              <span class="rl__disc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" set:html={disc} /></span>
-              <span class="rl__slabel mono">{s.label}</span>
-              <span class="rl__shead">{s.head}</span>
-              <span class="rl__leak">
-                <span class="rl__leakval">{s.leak}</span>
-                <span class="rl__leaknote">{s.leakNote}</span>
-              </span>
-            </button>
-          );
-        })}
+    <div class="unseen__demo" data-us data-us-in>
+      <div class="uschat" role="img" aria-label="Simulated AI assistant chat: a buyer asks for the best sales automation tools for startups; the assistant recommends three other companies and never mentions yours.">
+        <div class="uschat__bar">
+          <span class="uschat__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="uschat__label mono">AI assistant</span>
+        </div>
+        <div class="uschat__body">
+          <div class="uschat__msg uschat__msg--user">
+            <p class="uschat__q"><span data-us-q data-us-full="best sales automation tools for startups">best sales automation tools for startups</span><i class="uschat__caret" data-us-caret aria-hidden="true"></i></p>
+          </div>
+          <div class="uschat__msg uschat__msg--ai">
+            <p class="uschat__think mono" data-us-think aria-hidden="true">Thinking<span><i></i><i></i><i></i></span></p>
+            <p class="uschat__line" data-us-l>Three tools consistently come up for startups:</p>
+            <ol class="uschat__list">
+              <li class="uschat__line" data-us-l><b>Vantable</b> &mdash; strongest pipeline automation at seed stage</li>
+              <li class="uschat__line" data-us-l><b>Pipeflow Labs</b> &mdash; best sequencing for small teams</li>
+              <li class="uschat__line" data-us-l><b>Quorra</b> &mdash; the usual pick for reporting</li>
+            </ol>
+            <p class="uschat__src mono" data-us-l>Sources: 3 review sites &middot; 2 directories &middot; 0 mentions of you</p>
+          </div>
+        </div>
+        <p class="uschat__absent" data-us-absent>Your company isn&rsquo;t in this answer.<i aria-hidden="true"></i></p>
       </div>
     </div>
 
-    <!-- ── the large dynamic panel ── -->
-    <div class="rl__panels">
-
-      <!-- 01 · VISIBILITY -->
-      <div class="rl__panel" role="tabpanel" id="rl-panel-0" aria-labelledby="rl-tab-0" data-rl-panel style={`--acc:${STAGES[0].acc}; --acc-soft:${STAGES[0].soft}`}>
-        <div class="rl__pin">
-          <div class="rl__phead">
-            <div>
-              <p class="rl__pkicker mono">{STAGES[0].kicker}</p>
-              <h3 class="rl__ph">{STAGES[0].ph}</h3>
-              <p class="rl__psub">{STAGES[0].psub}</p>
-            </div>
-            <a class="rl__cta" href={STAGES[0].href}>{STAGES[0].cta}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-
-          <div class="rl__plats" role="group" aria-label="AI platforms monitored — logos are trademarks of their owners; no endorsement implied">
-            <span class="mono">Monitored</span>
-            <span class="rl__plat" title="OpenAI ChatGPT"><img src="/logos/ai/openai.svg" alt="OpenAI ChatGPT" width="15" height="15" loading="lazy" decoding="async" /></span>
-            <span class="rl__plat" title="Google Gemini"><img src="/logos/ai/gemini.svg" alt="Google Gemini" width="15" height="15" loading="lazy" decoding="async" /></span>
-            <span class="rl__plat" title="Perplexity"><img src="/logos/ai/perplexity.svg" alt="Perplexity" width="15" height="15" loading="lazy" decoding="async" /></span>
-            <span class="rl__plat" title="Microsoft Copilot"><img src="/logos/ai/copilot.svg" alt="Microsoft Copilot" width="15" height="15" loading="lazy" decoding="async" /></span>
-            <span class="rl__plat" title="Claude by Anthropic"><img src="/logos/ai/claude.svg" alt="Claude by Anthropic" width="15" height="15" loading="lazy" decoding="async" /></span>
-          </div>
-
-          <div class="rl__flow">
-            <div class="rl__col">
-              <span class="rl__step mono">Buyer asks AI</span>
-              <div class="rl__card rlv__q">
-                <p class="rlv__qbody"><span data-rl-type>What are the best options in this category for someone like me?</span><span class="rlv__caret" data-rl-caret></span></p>
-                <div class="rlv__qbar">
-                  <span class="rlv__ava" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-                  <span class="rlv__send mono">Sent<span class="rlv__sendbtn" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4 12l16-7-7 16-2.5-6.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span></span>
-                </div>
-              </div>
-            </div>
-
-            <div class="rl__col">
-              <span class="rl__step mono">AI answer &middot; 5.4 vendors</span>
-              <div class="rl__card">
-                <div class="rlv__ansbar"><b>AI Overview</b><svg class="rlv__spark" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.6 5.2L19 10l-5.4 1.7L12 17l-1.6-5.3L5 10l5.4-1.8z"/></svg></div>
-                <div class="rlv__rank" data-rl-step><span class="rlv__rk">1</span><span class="rlv__co" aria-hidden="true">A</span><span class="rlv__cn">Competitor A</span></div>
-                <div class="rlv__rank" data-rl-step><span class="rlv__rk">2</span><span class="rlv__co" aria-hidden="true">B</span><span class="rlv__cn">Competitor B</span></div>
-                <div class="rlv__rank" data-rl-step><span class="rlv__rk">3</span><span class="rlv__co" aria-hidden="true">C</span><span class="rlv__cn">Competitor C</span></div>
-                <div class="rlv__rank rlv__rank--me" data-rl-step><span class="rlv__rk">&ndash;</span><span class="rlv__co" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="rlv__cn">Your Brand</span><span class="rlv__nf">Not found</span></div>
-              </div>
-            </div>
-
-            <div class="rl__col">
-              <span class="rl__step mono">What you&rsquo;re seeing</span>
-              <ul class="rlv__see">
-                <li data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12l2.3 2.3L15.6 9.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Competitors are repeatedly recommended.</span></li>
-                <li data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12l2.3 2.3L15.6 9.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your content exists, but isn&rsquo;t cited.</span></li>
-                <li data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12l2.3 2.3L15.6 9.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Buyers arrive with a pre-built shortlist.</span></li>
-              </ul>
-            </div>
-
-            <div class="rl__col">
-              <span class="rl__step mono">Without / with visibility</span>
-              <div class="rl__card rlv__cmp" data-rl-step>
-                <span class="rlv__cmplab mono">Without visibility</span>
-                <div class="rlv__chips">
-                  <span class="rlv__chip rlv__chip--ai">AI Answer</span><span class="rlv__arrowc">&rarr;</span>
-                  <span class="rlv__chip">Comp A</span><span class="rlv__arrowc">&rarr;</span>
-                  <span class="rlv__chip">Comp B</span><span class="rlv__arrowc">&rarr;</span>
-                  <span class="rlv__chip">Comp C</span>
-                </div>
-              </div>
-              <div class="rl__card rlv__cmp" data-rl-step>
-                <span class="rlv__cmplab mono">With visibility</span>
-                <div class="rlv__chips">
-                  <span class="rlv__chip rlv__chip--ai">AI Answer</span><span class="rlv__arrowc">&rarr;</span>
-                  <span class="rlv__chip rlv__chip--me">Your Brand &uarr;</span><span class="rlv__arrowc">&rarr;</span>
-                  <span class="rlv__chip">Comp A</span><span class="rlv__arrowc">&rarr;</span>
-                  <span class="rlv__chip">Comp B</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="rl__strip">
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.7"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><span class="rl__tileval">Low</span><span class="rl__tilelab">AI answer presence today</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M8 7h12M8 12h12M8 17h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="4" cy="7" r="1.3" fill="currentColor"/><circle cx="4" cy="12" r="1.3" fill="currentColor"/><circle cx="4" cy="17" r="1.3" fill="currentColor"/></svg></span><span><span class="rl__tileval" data-rl-count="5.4" data-rl-dec="1">5.4</span><span class="rl__tilelab">avg vendors named in a typical AI answer</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.6"/></svg></span><span><span class="rl__tileval">Pre&#8209;built</span><span class="rl__tilelab">shortlist formed before your site</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3a6 6 0 0 0-6 6c0 4 6 9 6 9s6-5 6-9a6 6 0 0 0-6-6z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9" r="2" stroke="currentColor" stroke-width="1.6"/></svg></span><span><span class="rl__tileval" data-rl-count="100" data-rl-suffix="+">100+</span><span class="rl__tilelab">buying questions mapped &amp; scored</span></span></div>
-          </div>
-          <p class="rl__note">Illustrative demonstration &middot; the $1M split shows where opportunity leaks, not a client guarantee.</p>
-        </div>
-      </div>
-
-      <!-- 02 · SIGNALS -->
-      <div class="rl__panel" role="tabpanel" id="rl-panel-1" aria-labelledby="rl-tab-1" hidden data-rl-panel style={`--acc:${STAGES[1].acc}; --acc-soft:${STAGES[1].soft}`}>
-        <div class="rl__pin">
-          <div class="rl__phead">
-            <div>
-              <p class="rl__pkicker mono">{STAGES[1].kicker}</p>
-              <h3 class="rl__ph">{STAGES[1].ph}</h3>
-              <p class="rl__psub">{STAGES[1].psub}</p>
-            </div>
-            <a class="rl__cta" href={STAGES[1].href}>{STAGES[1].cta}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-
-          <div class="rl__flow">
-            <div class="rl__col">
-              <span class="rl__step mono">Total market</span>
-              <div class="rl__card">
-                <div class="rls__grid">
-                  <span class="rls__dot"></span><span class="rls__dot"></span><span class="rls__dot rls__dot--hot" data-rl-step></span><span class="rls__dot"></span><span class="rls__dot"></span><span class="rls__dot"></span>
-                  <span class="rls__dot"></span><span class="rls__dot"></span><span class="rls__dot"></span><span class="rls__dot"></span><span class="rls__dot rls__dot--hot" data-rl-step></span><span class="rls__dot"></span>
-                  <span class="rls__dot"></span><span class="rls__dot rls__dot--hot" data-rl-step></span><span class="rls__dot"></span><span class="rls__dot"></span><span class="rls__dot"></span><span class="rls__dot"></span>
-                </div>
-              </div>
-            </div>
-
-            <div class="rl__col">
-              <span class="rl__step mono">Questions rising</span>
-              <div class="rl__card">
-                <div class="rls__sig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 7V5h6v2" stroke="currentColor" stroke-width="1.6"/></svg><b>Timing questions</b><span>+38%</span></div>
-                <div class="rls__sig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Phrasing shift</b><span>vs &rarr; for me</span></div>
-                <div class="rls__sig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v8M9.5 10c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.5-1 1.3-2.5 1.5-2.5.6-2.5 1.6 1 1.6 2.5 1.6 2.5-.6 2.5-1.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><b>Comparison spike</b><span>you vs rival</span></div>
-                <div class="rls__sig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke="currentColor" stroke-width="1.6"/></svg><b>Unclaimed question</b><span>no citation</span></div>
-              </div>
-            </div>
-
-            <div class="rl__col">
-              <span class="rl__step mono">Winnable questions</span>
-              <div class="rl__card">
-                <div class="rls__acct rls__acct--hot" data-rl-step><span class="rlv__co" aria-hidden="true">N</span><b>Northwind</b><span class="rls__badge">High intent</span></div>
-                <div class="rls__acct rls__acct--hot" data-rl-step><span class="rlv__co" aria-hidden="true">A</span><b>Arclight</b><span class="rls__badge">High intent</span></div>
-                <div class="rls__acct" data-rl-step><span class="rlv__co" aria-hidden="true">V</span><b>Vantage</b></div>
-              </div>
-            </div>
-
-            <div class="rl__col">
-              <span class="rl__step mono">Answers engineered</span>
-              <div class="rl__card rlpr__up" data-rl-step>
-                <span class="rlpr__uplab mono">Approved-send queue</span>
-                <span class="rlpr__upval">2 accounts</span>
-                <span class="rlpr__upnote">&ldquo;Why this account, why now&rdquo; drafted from the evidence — a human approves every send.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="rl__strip">
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20v-5M9 20V9M14 20v-8M19 20V5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><span class="rl__tileval" data-rl-count="95" data-rl-suffix="%">95%</span><span class="rl__tilelab">of your market isn&rsquo;t buying this quarter</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="0.6" fill="currentColor"/></svg></span><span><span class="rl__tileval">~5%</span><span class="rl__tilelab">in a buying window right now</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M4 7h16M4 17h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/></svg></span><span><span class="rl__tileval">None</span><span class="rl__tilelab">intent coverage in your stack today</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span><span class="rl__tileval">2&ndash;3 mo</span><span class="rl__tilelab">a hire precedes the evaluation</span></span></div>
-          </div>
-          <p class="rl__note">Illustrative demonstration &middot; the $1M split shows where opportunity leaks, not a client guarantee.</p>
-        </div>
-      </div>
-
-      <!-- 03 · PROOF -->
-      <div class="rl__panel" role="tabpanel" id="rl-panel-2" aria-labelledby="rl-tab-2" hidden data-rl-panel style={`--acc:${STAGES[2].acc}; --acc-soft:${STAGES[2].soft}`}>
-        <div class="rl__pin">
-          <div class="rl__phead">
-            <div>
-              <p class="rl__pkicker mono">{STAGES[2].kicker}</p>
-              <h3 class="rl__ph">{STAGES[2].ph}</h3>
-              <p class="rl__psub">{STAGES[2].psub}</p>
-            </div>
-            <a class="rl__cta" href={STAGES[2].href}>{STAGES[2].cta}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-
-          <div class="rl__flow">
-            <div class="rl__col">
-              <span class="rl__step mono">Deal stalled</span>
-              <div class="rl__card rlp__pipe">
-                <span class="rlp__stage rlp__stage--done" data-rl-step><i></i>Discovery<span class="mono">done</span></span>
-                <span class="rlp__stage rlp__stage--done" data-rl-step><i></i>Evaluation<span class="mono">done</span></span>
-                <span class="rlp__stage rlp__stage--stall" data-rl-step><i></i>Security<span class="mono">stalled</span></span>
-                <span class="rlp__stage" data-rl-step><i></i>Procurement</span>
-                <span class="rlp__stage" data-rl-step><i></i>Committee</span>
-              </div>
-            </div>
-
-            <div class="rl__col">
-              <span class="rl__step mono">Evidence delivered</span>
-              <div class="rl__card">
-                <div class="rlp__ev" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z" stroke="currentColor" stroke-width="1.5"/></svg><b>Security documentation</b></div>
-                <div class="rlp__ev" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><b>Customer case study</b></div>
-                <div class="rlp__ev" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.3 6.3H21l-5.3 4 2 6.4L12 16l-5.7 3.7 2-6.4L3 9.3h6.7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Verified reviews</b></div>
-                <div class="rlp__ev" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 16l5-6 4 3 7-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>ROI evidence</b></div>
-              </div>
-            </div>
-
-            <div class="rl__col">
-              <span class="rl__step mono">Objection cleared</span>
-              <div class="rl__card">
-                <div class="rlp__ev" data-rl-step><svg class="rlp__ok" width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12l2.3 2.3L15.6 9.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Security review cleared</b></div>
-                <div class="rlp__ev" data-rl-step><svg class="rlp__ok" width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12l2.3 2.3L15.6 9.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Committee questions answered</b></div>
-              </div>
-            </div>
-
-            <div class="rl__col">
-              <span class="rl__step mono">Deal advanced</span>
-              <div class="rl__card rlpr__up" data-rl-step>
-                <span class="rlpr__uplab mono">Stall cleared</span>
-                <span class="rlpr__upval">Deal advanced</span>
-                <span class="rlpr__upnote">Evidence fired into the live deal at the stall moment — not filed in a folder.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="rl__strip">
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18l4-8 3 5 3-9 6 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="rl__tileval">40&ndash;60%</span><span class="rl__tilelab">of qualified pipeline ends in no decision</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16 8.5a3 3 0 0 1 0 5.5M18 19c0-2-.8-3.6-2-4.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span><span class="rl__tileval" data-rl-count="13">13</span><span class="rl__tilelab">stakeholders in the median buying committee</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.7"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span><span class="rl__tileval">Low</span><span class="rl__tilelab">stall visibility in your CRM today</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z" stroke="currentColor" stroke-width="1.5"/></svg></span><span><span class="rl__tileval">Dead last</span><span class="rl__tilelab">where vendor collateral ranks in buyer trust</span></span></div>
-          </div>
-          <p class="rl__note">Illustrative demonstration &middot; the $1M split shows where opportunity leaks, not a client guarantee.</p>
-        </div>
-      </div>
-
-      <!-- 04 · PRICING -->
-      <div class="rl__panel" role="tabpanel" id="rl-panel-3" aria-labelledby="rl-tab-3" hidden data-rl-panel style={`--acc:${STAGES[3].acc}; --acc-soft:${STAGES[3].soft}`}>
-        <div class="rl__pin">
-          <div class="rl__phead">
-            <div>
-              <p class="rl__pkicker mono">{STAGES[3].kicker}</p>
-              <h3 class="rl__ph">{STAGES[3].ph}</h3>
-              <p class="rl__psub">{STAGES[3].psub}</p>
-            </div>
-            <a class="rl__cta" href={STAGES[3].href}>{STAGES[3].cta}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-
-          <div class="rl__flow">
-            <div class="rl__col">
-              <span class="rl__step mono">Customer won</span>
-              <div class="rl__card">
-                <div class="rlp__ev" data-rl-step><svg class="rlp__ok" width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M8.4 12l2.3 2.3L15.6 9.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Contract signed</b></div>
-                <div class="rlp__ev" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><b>Onboarding complete</b></div>
-              </div>
-            </div>
-
-            <div class="rl__col">
-              <span class="rl__step mono">Usage growth</span>
-              <div class="rl__card">
-                <svg class="rlpr__spark" viewBox="0 0 120 54" preserveAspectRatio="none" aria-hidden="true">
-                  <path data-rl-spark d="M2 48 L20 44 L38 40 L56 33 L74 27 L92 17 L118 6" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <div class="rls__sig" data-rl-step style="border-top:1px solid var(--hair)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 16l5-6 4 3 7-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Active usage climbing</b><span>+ weekly</span></div>
-              </div>
-            </div>
-
-            <div class="rl__col">
-              <span class="rl__step mono">Expansion signal</span>
-              <div class="rl__card">
-                <div class="rlpr__trig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 16l5-6 4 3 7-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Usage spike detected</b><span>fired</span></div>
-                <div class="rlpr__trig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="2.6" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="9" r="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M4 19c0-2.8 2.2-4.6 5-4.6s5 1.8 5 4.6M15 18c0-1.4.6-2.6 1.6-3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><b>Seat expansion opportunity</b><span>fired</span></div>
-                <div class="rlpr__trig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.3 6.3H21l-5.3 4 2 6.4L12 16l-5.7 3.7 2-6.4L3 9.3h6.7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><b>Premium feature adoption</b><span>fired</span></div>
-              </div>
-            </div>
-
-            <div class="rl__col">
-              <span class="rl__step mono">Channel attributed</span>
-              <div class="rl__card rlpr__up" data-rl-step>
-                <span class="rlpr__uplab mono">AI channel</span>
-                <span class="rlpr__upval">Measured &amp; reported</span>
-                <span class="rlpr__upnote">Enquiries and revenue tied back to the answers that produced them — labelled observed, correlated or modelled.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="rl__strip">
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16l5-6 4 3 7-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="rl__tileval">2&ndash;3</span><span class="rl__tilelab">names in a typical AI recommendation</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v8M9.5 10c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.5-1 1.3-2.5 1.5-2.5.6-2.5 1.6 1 1.6 2.5 1.6 2.5-.6 2.5-1.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span><span><span class="rl__tileval">~60%</span><span class="rl__tilelab">of searches now end without a click</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v8l4 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6" opacity="0.5"/></svg></span><span><span class="rl__tileval">None</span><span class="rl__tilelab">of it visible in your analytics today</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16v10H4z" stroke="currentColor" stroke-width="1.6"/><path d="M4 11h16" stroke="currentColor" stroke-width="1.6"/></svg></span><span><span class="rl__tileval" data-rl-count="100" data-rl-suffix="M+">100M+</span><span class="rl__tilelab">people search with AI every day</span></span></div>
-          </div>
-          <p class="rl__note">Illustrative demonstration &middot; the $1M split shows where opportunity leaks, not a client guarantee.</p>
-        </div>
-      </div>
-
-    </div>
   </div>
 </section>
 
@@ -1403,27 +1122,18 @@ import GlassNav from '../components/GlassNav.astro';
     </div>
   </header>
 
-  <!-- ══════════ CHAPTER FLOW — the four modules share one scroll-fade ══════════
-       The gradient below is a single static layer spanning exactly these four
-       chapters. Nothing animates; the colour drift you perceive is the page
-       scrolling past a still image. Stops are in % of this wrapper, so each
-       chapter owns exactly one quarter and the cycle closes back on ivory. -->
+  <!-- ══════════ CHAPTER FLOW — four modules on the section's own ivory ══════════
+       2026-07: the scroll-driven dark sky (fade layer, weather blobs, and the
+       JS colour driver at the foot of this file) is gone. Chapters sit
+       directly on .orl3's warm ivory and alternate sides — copy left / demo
+       right, then mirrored — a criss-cross editorial sequence. -->
   <div class="orl3__flow">
-    <div class="orl3__fade" aria-hidden="true">
-      <div class="orl3__weather">
-        <i class="orl3__blob orl3__blob--1"></i>
-        <i class="orl3__blob orl3__blob--2"></i>
-        <i class="orl3__blob orl3__blob--3"></i>
-        <i class="orl3__blob orl3__blob--4"></i>
-        <i class="orl3__blob orl3__blob--5"></i>
-        <i class="orl3__blob orl3__blob--6"></i>
-      </div>
-    </div>
 
     <!-- ── 01 · VISIBILITY (interactive Visibility Engine demo) ── -->
   <article class="orl3__chapter orl3__chapter--vx" data-chapter="visibility">
     <div class="orl3__copy">
-      <p class="orl3__num mono">01 — Visibility</p>
+      <p class="orl3__num" aria-hidden="true">01</p>
+      <p class="orl3__kick mono">Visibility</p>
       <h3 class="orl3__name orl3__name--serif">They discover<br />you.</h3>
       <p class="orl3__pos">Make your brand visible where buyers now search for answers.</p>
       <p class="orl3__desc">ORL tracks how your company appears across AI search engines, measures your Share of Answer against competitors, and identifies what needs to change to increase your visibility.</p>
@@ -1596,7 +1306,8 @@ import GlassNav from '../components/GlassNav.astro';
   <!-- ── 02 · SIGNALS (interactive Signal Engine demo) ── -->
   <article class="orl3__chapter orl3__chapter--sx" data-chapter="signals">
     <div class="orl3__copy">
-      <p class="orl3__num mono">02 — Demand Intelligence</p>
+      <p class="orl3__num" aria-hidden="true">02</p>
+      <p class="orl3__kick mono">Demand Intelligence</p>
       <h3 class="orl3__name orl3__name--serif">You hear the<br />questions.</h3>
       <p class="orl3__pos">Know what buyers ask AI before your competitors do.</p>
       <p class="orl3__desc">ORL maps the questions buyers actually ask AI in your category — rising phrasings, sharpening intent, unclaimed answers — and turns that movement into a monthly brief your content plan can act on.</p>
@@ -1769,7 +1480,8 @@ import GlassNav from '../components/GlassNav.astro';
   <!-- ── 03 · PROOF (live Proof Engine demo) ── -->
   <article class="orl3__chapter orl3__chapter--px" data-chapter="proof">
     <div class="orl3__copy">
-      <p class="orl3__num mono">03 — Trust &amp; Citations</p>
+      <p class="orl3__num" aria-hidden="true">03</p>
+      <p class="orl3__kick mono">Trust &amp; Citations</p>
       <h3 class="orl3__name orl3__name--serif">They trust<br />you.</h3>
       <p class="orl3__pos">Keep what AI says about you accurate — and worth repeating.</p>
       <p class="orl3__desc">ORL Trust monitors what every major engine says about your brand, traces each error to the source feeding it, corrects the record, and builds the independent citations that make engines confident naming you.</p>
@@ -1922,7 +1634,8 @@ import GlassNav from '../components/GlassNav.astro';
   <!-- ── 04 · PRICING (live Pricing Engine demo) ── -->
   <article class="orl3__chapter orl3__chapter--pr" data-chapter="pricing">
     <div class="orl3__copy">
-      <p class="orl3__num mono">04 — AEO Analytics</p>
+      <p class="orl3__num" aria-hidden="true">04</p>
+      <p class="orl3__kick mono">AEO Analytics</p>
       <h3 class="orl3__name orl3__name--serif">You see the<br />channel.</h3>
       <p class="orl3__pos">Measure the AI channel like the channel it already is.</p>
       <p class="orl3__desc">ORL Analytics instruments the traffic AI sends you — referred sessions, agent crawls, self-reported attribution — and ties it to enquiries and revenue, with every figure labelled observed, correlated or modelled.</p>
@@ -2353,13 +2066,13 @@ import GlassNav from '../components/GlassNav.astro';
     <header class="ins__head ins__head--center">
       <p class="ins__eyebrow mono" data-ins-in>The ORL Journal</p>
       <h2 class="ins__h2" data-ins-in>Notes on growth<br />infrastructure.</h2>
-      <a class="ins__all" href="/blog" data-ins-in>View all articles
+      <a class="ins__all" href="/resources" data-ins-in>View all articles
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </header>
     <div class="ins__grid">
       {journalPosts.map((p) => (
-        <a class="inscard" href={`/blog/${p.id}/`} data-ins-card style={`--cat:${CAT_COLOR[p.data.category]}`}>
+        <a class="inscard" href={`/resources/${p.id}/`} data-ins-card style={`--cat:${CAT_COLOR[p.data.category]}`}>
           <p class="inscard__cat mono"><i aria-hidden="true"></i>{p.data.category}</p>
           <h3 class="inscard__title">{p.data.title}</h3>
           <p class="inscard__desc">{p.data.description}</p>
@@ -2659,25 +2372,70 @@ import GlassNav from '../components/GlassNav.astro';
   if (HERO_OFF || REDUCED) obs.disable();
   else setDocScroll(true);
 
-  // if the browser restored a mid-page scroll position (reload / back-nav),
-  // the visitor is NOT at the hero — never hijack their wheel in that case
-  function syncToRestoredScroll() {
-    if (window.scrollY > 2 && heroLocked) {
-      heroLocked = false;
-      obs.disable();
-      setDocScroll(false);
-      lenis?.start();             // smooth scrolling active straight away
-    }
-  }
-  syncToRestoredScroll();
+  /* ── landing policy: the page OPENS on hero slide 1, always ─────
+     Browsers restore a mid-page scroll on reload / back-nav — Safari
+     synchronously before this script, Chrome asynchronously as late as
+     several frames AFTER `load` — and overflow:hidden does not stop a
+     programmatic restore. The old answer ("unlock and leave the visitor
+     where the browser put them") meant a landing could skip the hero
+     entirely and open on the 3D section. Restoration is indistinguishable
+     from a real jump EXCEPT that it happens before the visitor has touched
+     anything — so that is the test: a scroll that moves the page while the
+     hero is armed and no input has been seen is restoration, and is pinned
+     back to the top.
 
-  /* Chrome restores scroll position asynchronously — often AFTER this script
-     runs — so the synchronous check above can read 0 on a reload that is
-     actually mid-page. Taking scroll restoration into our own hands removes
-     the race entirely: we decide where the page starts. 'load' is a
-     belt-and-braces resync for engines that restore on their own schedule. */
+     Two deliberate exemptions:
+     - an explicit #anchor in the URL (e.g. /#section3 from the journal) is
+       a REQUEST for a section — release the hero and honour the jump;
+     - reduced-motion visitors keep the old respect-the-browser behaviour;
+       being yanked to the top is the motion they opted out of. For them a
+       restored mid-page position releases the lock instead, as before. */
+  const anchorEl = location.hash
+    ? document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    : null;
+  const anchored = !!anchorEl;
+  let userMoved = false;
+  for (const ev of ['wheel', 'touchstart', 'keydown', 'mousedown'])
+    window.addEventListener(ev, () => { userMoved = true; }, { capture: true, passive: true });
+
+  function pinLanding() {
+    if (!heroLocked || window.scrollY <= 2) return;
+    if (!REDUCED && !userMoved) window.scrollTo(0, 0);
+    else forceRelease();          // restored mid-page, but exempt from pinning
+  }
+
+  if (anchored) {
+    forceRelease();               // the browser already jumped to the target
+    /* The fragment jump happened at parse time; media loading above the
+       target then grows the layout and leaves the visitor short of it.
+       scrollRestoration is manual below, so nobody else re-aligns — do it
+       once at load, unless the visitor has already scrolled themselves. */
+    const align = () => {
+      if (userMoved) return;
+      if (lenis) {
+        /* Lenis clamps scrollTo to its CACHED page height, measured before
+           late media extended the page — re-measure or the align falls
+           short by exactly the loaded-media height. */
+        lenis.resize();
+        lenis.scrollTo(anchorEl!, { immediate: true });
+      } else {
+        anchorEl!.scrollIntoView();
+      }
+    };
+    /* Twice: at load, and again after ScrollTrigger's own load refresh has
+       re-laid-out the pinned sections and shifted offsets under us. */
+    window.addEventListener('load', () => { align(); setTimeout(align, 250); });
+  } else {
+    pinLanding();
+  }
+
+  /* Owning restoration removes the biggest source of surprise scroll; the
+     listeners below catch engines that restore on their own schedule anyway.
+     bfcache resurrection keeps this script's state — if the hero never
+     released, the page must still open on it. */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.addEventListener('load', syncToRestoredScroll);
+  window.addEventListener('load', pinLanding);
+  window.addEventListener('pageshow', (e) => { if (e.persisted) pinLanding(); });
 
   /* Desync guard. The `hero-locked` class and the heroLocked flag must never
      disagree: the flag decides behaviour, the class decides whether the whole
@@ -2698,17 +2456,21 @@ import GlassNav from '../components/GlassNav.astro';
   // hero image" trap). The guard blocks re-locking during a release glide.
   window.addEventListener('scroll', () => {
     if (heroLocked) {
-      /* A LARGE jump is not drift. It is a visitor who genuinely left the hero
-         by a route the Observer never saw — scrollbar drag, keyboard, an
-         in-page anchor, or scroll restoration that landed after our sync.
-         Snapping them back to 0 fights them, and leaving the lock on is worse
-         than that: `html.hero-locked` puts overflow:hidden on <html> AND
+      /* A LARGE jump before any user input is scroll restoration landing on
+         its own schedule (Chrome: sometimes frames after `load`) — pin it
+         back so the landing still opens on the hero. A large jump AFTER
+         input is a visitor who genuinely left the hero by a route the
+         Observer never saw — scrollbar drag, find-in-page, an in-page
+         anchor. Snapping THEM back to 0 fights them, and leaving the lock
+         on is worse: `html.hero-locked` puts overflow:hidden on <html> AND
          <body>, and a non-visible overflow on an ancestor silently kills
-         position:sticky for every pinned section below. That is what breaks
-         the 3D scene's pin and takes the rising ORL MEDIA wordmark with it —
-         the wordmark still travels, but the scene slides out from under it.
-         So: release rather than snap back. */
-      if (window.scrollY > window.innerHeight * 0.75) { forceRelease(); return; }
+         position:sticky for every pinned section below (the 3D scene's pin
+         and the rising wordmark with it). So: pin restorations, release
+         people. */
+      if (window.scrollY > window.innerHeight * 0.75) {
+        if (!REDUCED && !anchored && !userMoved) { window.scrollTo(0, 0); return; }
+        forceRelease(); return;
+      }
       /* Small drift with the hero genuinely on screen — correct it, as before. */
       if (window.scrollY > 0) window.scrollTo(0, 0);
       return;
@@ -4920,10 +4682,8 @@ import GlassNav from '../components/GlassNav.astro';
         ([entry]) => rail.classList.toggle('is-on', entry.isIntersecting),
         { rootMargin: '-15% 0px -15% 0px' },
       ).observe(o3);
-      /* NOTE: .is-dark is owned by the sky driver (its own script block), which
-         toggles it from the actual ground luminance under the rail. An
-         observer on the flow used to do it here, but flipped too late — the
-         intro's descent band darkens before the flow begins. */
+      /* The rail keeps one (light-ground) palette now — the .is-dark swap
+         left with the scroll-driven dark sky (2026-07). */
       chapters.forEach((ch) => {
         new IntersectionObserver(([entry]) => {
           if (entry.isIntersecting)
@@ -5476,13 +5236,18 @@ import GlassNav from '../components/GlassNav.astro';
     flex: none;
   }
   .sitenav__mark { display: none; }
-  /* links dead-centre in the island, independent of brand/CTA widths */
+  /* links dead-centre in the island, independent of brand/CTA widths.
+     width:max-content matters: an absolute box at left:50% shrink-fits
+     against the HALF-width of its containing block, so a long label set
+     ("Resources") squeezed the links into wrapping — and the glass rim
+     smeared the wrapped lines into ghost "double text". */
   .sitenav__links {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     gap: 1.35rem;
+    width: max-content;
   }
   .sitenav__link {
     font-size: 0.84rem;
@@ -5680,244 +5445,112 @@ import GlassNav from '../components/GlassNav.astro';
 </style>
 
 
-<!-- Section 2B — Revenue Leak Map: stage interaction + per-panel viz.
-     Own block on purpose: this section must stay readable and operable even if
-     an unrelated script above throws, so it shares no scope with the hero/GSAP
-     code. (An unrelated null in that block silently killed three features
-     earlier in this project.)
+<!-- Section 2B — UNSEEN: the simulated assistant choreography.
+     Own block on purpose: it must stay readable even if an unrelated script
+     above throws (an unrelated null once silently killed three features here).
 
-     Resting DOM is the FINISHED state; gsap applies the hidden state only when
-     it runs, so no-JS and reduced-motion show every stage fully populated. -->
+     Timing follows the archived AI-demo hero spec: type at 45ms/char →
+     thinking beat → answers stream at 250ms stagger → a 600ms dramatic pause
+     → the absence line lands and its underline draws. Resting DOM is the
+     FINISHED state; hidden states are JS-applied only when motion is allowed,
+     and a self-heal timer guarantees the finished scene no matter what. -->
 <script>
   import { gsap } from 'gsap';
 
-  const rl = document.querySelector('.rl');
+  const us = document.querySelector('[data-us]');
 
-  if (rl) {
+  if (us) {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const tabs = [...rl.querySelectorAll('[data-rl-tab]')];
-    const panels = [...rl.querySelectorAll('[data-rl-panel]')];
+    const q = us.querySelector('[data-us-q]');
+    const caret = us.querySelector('[data-us-caret]');
+    const think = us.querySelector('[data-us-think]');
+    const lines = [...us.querySelectorAll('[data-us-l]')];
+    const absent = us.querySelector('[data-us-absent]');
+    const full = q?.dataset.usFull ?? '';
 
-    /* ── count-up formatter ── */
-    const fmt = (el, v) => {
-      const dec = Number(el.dataset.rlDec || 0);
-      const s = dec ? v.toFixed(dec) : String(Math.round(v));
-      return s + (el.dataset.rlSuffix || '');
-    };
-    const finalizeCounts = (panel) =>
-      panel.querySelectorAll('[data-rl-count]').forEach((el) => { el.textContent = fmt(el, Number(el.dataset.rlCount || 0)); });
+    /* copy-column entrance: shared with the demo card via data-us-in */
+    const items = [...document.querySelectorAll('[data-us-in]')];
 
-    /* ── build + play one panel's visualization (replays on each activation) ── */
-    function playViz(panel) {
-      if (panel._rlTl) { panel._rlTl.kill(); panel._rlTl = null; }
-      if (panel._rlHeal) { clearTimeout(panel._rlHeal); panel._rlHeal = null; }
-      const steps = [...panel.querySelectorAll('[data-rl-step]')];
-      const sparks = [...panel.querySelectorAll('[data-rl-spark]')];
-      const counts = [...panel.querySelectorAll('[data-rl-count]')];
-      const typeEl = panel.querySelector('[data-rl-type]');
-      const caret = panel.querySelector('[data-rl-caret]');
-      const fullText = typeEl ? (typeEl.dataset.rlFull || typeEl.textContent || '') : '';
-      if (typeEl) typeEl.dataset.rlFull = fullText;
+    if (!reduce && q && absent) {
+      gsap.set(items, { autoAlpha: 0, y: 14 });
+      gsap.set(lines, { autoAlpha: 0, y: 8 });
+      gsap.set(absent, { autoAlpha: 0 });
+      gsap.set(absent.querySelector('i'), { scaleX: 0 });
+      q.textContent = '';
 
-      if (reduce) {
-        gsap.set(steps, { autoAlpha: 1, y: 0 });
-        sparks.forEach((p) => gsap.set(p, { strokeDashoffset: 0 }));
-        if (typeEl) typeEl.textContent = fullText;
-        if (caret) gsap.set(caret, { autoAlpha: 0 });
-        finalizeCounts(panel);
-        return;
-      }
-
-      /* hidden initial state — JS-applied, so a dead ticker leaves resting DOM */
-      gsap.set(steps, { autoAlpha: 0, y: 10 });
-      sparks.forEach((p) => { const len = p.getTotalLength(); gsap.set(p, { strokeDasharray: len, strokeDashoffset: len }); });
-      if (typeEl) typeEl.textContent = '';
-      if (caret) gsap.set(caret, { autoAlpha: 1 });
-
-      const tl = gsap.timeline();
-      let t = 0;
-
-      if (typeEl && fullText) {
-        const dur = Math.min(1.0, fullText.length * 0.014);
-        tl.to({ i: 0 }, { i: fullText.length, duration: dur, ease: 'none',
-          onUpdate() { typeEl.textContent = fullText.slice(0, Math.round(this.targets()[0].i)); } }, 0);
-        t = dur + 0.15;
-        if (caret) tl.to(caret, { autoAlpha: 0, duration: 0.2 }, t);
-      }
-
-      steps.forEach((s, i) => tl.to(s, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, t + i * 0.09));
-      sparks.forEach((p, i) => tl.to(p, { strokeDashoffset: 0, duration: 0.85, ease: 'power2.out' }, t + 0.25 + i * 0.1));
-      counts.forEach((el) => {
-        const o = { v: 0 };
-        tl.to(o, { v: Number(el.dataset.rlCount || 0), duration: 1.0, ease: 'power2.out',
-          onUpdate: () => { el.textContent = fmt(el, o.v); } }, t + 0.2);
-      });
-
-      /* self-heal: whatever the ticker's fate, the panel is guaranteed finished */
       const heal = () => {
-        gsap.set(steps, { autoAlpha: 1, y: 0 });
-        sparks.forEach((p) => gsap.set(p, { strokeDashoffset: 0 }));
-        if (typeEl) typeEl.textContent = fullText;
+        gsap.set(items, { autoAlpha: 1, y: 0 });
+        gsap.set(lines, { autoAlpha: 1, y: 0 });
+        gsap.set(absent, { autoAlpha: 1 });
+        gsap.set(absent.querySelector('i'), { scaleX: 1 });
+        if (think) gsap.set(think, { autoAlpha: 0 });
         if (caret) gsap.set(caret, { autoAlpha: 0 });
-        finalizeCounts(panel);
+        q.textContent = full;
       };
-      tl.eventCallback('onComplete', heal);
-      panel._rlHeal = setTimeout(heal, 6000);
-      panel._rlTl = tl;
-    }
 
-    /* ── stage selection ── */
-    const select = (idx, focus, play) => {
-      tabs.forEach((t, i) => {
-        const on = i === idx;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.setAttribute('tabindex', on ? '0' : '-1');   // roving tabindex
-      });
-      panels.forEach((pl, i) => { pl.hidden = i !== idx; });
-      if (focus) tabs[idx].focus();
-      if (play) playViz(panels[idx]);
-    };
+      let played = false;
+      const play = () => {
+        if (played) return;
+        played = true;
 
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => select(i, false, true));
-      t.addEventListener('keydown', (e) => {
-        const k = e.key;
-        let next = -1;
-        if (k === 'ArrowRight' || k === 'ArrowDown') next = (i + 1) % tabs.length;
-        else if (k === 'ArrowLeft' || k === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
-        else if (k === 'Home') next = 0;
-        else if (k === 'End') next = tabs.length - 1;
-        if (next < 0) return;
-        e.preventDefault();
-        select(next, true, true);
-      });
-    });
+        const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+        /* section reveals as one quiet group first */
+        tl.to(items, { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.07 }, 0);
 
-    /* ── entrance + first-viz trigger ── */
-    if (reduce) {
-      panels.forEach(finalizeCounts);
-    } else {
-      rl.classList.add('is-armed');
-      const items = [...rl.querySelectorAll('[data-rl-in]')];
+        /* 1 — the buyer types (45ms/char), caret blinking via CSS */
+        const typeDur = full.length * 0.045;
+        tl.set(caret, { autoAlpha: 1 }, 0.55);
+        tl.to({ i: 0 }, {
+          i: full.length, duration: typeDur, ease: 'none',
+          onUpdate() { q.textContent = full.slice(0, Math.round(this.targets()[0].i)); },
+        }, 0.6);
+
+        /* 2 — assistant thinks */
+        const t1 = 0.6 + typeDur + 0.35;
+        tl.to(caret, { autoAlpha: 0, duration: 0.2 }, t1);
+        if (think) {
+          tl.to(think, { autoAlpha: 1, duration: 0.25 }, t1);
+          tl.to(think, { autoAlpha: 0, duration: 0.2 }, t1 + 1.0);
+        }
+
+        /* 3 — the answer streams, one line at a time */
+        const t2 = t1 + 1.2;
+        lines.forEach((l, i) => tl.to(l, { autoAlpha: 1, y: 0, duration: 0.4 }, t2 + i * 0.25));
+
+        /* 4 — the 600ms beat, then the hook lands and underlines itself */
+        const t3 = t2 + lines.length * 0.25 + 0.6;
+        tl.to(absent, { autoAlpha: 1, duration: 0.4 }, t3);
+        tl.to(absent.querySelector('i'), { scaleX: 1, duration: 0.4, ease: 'power2.inOut' }, t3 + 0.1);
+
+        tl.eventCallback('onComplete', () => { if (think) gsap.set(think, { autoAlpha: 0 }); });
+        setTimeout(heal, (t3 + 1.5) * 1000 + 4000); // self-heal backstop
+      };
+
       const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          io.unobserve(e.target);
-          const idx = items.indexOf(e.target);
-          e.target.style.transitionDelay = (Math.max(0, idx) * 0.05) + 's';
-          e.target.classList.add('is-in');
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -5%' });
-      items.forEach((el) => io.observe(el));
-      setTimeout(() => items.forEach((el) => el.classList.add('is-in')), 4000);
-
-      /* play the default (Visibility) viz when the panel first enters view.
-         IntersectionObserver is primary; a scroll/rect check is the fallback for
-         environments where IO is flaky, and never force-finalizes an unseen
-         panel prematurely. */
-      let started = false;
-      const start = () => { if (started) return; started = true; playViz(panels[0]); };
-      const panelIO = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { panelIO.disconnect(); start(); } });
-      }, { threshold: 0.2 });
-      panelIO.observe(panels[0]);
+        entries.forEach((e) => { if (e.isIntersecting) { io.disconnect(); play(); } });
+      }, { threshold: 0.35 });
+      io.observe(us);
+      /* fallback for environments where IO misbehaves */
       const onScroll = () => {
-        const r = panels[0].getBoundingClientRect();
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        if (r.top < vh * 0.9 && r.bottom > 0) { window.removeEventListener('scroll', onScroll); start(); }
+        const r = us.getBoundingClientRect();
+        if (r.top < (window.innerHeight || 0) * 0.8 && r.bottom > 0) {
+          window.removeEventListener('scroll', onScroll);
+          play();
+        }
       };
       window.addEventListener('scroll', onScroll, { passive: true });
       onScroll();
+    } else {
+      /* reduced motion / missing pieces: static finished scene */
+      if (think) think.style.opacity = '0';
+      if (caret) caret.style.opacity = '0';
     }
   }
 </script>
 
-<!-- ══════════ SECTION 3 — the sky (scroll-driven ground colour) ══════════
-     Deliberately its OWN script block, importing nothing. It previously
-     lived in the GSAP block above and was never reaching the browser: an
-     unrelated null in that block's entrance loop threw, aborting every
-     statement after it. The section's legibility depends on this ground
-     being dark, so it must not share a failure domain with animation code. -->
-<script>
-  const sky = document.querySelector('.orl3__fade');
-  const flowEl = document.querySelector('.orl3__flow');
-  if (sky instanceof HTMLElement && flowEl instanceof HTMLElement) {
-    const chapters = [...flowEl.querySelectorAll('[data-chapter]')];
-    const rail = document.querySelector('[data-orl3-rail]');
-    const intro = document.querySelector('.orl3__intro');
-    /* the point where the intro's descent band is halfway down — past here
-       the ground under the rail is dark enough to need the light palette */
-    let darkStart = 0;
-    const readVar = (el, n) => {
-      const v = getComputedStyle(el).getPropertyValue(n).trim().replace('#', '');
-      return [0, 2, 4].map((i) => parseInt(v.substr(i, 2), 16));
-    };
-    let bands = [];
-    const measure = () => {
-      if (intro) {
-        const ir = intro.getBoundingClientRect();
-        /* band is the intro's bottom 30% (see .orl3__intro::after) */
-        darkStart = ir.bottom + window.scrollY - ir.height * 0.15;
-      }
-      bands = chapters.map((c) => {
-        const r = c.getBoundingClientRect();
-        return {
-          top: r.top + window.scrollY,
-          h: r.height,
-          from: readVar(c, '--o3-from'),
-          hold: readVar(c, '--o3-hold'),
-          to: readVar(c, '--o3-to'),
-          enter: parseFloat(getComputedStyle(c).getPropertyValue('--o3-enter')) || 50,
-        };
-      });
-    };
-    const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
-    const paint = () => {
-      if (!bands.length) return;
-      /* sample at the viewport centre — the tone the screen reads as "now" */
-      const y = window.scrollY + window.innerHeight / 2;
-      const first = bands[0], last = bands[bands.length - 1];
-      let c;
-      if (y <= first.top) c = first.from;
-      else if (y >= last.top + last.h) c = last.to;
-      else {
-        const b = bands.find((b) => y >= b.top && y < b.top + b.h) || last;
-        const f = ((y - b.top) / b.h) * 100;
-        c = f < b.enter
-          ? mix(b.from, b.hold, f / b.enter)
-          : mix(b.hold, b.to, (f - b.enter) / (100 - b.enter));
-      }
-      sky.style.backgroundColor = `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
-
-      /* The rail is position:fixed and floats over both the cream intro and
-         the dark run, so it has to swap palettes. Driving that from the
-         ground colour we just computed is exact — an IntersectionObserver
-         on the flow flipped it at the wrong moment, because the intro's
-         own descent band goes dark before the flow starts. */
-      if (rail) {
-        const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-        const lum = 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]);
-        /* above the run the ground is the intro: light until its band falls */
-        const darkGround = y >= darkStart && lum < 0.22;
-        rail.classList.toggle('is-dark', darkGround);
-      }
-    };
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => { paint(); ticking = false; });
-    };
-    const remeasure = () => { measure(); paint(); };
-    measure();
-    paint();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', remeasure);
-    window.addEventListener('load', remeasure);
-    /* chapter heights shift as fonts land and the demos lay out */
-    if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(flowEl);
-  }
-</script>
+<!-- The scroll-driven sky driver that used to live here is gone (2026-07):
+     the chapter flow now sits on the section's static ivory, so there is no
+     ground colour to compute and no fixed-rail palette to swap. -->
 
 </body>
 </html>

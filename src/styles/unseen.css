@@ -1,0 +1,223 @@
+/* ─────────────────────────────────────────────────────────────
+   SECTION 2B — UNSEEN. "LLMs don't see you" + the dark assistant
+   window that proves it. Replaces revenue-leak.css (2026-07).
+
+   Deliberately compact: one viewport-friendly beat between the
+   problem deck and the vapour bridge, not a destination section.
+   The chat window is generic on purpose — it must read as "an AI
+   assistant", not as any real product's trade dress.
+   ───────────────────────────────────────────────────────────── */
+
+.unseen {
+  position: relative;
+  padding: clamp(4rem, 8vw, 6.5rem) 1.5rem;
+  background: #f6f2ea;
+}
+.unseen__wrap {
+  max-width: 68rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  column-gap: clamp(2.5rem, 5vw, 4.5rem);
+  row-gap: 2.2rem;
+}
+
+/* ── copy ── */
+.unseen__eyebrow {
+  margin: 0;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  color: #6f675a;
+}
+.unseen__title {
+  margin: 0.9rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: #1f1d19;
+}
+.unseen__title em { font-style: italic; color: #8a6d3f; }
+.unseen__sub {
+  margin: 1.2rem 0 0;
+  max-width: 26rem;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: #6f675a;
+}
+.unseen__points {
+  list-style: none;
+  margin: 1.6rem 0 0;
+  padding: 0;
+  max-width: 26rem;
+}
+.unseen__points li {
+  padding: 0.7rem 0;
+  border-top: 1px solid #e6ddcc;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #6f675a;
+}
+.unseen__points li:last-child { border-bottom: 1px solid #e6ddcc; }
+.unseen__points b { font-weight: 600; color: #1f1d19; }
+.unseen__hint {
+  margin: 1.6rem 0 0;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #a5824c;
+}
+
+/* ── the assistant window (dark, generic) ── */
+.uschat {
+  max-width: 32rem;
+  margin-left: auto;
+  background: #211d19;
+  border: 1px solid rgba(243, 239, 230, 0.1);
+  border-radius: 16px;
+  box-shadow:
+    0 2px 4px rgba(31, 26, 18, 0.06),
+    0 32px 70px -24px rgba(31, 26, 18, 0.38);
+  overflow: hidden;
+}
+.uschat__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid rgba(243, 239, 230, 0.08);
+}
+.uschat__dots { display: flex; gap: 0.36rem; }
+.uschat__dots i {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(243, 239, 230, 0.16);
+}
+.uschat__label {
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: #8f8778;
+}
+
+.uschat__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.15rem 1.15rem 1.25rem;
+}
+
+/* buyer bubble, right-aligned */
+.uschat__msg--user { display: flex; justify-content: flex-end; }
+.uschat__q {
+  margin: 0;
+  max-width: 85%;
+  padding: 0.6rem 0.9rem;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #f3efe6;
+  background: #35302a;
+  border-radius: 12px 12px 4px 12px;
+  /* reserve the finished height so typing can't reflow the card */
+  min-height: 2.7em;
+}
+.uschat__caret {
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: #f3efe6;
+  opacity: 0; /* JS shows it only while typing; static views never see it */
+  animation: us-blink 1s step-end infinite;
+}
+@keyframes us-blink { 50% { opacity: 0; } }
+
+/* assistant column */
+.uschat__msg--ai { position: relative; }
+.uschat__think {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: #8f8778;
+  opacity: 0; /* only visible mid-choreography */
+}
+.uschat__think span { display: flex; gap: 3px; }
+.uschat__think i {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: #8f8778;
+  animation: us-dot 1.2s ease-in-out infinite;
+}
+.uschat__think i:nth-child(2) { animation-delay: 0.15s; }
+.uschat__think i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes us-dot { 0%, 60%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
+
+.uschat__line {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: #d9d2c4;
+}
+.uschat__line b { font-weight: 600; color: #f3efe6; }
+.uschat__list {
+  margin: 0.55rem 0 0;
+  padding: 0 0 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.uschat__list li::marker { color: #8f8778; }
+.uschat__src {
+  margin: 0.75rem 0 0;
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  color: #8f8778;
+}
+
+/* the hook */
+.uschat__absent {
+  position: relative;
+  margin: 0;
+  padding: 0.85rem 1.15rem 0.95rem;
+  border-top: 1px solid rgba(243, 239, 230, 0.08);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #dc9b88; /* muted red, 6.2:1 on #211d19 */
+}
+.uschat__absent i {
+  position: absolute;
+  left: 1.15rem;
+  bottom: 0.62rem;
+  width: 14.2em;
+  max-width: calc(100% - 2.3rem);
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  /* full by default — JS collapses it only to draw it back in */
+  transform: scaleX(1);
+}
+
+/* copy-column entrance handled by JS (autoAlpha), no CSS-hidden states —
+   no-JS visitors get the complete resting scene. */
+
+@media (max-width: 860px) {
+  .unseen__wrap { grid-template-columns: 1fr; }
+  .unseen__copy { text-align: center; }
+  .unseen__sub { margin-left: auto; margin-right: auto; }
+  /* the bordered rows read as a table — keep them left-aligned, centred as a block */
+  .unseen__points { margin-left: auto; margin-right: auto; text-align: left; }
+  .uschat { margin: 0 auto; max-width: 30rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uschat__caret, .uschat__think { animation: none; opacity: 0 !important; }
+}

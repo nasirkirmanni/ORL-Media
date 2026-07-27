@@ -783,55 +783,9 @@ html.hero-locked { padding-right: var(--sbw, 0px); }
   padding: 7rem 1.5rem 5rem;
   text-align: center;
 }
-/* the descent from paper into the dark run happens HERE, across the intro's
-   lower half — not inside chapter 1. Chapter 1's copy begins at ~11% of its
-   own height, so a descent that started there would have put cream type on
-   a still-light ground (measured 1.07:1 — invisible). Falling in the gap
-   below the intro copy means every chapter is already dark where its text
-   lives, and the plunge reads as a deliberate threshold into the engine. */
-.orl3__intro::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  bottom: 0;
-  /* 30%, not 25% and not 36%. The lede's baseline sits ~150px above the intro
-     bottom, so the band may only reach it while still near cream. Measured:
-     at 36% the lede bottom landed on #cfcbc4 and fell to 3.72:1. At 30% it
-     sits around #eeeae2 and holds ~4.8:1, while still buying ~30px more
-     runway than the original 25%. This is the ceiling — do not raise it. */
-  height: 30%;
-  z-index: -1;
-  pointer-events: none;
-  /* the ENTIRE fall from paper to the dark run happens here, in the clear
-     space below the intro copy. It cannot be spread into chapter 1 any
-     more: the sky is now a single flat colour, so a light entry tone would
-     wash the whole screen — including the cream chapter type — rather than
-     only the strip above it. #4a423e is the lightest ground on which both
-     ink and muted still clear AA. */
-  /* EASED, not linear. A 2-stop linear ramp arrives at its end colour at full
-     slope and then stops dead against the flat sky below — that corner is what
-     read as a hard line across the transition. These stops follow a smoothstep
-     curve mixed in LINEAR-LIGHT space, so the slope approaches zero at both
-     ends: it eases out of the cream above and into the sky below with no
-     derivative break. Also kills the Mach banding that sRGB interpolation
-     produces across this much luminance. Slope at the ends is 3.4x gentler. */
-  background: linear-gradient(
-    to bottom,
-    #f6f2ea 0%,
-    #f3efe7 10%,
-    #ebe7e0 20%,
-    #dfdbd4 30%,
-    #cfcbc4 40%,
-    #bbb7b0 50%,
-    #a49f99 60%,
-    #8a8580 70%,
-    #6e6964 80%,
-    #564f4b 90%,
-    #4a423e 100%
-  );
-}
+/* 2026-07: the descent band that used to fall from paper into the dark run
+   is gone with the run itself — the intro and the chapters now share one
+   continuous ivory ground. */
 .orl3__particles {
   position: absolute;
   inset: 0;
@@ -894,54 +848,18 @@ html.hero-locked { padding-right: var(--sbw, 0px); }
 }
 .orl3__rail-item.is-active { color: var(--o3-ink); }
 
-/* the rail is position:fixed, so it floats over the light intro AND the four
-   dark chapters. .is-dark is toggled when the chapter flow crosses the
-   viewport midline — without it the active item (--o3-ink, near-black)
-   disappears entirely against the deep grounds. */
-.orl3__rail.is-dark .orl3__rail-item { color: rgba(243, 239, 230, 0.62); }
-.orl3__rail.is-dark .orl3__rail-item.is-active { color: #f3efe6; }
-.orl3__rail.is-dark .orl3__rail-sep { background: rgba(243, 239, 230, 0.2); }
-.orl3__rail.is-dark .orl3__rail-item.is-active + .orl3__rail-sep {
-  background: rgba(243, 239, 230, 0.38);
-}
+/* the rail floats over one continuous light ground now — the .is-dark
+   palette swap left with the dark run (2026-07). */
 .orl3__rail-item,
 .orl3__rail-sep { transition: color 0.45s ease, background-color 0.45s ease; }
 
-/* — chapter flow: one shared scroll-fade across all four modules —
-   Static gradient revealed by scroll: no JS, no animation, nothing to
-   throttle, and no reduced-motion concern. The drift you perceive is the
-   page moving past a still image.
-
-   Each colour is anchored to its OWN chapter rather than to a % of the
-   whole run. The four chapters are not equal quarters (they measure
-   ~3.8k/4.8k/4.4k/4.6k px and shift whenever copy changes), so wrapper-
-   relative stops would sit off the boundaries and drift over time.
-   Anchoring per chapter keeps every turn exactly on its seam, forever.
-
-   Continuity comes from the handoff: each chapter ENDS on the same colour
-   the next one BEGINS on, so the turn straddles the boundary — half in the
-   outgoing chapter, half in the incoming one. */
+/* — chapter flow —
+   2026-07: the scroll-driven sky (JS-repainted flat colour), its weather
+   blooms 1-6, cloud layer and vignette are gone. The chapters sit directly
+   on .orl3's ivory. The .orl3__weather/.orl3__blob machinery below survives
+   only because the Metrics layer instantiates its own (--tight, --m1..3). */
 .orl3__flow {
   position: relative;
-  /* contains the negative-z gradients so they can't fall behind .orl3's
-     own background — without this they'd vanish entirely */
-  isolation: isolate;
-}
-
-/* ── THE SKY ──
-   A viewport-tall backdrop, absolutely covering the whole flow, carrying a
-   single flat colour that JS rewrites on scroll. Because the colour is
-   uniform across the entire layer, every pixel on screen changes tone
-   together as you scroll — the same thing a pinned backdrop achieves, with
-   none of the sticky containing-block risk. */
-.orl3__fade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  /* no-JS / pre-hydration fallback: the mid-tone of the run, so the
-     chapters are always legible even if the driver never starts */
-  background-color: #3d3835;
 }
 
 /* ── weather container ──
@@ -976,13 +894,6 @@ html.hero-locked { padding-right: var(--sbw, 0px); }
   /* transform-only animation — stays on the compositor, no layout or paint */
   will-change: transform;
 }
-.orl3__blob--1 { top:  2%; animation: o3drift-a 21s ease-in-out infinite; }
-.orl3__blob--2 { top: 18%; animation: o3drift-b 27s ease-in-out infinite; }
-.orl3__blob--3 { top: 35%; animation: o3drift-a 24s ease-in-out infinite -8s; }
-.orl3__blob--4 { top: 52%; animation: o3drift-b 29s ease-in-out infinite -13s; }
-.orl3__blob--5 { top: 68%; animation: o3drift-a 25s ease-in-out infinite -4s; }
-.orl3__blob--6 { top: 85%; animation: o3drift-b 23s ease-in-out infinite -17s; }
-
 /* the two cycles pull in opposite directions so neighbouring blooms never
    drift in lockstep — that is what stops it reading as one sliding sheet */
 @keyframes o3drift-a {
@@ -1041,119 +952,11 @@ html.hero-locked { padding-right: var(--sbw, 0px); }
   .orl3__weather::before { animation: none; }
 }
 
-/* edge falloff, sized to the VIEWPORT via fixed attachment rather than
-   stretched over the whole 4300px layer. Sits after the blooms in paint
-   order, so the flanks stay dark no matter where a bloom drifts. */
-.orl3__fade::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    ellipse 78% 46% at 50% 50%,
-    rgba(0, 0, 0, 0) 42%,
-    rgba(0, 0, 0, 0.26) 100%
-  );
-  background-attachment: fixed;
-  /* the vignette only exists over the flow, so without this it switches on at
-     the flow's top edge — a second seam right under the first */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
-}
-
-/* The per-chapter colours below are no longer painted as gradients — they
-   are READ BY JS and driven onto the pinned sky above, so the palette stays
-   defined here in one place. --o3-enter is where in the chapter the anchor
-   colour is reached; the ramp runs from → hold(at --o3-enter) → to. */
-
-/* Warm-charcoal ramp, taken from the supplied palette.
-
-   WHY THIS OSCILLATES rather than descending monotonically:
-   the whole four-chapter run is only ~4350px — about 6 viewports. A single
-   light-to-dark descent spends its entire range in the first viewport and
-   then crawls at ΔE 4-7 per screen, which is below what reads as movement
-   during a slow scroll (it measures as a colour difference but does not
-   *feel* like one). So each chapter now swings the full depth of the
-   palette instead of inching down it: fall, rise, fall, settle. That puts
-   ΔE ~15-20 of travel in every single viewport, and the direction changes
-   at each chapter — the ground is unmistakably in motion throughout.
-
-   ON THE PALETTE: the five supplied swatches measure ΔE 20.2, 2.9, 1.2, 1.4
-   between neighbours — only the first step is perceptible. Used literally,
-   one per chapter, the background would be static from Signals onward. The
-   family and the endpoints are kept; the values are respaced to travel.
-
-   The light end is capped at #4a423e rather than the supplied #675c58: the
-   muted copy token only reaches 4.26:1 on #675c58 but clears 5.2:1 here. */
-.orl3__chapter--vx {                 /* 01 Visibility — the fall */
-  --o3-glow-x: 28%;
-  /* picks up exactly where the intro's descent band ends. #4a423e is the
-     lightest tone in the whole run — every other value is darker, so the
-     flat sky can never wash out the cream type at any scroll position. */
-  --o3-from: #4a423e;
-  --o3-hold: #4a423e;
-  --o3-to:   #201d1a;
-}
-.orl3__chapter--sx {                 /* 02 Signals — the rise */
-  --o3-glow-x: 72%;
-  --o3-from: #201d1a;
-  --o3-hold: #3d3835;
-  --o3-to:   #4a423e;
-}
-.orl3__chapter--px {                 /* 03 Proof — the fall */
-  --o3-glow-x: 30%;
-  --o3-from: #4a423e;
-  --o3-hold: #3d3835;
-  --o3-to:   #201d1a;
-}
-.orl3__chapter--pr {                 /* 04 Pricing — settles into the layer */
-  --o3-glow-x: 70%;
-  --o3-from: #201d1a;
-  --o3-hold: #46403c;
-  /* hands off to the Metrics layer's own ground (--ml-bg-a) so the dark
-     substrate below now reads as earned rather than as an abrupt cut */
-  --o3-to:   #1b1815;
-}
-
-/* ── text on the dark ground ──
-   Scoped to the copy column, the CTA and the tagline ONLY. The demo panels
-   keep their light surfaces and dark type: they are product UI and should
-   read as real screenshots. This is the same figure/ground language the
-   Metrics layer already uses — ivory panels standing on a dark substrate —
-   so the four chapters and the layer below now speak the same dialect.
-   Token values mirror --ml-ink / --ml-muted for exactly that reason. */
-.orl3__copy,
-.orl3__cta,
-.orl3__chapter > .vx__tag {
-  --o3-ink: #f3efe6;
-  /* #b5ac9c (the Metrics layer's muted) only reaches 2.88 against the
-     lightest ground in this ramp — this clears 4.65 on all four. The
-     ink/muted separation is narrower as a result, so the copy hierarchy
-     leans on weight and scale rather than colour alone. */
-  --o3-muted: #e0dace;
-  /* Lifted from #cfc7b9. That value was validated against the FLAT sky colour
-     (5.85) before the drifting blooms existed. A bloom centre lifts the
-     lightest ground from #4a423e to #625953, where #cfc7b9 falls to 4.07:1 —
-     so it has been failing wherever a bloom passes under the copy since the
-     blooms were added. #d8d1c5 holds 4.51 at a bloom centre, 6.47 flat.
-     Ink, pos and muted were all already clear at that ground; this was the
-     only token below the line. */
-  --o3-soft: #d8d1c5;
-  --o3-border: rgba(243, 239, 230, 0.14);
-  color: var(--o3-ink);
-}
-/* the chapter eyebrow sits highest in the copy block, where the ground is
-   at its lightest — muted only reaches 4.28 there, so it takes ink. It is a
-   small mono label, so it never competes with the heading despite matching it. */
-.orl3__copy .orl3__num { color: var(--o3-ink); }
-
-/* these two hardcode a dark value rather than reading the token */
-.orl3__copy .orl3__pos { color: #f0ebe1; }
-.orl3__copy .vxcap__ic {
-  background: rgba(243, 239, 230, 0.07);
-  color: var(--o3-ink);
-}
-
-/* — chapters (split 45/55: explain left, show right) — */
+/* 2026-07: the vignette, the per-chapter colour ramps the JS driver read,
+   and the light-on-dark copy token overrides are all gone with the dark
+   run. Chapter copy now inherits .orl3's own ivory-ground tokens. */
+/* — chapters (split 45/55: explain one side, show the other; sides
+     alternate per chapter — see the criss-cross overrides on --sx/--pr) — */
 .orl3__chapter {
   position: relative;
   max-width: 78rem;
@@ -1168,21 +971,34 @@ html.hero-locked { padding-right: var(--sbw, 0px); }
   column-gap: clamp(2.5rem, 5vw, 5rem);
   row-gap: 1.5rem;
   padding: 5rem 3rem;
-  /* light alpha: the hairline now sits on four deep grounds */
-  border-top: 1px solid rgba(243, 239, 230, 0.1);
+  border-top: 1px solid var(--o3-border);
 }
-/* Chapter 1's top edge lands exactly on the intro descent seam. A light
-   hairline there draws the very line the eased gradient exists to remove. */
+/* Chapter 1 opens the run straight off the intro — no hairline above it. */
 .orl3__chapter--vx { border-top-color: transparent; }
 .orl3__copy { grid-area: copy; text-align: left; }
 .orl3__cta  { grid-area: cta; justify-self: start; }
 .orl3__demo { grid-area: demo; align-self: center; }
 
+/* Ghost numeral — the chapter's ordinal at display scale, deliberately
+   quiet: decorative large type may sit below body-contrast floors, and its
+   size is what carries the hierarchy (reference: numbered editorial rows).
+   Large display text takes negative tracking; the small-caps kicker under
+   it carries the letterspacing instead. */
 .orl3__num {
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--o3-muted);
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 5.5vw, 5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #c9c0ae;
   margin: 0;
+}
+.orl3__kick {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--o3-muted);
+  margin: 1.15rem 0 0;
 }
 .orl3__name {
   font-family: 'General Sans', 'Inter', sans-serif;
@@ -2006,6 +1822,7 @@ html.hero-locked { padding-right: var(--sbw, 0px); }
   .orl3__chapter--vx { display: flex; flex-direction: column; }
   .orl3__chapter--vx .orl3__copy { display: contents; }
   .orl3__chapter--vx .orl3__num  { order: 1; }
+  .orl3__chapter--vx .orl3__kick { order: 1; } /* same order as num; DOM keeps num first */
   .orl3__chapter--vx .orl3__name { order: 2; margin-top: 0.9rem; }
   .orl3__chapter--vx .orl3__pos  { order: 3; }
   .orl3__chapter--vx .orl3__desc { order: 4; }
@@ -2039,12 +1856,13 @@ html.hero-locked { padding-right: var(--sbw, 0px); }
    typing / counting / cursor on top. Amber accent instead of
    blue — Signals is the "market is moving" chapter.
    ═══════════════════════════════════════════════════════════ */
+/* 02 mirrors 01 — demo left, copy right (criss-cross) */
 .orl3__chapter--sx {
   max-width: 86rem;
-  grid-template-columns: minmax(0, 0.45fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.45fr);
   grid-template-areas:
-    'copy demo'
-    'cta  demo'
+    'demo copy'
+    'demo cta'
     'tag  tag';
 }
 .orl3__caprule { margin: 1.9rem 0 1.6rem; border: none; border-top: 1px solid var(--o3-border); }
@@ -2363,6 +2181,7 @@ html.hero-locked { padding-right: var(--sbw, 0px); }
   .orl3__chapter--sx { display: flex; flex-direction: column; }
   .orl3__chapter--sx .orl3__copy { display: contents; }
   .orl3__chapter--sx .orl3__num  { order: 1; }
+  .orl3__chapter--sx .orl3__kick { order: 1; }
   .orl3__chapter--sx .orl3__name { order: 2; margin-top: 0.9rem; }
   .orl3__chapter--sx .orl3__pos  { order: 3; }
   .orl3__chapter--sx .orl3__desc { order: 4; }
@@ -2679,6 +2498,7 @@ html.hero-locked { padding-right: var(--sbw, 0px); }
   .orl3__chapter--px { display: flex; flex-direction: column; }
   .orl3__chapter--px .orl3__copy { display: contents; }
   .orl3__chapter--px .orl3__num  { order: 1; }
+  .orl3__chapter--px .orl3__kick { order: 1; }
   .orl3__chapter--px .orl3__name { order: 2; margin-top: 0.9rem; }
   .orl3__chapter--px .orl3__pos  { order: 3; }
   .orl3__chapter--px .orl3__desc { order: 4; }
@@ -2726,12 +2546,13 @@ html.hero-locked { padding-right: var(--sbw, 0px); }
    pricing-specific components (plan mix, A/B test, ARR split)
    are new. Resting CSS is the finished panel, same contract.
    ═══════════════════════════════════════════════════════════ */
+/* 04 mirrors 03 — demo left, copy right (criss-cross) */
 .orl3__chapter--pr {
   max-width: 86rem;
-  grid-template-columns: minmax(0, 0.45fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.45fr);
   grid-template-areas:
-    'copy demo'
-    'cta  demo'
+    'demo copy'
+    'demo cta'
     'tag  tag';
 }
 .orl3__demo--pr { position: relative; }
@@ -2819,6 +2640,7 @@ html.hero-locked { padding-right: var(--sbw, 0px); }
   .orl3__chapter--pr { display: flex; flex-direction: column; }
   .orl3__chapter--pr .orl3__copy { display: contents; }
   .orl3__chapter--pr .orl3__num  { order: 1; }
+  .orl3__chapter--pr .orl3__kick { order: 1; }
   .orl3__chapter--pr .orl3__name { order: 2; margin-top: 0.9rem; }
   .orl3__chapter--pr .orl3__pos  { order: 3; }
   .orl3__chapter--pr .orl3__desc { order: 4; }
@@ -4274,6 +4096,10 @@ body.blg-body .mono {
   transform: translateX(-50%);
   display: flex;
   gap: 1.35rem;
+  /* an absolute box at left:50% shrink-fits against HALF the nav's width;
+     without this the row wraps once the labels outgrow that half, and the
+     glass rim smears the wrapped lines into ghost text */
+  width: max-content;
 }
 .sitenav--page .sitenav__link {
   font-size: 0.84rem;
