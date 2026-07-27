@@ -32,10 +32,10 @@ Every engagement starts with the AI Visibility Audit: fixed scope, 10 business d
 
 ## Writing
 
-- [The ORL Journal](https://www.orlmedia.agency/blog/): Index of all articles.
-- [Buying windows: the missing layer in modern GTM](https://www.orlmedia.agency/blog/buying-windows/): How AI conversations form the shortlist.
-- [If AI doesn't cite you, you don't exist](https://www.orlmedia.agency/blog/ai-search-invisible/): How AI shortlists get formed.
-- [Share of Answer: the visibility metric that replaced rankings](https://www.orlmedia.agency/blog/share-of-answer/): Instrumenting AI visibility.
+- [The ORL Journal](https://www.orlmedia.agency/resources/): Index of all articles.
+- [Buying windows: the missing layer in modern GTM](https://www.orlmedia.agency/resources/buying-windows/): How AI conversations form the shortlist.
+- [If AI doesn't cite you, you don't exist](https://www.orlmedia.agency/resources/ai-search-invisible/): How AI shortlists get formed.
+- [Share of Answer: the visibility metric that replaced rankings](https://www.orlmedia.agency/resources/share-of-answer/): Instrumenting AI visibility.
 
 ## Notes
 

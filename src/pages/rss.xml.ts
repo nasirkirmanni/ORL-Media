@@ -31,7 +31,7 @@ export const GET: APIRoute = async () => {
      `updated` yet — which is exactly when it is cheapest to fix. */
   const items = posts
     .map((p) => {
-      const url = `${SITE}/blog/${p.id}/`;
+      const url = `${SITE}/resources/${p.id}/`;
       return `    <item>
       <title>${esc(p.data.title)}</title>
       <link>${url}</link>
@@ -47,7 +47,7 @@ export const GET: APIRoute = async () => {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>The ORL Journal — ${esc(SITE_NAME)}</title>
-    <link>${SITE}/blog/</link>
+    <link>${SITE}/resources/</link>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
     <description>Field notes on AI search visibility, conversation demand, brand trust and AI-channel attribution.</description>
     <language>en-us</language>

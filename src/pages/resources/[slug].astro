@@ -23,7 +23,7 @@ const wordCount = (post.body ?? '')
   .replace(/[#*`_>|-]+/g, ' ')             // markdown syntax
   .split(/\s+/)
   .filter(Boolean).length;
-const postPath = `/blog/${post.id}/`;
+const postPath = `/resources/${post.id}/`;
 /* per-post card where one has been made, otherwise the site default */
 const OG_POSTS = new Set(['buying-windows']);
 const ogImage = OG_POSTS.has(post.id) ? `/og/${post.id}.jpg` : '/og/default.jpg';
@@ -41,7 +41,7 @@ const ld = graph([
   }),
   breadcrumbs([
     { name: 'Home', path: '/' },
-    { name: 'The ORL Journal', path: '/blog/' },
+    { name: 'Resources', path: '/resources/' },
     { name: post.data.title, path: postPath },
   ]),
 ]);
@@ -139,7 +139,7 @@ import GlassNav from '../../components/GlassNav.astro';
   </a>
   <div class="sitenav__links">
     <a href="/engine" class="sitenav__link">Services</a>
-    <a href="/blog" class="sitenav__link">Blog</a>
+    <a href="/resources" class="sitenav__link">Resources</a>
   </div>
   <a class="sitenav__pill" href="/book">Book a call</a>
 </nav>
@@ -147,7 +147,7 @@ import GlassNav from '../../components/GlassNav.astro';
 <main class="post" id="main">
   <article>
     <header class="post__head">
-      <a class="post__back mono" href="/blog">&larr; All articles</a>
+      <a class="post__back mono" href="/resources">&larr; All articles</a>
       <p class="post__cat mono" style={`--cat:${CAT_COLOR[post.data.category]}`}><i aria-hidden="true"></i>{post.data.category} &middot; {post.data.readTime}</p>
       <h1 class="post__title">{post.data.title}</h1>
       <p class="post__desc">{post.data.description}</p>
@@ -174,7 +174,7 @@ import GlassNav from '../../components/GlassNav.astro';
       <p class="post__related-h mono">Keep reading</p>
       <div class="post__related-grid">
         {related.map((p) => (
-          <a class="inscard" href={`/blog/${p.id}/`} style={`--cat:${CAT_COLOR[p.data.category]}`}>
+          <a class="inscard" href={`/resources/${p.id}/`} style={`--cat:${CAT_COLOR[p.data.category]}`}>
             <p class="inscard__cat mono"><i aria-hidden="true"></i>{p.data.category}</p>
             <h2 class="inscard__title">{p.data.title}</h2>
             <p class="inscard__desc">{p.data.description}</p>

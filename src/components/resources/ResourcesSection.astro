@@ -1,0 +1,295 @@
+---
+/* ─────────────────────────────────────────────────────────────
+   RESOURCES HUB — the whole /resources page body.
+
+   Receives the merged resource list (real collection posts + the
+   UPCOMING entries from src/data/resources.ts) and renders:
+   header → filter pills → search → featured → grid → empty state →
+   newsletter. Filtering and search are client-side show/hide over
+   data attributes — no reload, no index, and the page is complete
+   HTML before any JS runs (progressive enhancement: without JS you
+   simply have an unfiltered hub).
+   ───────────────────────────────────────────────────────────── */
+import type { Resource } from '../../data/resources';
+import { CATEGORIES } from '../../data/resources';
+import FeaturedResourceCard from './FeaturedResourceCard.astro';
+import ResourceCard from './ResourceCard.astro';
+import ResourceFilters from './ResourceFilters.astro';
+import ResourceSearch from './ResourceSearch.astro';
+import NewsletterCTA from './NewsletterCTA.astro';
+
+interface Props { resources: Resource[] }
+const { resources } = Astro.props;
+
+const featured = resources.find((r) => r.featured && r.slug);
+const rest = resources.filter((r) => r !== featured);
+/* Only offer pills for categories that actually have entries. */
+const cats = CATEGORIES.filter((c) => resources.some((r) => r.category === c));
+---
+
+<main class="rhub" id="main">
+  <header class="rhub__head" data-res-reveal>
+    <p class="rhub__eyebrow mono">ORL Media &middot; Knowledge Center</p>
+    <h1 class="rhub__title">Resources</h1>
+    <p class="rhub__sub">Insights, research, frameworks, and tools to help companies win in AI Search.</p>
+    <ResourceFilters categories={cats} />
+    <ResourceSearch />
+  </header>
+
+  {featured && (
+    <div class="rhub__featured" data-res-reveal>
+      <FeaturedResourceCard resource={featured} />
+    </div>
+  )}
+
+  <p class="rhub__count mono" data-res-count aria-live="polite"></p>
+
+  <div class="rhub__grid" data-res-grid>
+    {rest.map((r) => <ResourceCard resource={r} />)}
+  </div>
+
+  <div class="rhub__empty" data-res-empty hidden>
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.5" /><path d="M15.8 15.8 20 20" /><path d="M8.5 11h5" />
+    </svg>
+    <p>No resources found.</p>
+    <button type="button" class="rhub__reset mono" data-res-reset>Clear search &amp; filters</button>
+  </div>
+
+  <div class="rhub__news" data-res-reveal>
+    <NewsletterCTA />
+  </div>
+</main>
+
+<style>
+  .rhub {
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: clamp(4.5rem, 8vw, 6.5rem) 1.5rem 0;
+  }
+  .rhub__head {
+    max-width: 46rem;
+    margin: 0 auto clamp(2.4rem, 5vw, 3.6rem);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
+  }
+  .rhub__eyebrow {
+    margin: 0;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    color: #6f675a;
+  }
+  .rhub__title {
+    margin: -0.6rem 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3rem, 7vw, 5.2rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: #1f1d19;
+  }
+  .rhub__sub {
+    margin: -0.7rem auto 0;
+    max-width: 32rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #6f675a;
+  }
+
+  .rhub__featured { margin: 0 0 2.2rem; }
+
+  .rhub__count {
+    margin: 0 0 1rem;
+    min-height: 1em; /* reserved — appearing text must not shift the grid */
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    color: #8a8172;
+    text-align: center;
+  }
+
+  .rhub__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+  @media (max-width: 1023px) { .rhub__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 639px)  { .rhub__grid { grid-template-columns: 1fr; } }
+
+  .rhub__empty {
+    padding: 4rem 1rem 3rem;
+    text-align: center;
+    color: #8a8172;
+  }
+  .rhub__empty p {
+    margin: 0.9rem 0 0;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: #56503f;
+  }
+  .rhub__reset {
+    appearance: none;
+    cursor: pointer;
+    margin-top: 1.1rem;
+    padding: 0.55rem 1.1rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #6f675a;
+    background: transparent;
+    border: 1px solid #e0d6c2;
+    border-radius: 999px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .rhub__reset:hover { border-color: #c9bda3; color: #1f1d19; }
+  .rhub__reset:focus-visible { outline: 2px solid #1f1d19; outline-offset: 2px; }
+
+  .rhub__news { margin: clamp(3rem, 6vw, 4.5rem) 0 0; }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── filter + search: one predicate, two inputs ─────────────── */
+  const pills = [...document.querySelectorAll<HTMLButtonElement>('[data-res-pill]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-res-card]')];
+  const gridCards = cards.filter((c) => c.closest('[data-res-grid]'));
+  const featuredCard = cards.find((c) => !c.closest('[data-res-grid]'));
+  const empty = document.querySelector<HTMLElement>('[data-res-empty]');
+  const count = document.querySelector<HTMLElement>('[data-res-count]');
+  const search = document.querySelector<HTMLInputElement>('[data-res-search]');
+
+  let activeCat = 'All';
+  let query = '';
+
+  const matches = (card: HTMLElement) =>
+    (activeCat === 'All' || card.dataset.cat === activeCat) &&
+    (!query || (card.dataset.search ?? '').includes(query));
+
+  function apply() {
+    let shown = 0;
+    for (const card of gridCards) {
+      const ok = matches(card);
+      card.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    }
+    /* the featured card participates too — hidden when it can't match */
+    if (featuredCard) {
+      const ok = matches(featuredCard);
+      (featuredCard.closest('.rhub__featured') as HTMLElement).style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    }
+    if (empty) empty.hidden = shown > 0;
+    if (count) {
+      const filtering = activeCat !== 'All' || query;
+      count.textContent = filtering && shown > 0
+        ? `${shown} resource${shown === 1 ? '' : 's'}`
+        : '';
+    }
+  }
+
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      activeCat = pill.dataset.resPill ?? 'All';
+      pills.forEach((p) => {
+        const on = p === pill;
+        p.classList.toggle('is-on', on);
+        p.setAttribute('aria-pressed', String(on));
+      });
+      apply();
+    });
+  });
+
+  let debounce = 0;
+  search?.addEventListener('input', () => {
+    window.clearTimeout(debounce);
+    debounce = window.setTimeout(() => {
+      query = search.value.trim().toLowerCase();
+      apply();
+    }, 120);
+  });
+
+  document.querySelector('[data-res-reset]')?.addEventListener('click', () => {
+    if (search) search.value = '';
+    query = '';
+    pills[0]?.click();
+    search?.focus();
+  });
+
+  /* ── entrance animation ─────────────────────────────────────
+     Content is fully visible without JS; motion is layered on only
+     when allowed, and initial states are set from here so nothing
+     can be left invisible if a trigger never fires. */
+  if (!REDUCED) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const reveals = [...document.querySelectorAll<HTMLElement>('[data-res-reveal]')];
+    for (const el of reveals) {
+      const scale = el.classList.contains('rhub__featured');
+      gsap.from(el, {
+        y: 26,
+        opacity: 0,
+        ...(scale ? { scale: 0.985 } : {}),
+        duration: 0.7,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+      });
+    }
+
+    /* pills pop in once with a light stagger */
+    gsap.from('[data-res-pill]', {
+      y: 8,
+      opacity: 0,
+      duration: 0.4,
+      ease: 'power2.out',
+      stagger: 0.035,
+      delay: 0.25,
+    });
+
+    /* grid cards reveal in viewport batches */
+    ScrollTrigger.batch('[data-res-grid] [data-res-card]', {
+      start: 'top 92%',
+      once: true,
+      onEnter: (batch) =>
+        gsap.fromTo(batch,
+          { y: 22, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, ease: 'power3.out', stagger: 0.05 }),
+    });
+    /* cards that never enter (display:none during a filter) must not be
+       stuck transparent if they're shown later */
+    gsap.set('[data-res-grid] [data-res-card]', { opacity: 1, clearProps: 'opacity' });
+  }
+
+  /* ── newsletter: honest no-backend behaviour ────────────────
+     Set NEWSLETTER_ENDPOINT to a provider URL (Resend audience,
+     Buttondown, …) and submissions POST there. While it is empty the
+     form reveals the "not connected yet" note instead of faking a
+     success state. */
+  const NEWSLETTER_ENDPOINT = '';
+  const form = document.querySelector<HTMLFormElement>('[data-res-news]');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = new FormData(form).get('email');
+    const note = document.querySelector<HTMLElement>('[data-res-news-note]');
+    if (!NEWSLETTER_ENDPOINT) {
+      if (note) note.hidden = false;
+      return;
+    }
+    try {
+      await fetch(NEWSLETTER_ENDPOINT, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      form.reset();
+      if (note) { note.textContent = 'You’re in — confirmation on its way.'; note.hidden = false; }
+    } catch {
+      if (note) { note.textContent = 'That didn’t send — please try again.'; note.hidden = false; }
+    }
+  });
+</script>

@@ -56,7 +56,7 @@ const PAGE_SOURCES = {
   '/': 'src/pages/index.astro',
   '/about/': 'src/pages/about.astro',
   '/audit/': 'src/pages/audit.astro',
-  '/blog/': 'src/pages/blog/index.astro',
+  '/resources/': 'src/pages/resources/index.astro',
   '/book/': 'src/pages/book.astro',
   '/results/': 'src/pages/results.astro',
   '/engine/': 'src/pages/engine/index.astro',
@@ -84,7 +84,7 @@ const postDates = Object.fromEntries(
          no warning, just a sitemap entry that quietly stops declaring freshness. */
       const updated = src.match(/^updated:\s*['"]?(\d{4}-\d{2}-\d{2})/m);
       const date = src.match(/^date:\s*['"]?(\d{4}-\d{2}-\d{2})/m);
-      return [`/blog/${f.replace(/\.md$/, '')}/`, (updated ?? date)?.[1] ?? null];
+      return [`/resources/${f.replace(/\.md$/, '')}/`, (updated ?? date)?.[1] ?? null];
     })
     .filter(([, d]) => d),
 );
@@ -97,12 +97,15 @@ const unstamped = [];
 
 export default defineConfig({
   site: 'https://www.orlmedia.agency',
-  /* 2026-07 reposition: the three renamed system routes. The old URLs are
-     live and indexed, so they must keep resolving. */
+  /* 2026-07 reposition: the three renamed system routes, and the blog's
+     move to /resources (the Resources Hub). The old URLs are live and
+     indexed, so they must keep resolving. */
   redirects: {
     '/engine/signals': '/engine/demand',
     '/engine/proof': '/engine/trust',
     '/engine/pricing': '/engine/analytics',
+    '/blog': '/resources',
+    '/blog/[slug]': '/resources/[slug]',
   },
   integrations: [
     sitemap({

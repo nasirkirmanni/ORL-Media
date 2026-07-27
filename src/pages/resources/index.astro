@@ -3,32 +3,45 @@ import '../../styles/global.css';
 import Seo from '../../components/Seo.astro';
 import { graph, organization, website, breadcrumbs } from '../../lib/schema';
 import { getCollection } from 'astro:content';
+import GlassNav from '../../components/GlassNav.astro';
+import ResourcesSection from '../../components/resources/ResourcesSection.astro';
+import type { Resource } from '../../data/resources';
+import { CATEGORY_OF, FEATURED_SLUG, UPCOMING } from '../../data/resources';
 
-const posts = (await getCollection('blog')).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
-const featured = posts.find((p) => p.data.featured) ?? posts[0];
-const rest = posts.filter((p) => p.id !== featured.id);
-const categories = ['All', ...new Set(posts.map((p) => p.data.category))];
+/* ─────────────────────────────────────────────────────────────
+   /resources — THE RESOURCES HUB (2026-07 redesign).
 
-const CAT_COLOR: Record<string, string> = {
-  'AI Search': '#2e5cff',
-  'Retention': '#b0532f',
-  'Pipeline': '#279a58',
-  'Market': '#a5824c',
-  'Operations': '#6e6759',
-};
-const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+   Not a journal index anymore: a knowledge center for AEO / GEO /
+   AI-search work. Real posts come from the content collection (their
+   frontmatter stays the single source of truth); upcoming entries and
+   the hub taxonomy live in src/data/resources.ts. The old /blog/ URLs
+   are indexed and 301 here via astro.config redirects.
+   ───────────────────────────────────────────────────────────── */
+
+const posts = await getCollection('blog');
+
+const real: Resource[] = posts.map((p) => ({
+  title: p.data.title,
+  description: p.data.description,
+  category: CATEGORY_OF[p.id] ?? 'Guide',
+  readingTime: p.data.readTime,
+  slug: p.id,
+  featured: p.id === FEATURED_SLUG,
+  date: p.data.date.toISOString().slice(0, 10),
+}));
+
+/* Real work first, newest first; upcoming entries close the grid. */
+const byDate = (a: Resource, b: Resource) => b.date.localeCompare(a.date);
+const resources = [...real.sort(byDate), ...UPCOMING.sort(byDate)];
 
 const ld = graph([
   organization(),
   website(),
   breadcrumbs([
     { name: 'Home', path: '/' },
-    { name: 'The ORL Journal', path: '/blog/' },
+    { name: 'Resources', path: '/resources/' },
   ]),
 ]);
-import GlassNav from '../../components/GlassNav.astro';
 ---
 
 <html lang="en">
@@ -36,9 +49,9 @@ import GlassNav from '../../components/GlassNav.astro';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <Seo
-    title="The ORL Journal — AI Search & Growth Notes | ORL Media"
-    description="Field notes on AI search visibility, conversation demand, brand trust and AI-channel attribution — written for teams that own their growth."
-    ogTitle="The ORL Journal"
+    title="Resources — AEO, GEO & AI Search Visibility | ORL Media"
+    description="Insights, research, frameworks, and tools on answer engine optimization, generative engine optimization, and AI search visibility — from the team that installs it."
+    ogTitle="ORL Resources — win in AI Search"
     image="/og/default.jpg"
   >
     <script type="application/ld+json" is:inline set:html={ld} />
@@ -58,63 +71,15 @@ import GlassNav from '../../components/GlassNav.astro';
   </a>
   <div class="sitenav__links">
     <a href="/engine" class="sitenav__link">Services</a>
-    <a href="/blog" class="sitenav__link" aria-current="page">Blog</a>
+    <a href="/resources" class="sitenav__link" aria-current="page">Resources</a>
   </div>
   <a class="sitenav__pill" href="/book">Book a call</a>
 </nav>
 <GlassNav />
 
-<main class="blg" id="main">
-  <header class="blg__hero">
-    <p class="blg__eyebrow mono">The ORL Journal</p>
-    <h1 class="blg__title">Growth, engineered.</h1>
-    <p class="blg__sub">Field notes on AI search visibility, demand, and trust &mdash; written for teams that own their growth infrastructure instead of renting it.</p>
-    <div class="blg__filters" role="group" aria-label="Filter articles by category">
-      {categories.map((cat, i) => (
-        <button class={`blg__chip ${i === 0 ? 'is-on' : ''}`} type="button" data-blg-chip={cat}>{cat}</button>
-      ))}
-    </div>
-  </header>
+<ResourcesSection resources={resources} />
 
-  <div class="blg__grid" data-blg-grid>
-    <a class="inscard inscard--feat" href={`/blog/${featured.id}/`} data-blg-card data-cat={featured.data.category} style={`--cat:${CAT_COLOR[featured.data.category]}`}>
-      <p class="inscard__cat mono"><i aria-hidden="true"></i>{featured.data.category} &middot; Featured</p>
-      <h2 class="inscard__title">{featured.data.title}</h2>
-      <p class="inscard__desc">{featured.data.description}</p>
-      <p class="inscard__meta mono">{fmt(featured.data.date)} &middot; {featured.data.readTime}</p>
-    </a>
-    {rest.map((p) => (
-      <a class="inscard" href={`/blog/${p.id}/`} data-blg-card data-cat={p.data.category} style={`--cat:${CAT_COLOR[p.data.category]}`}>
-        <p class="inscard__cat mono"><i aria-hidden="true"></i>{p.data.category}</p>
-        <h2 class="inscard__title">{p.data.title}</h2>
-        <p class="inscard__desc">{p.data.description}</p>
-        <p class="inscard__meta mono">{fmt(p.data.date)} &middot; {p.data.readTime}</p>
-      </a>
-    ))}
-  </div>
+<footer class="blg__foot mono">&copy; 2026 ORL Media &mdash; Answer engine optimization for every company AI talks about</footer>
 
-  <section class="blg__cta" aria-label="Work with ORL">
-    <h2>Stop renting growth.<br />Own the infrastructure.</h2>
-    <p>ORL installs the systems behind these essays &mdash; AI visibility, buying signals, retention, and revenue analytics in one engine.</p>
-    <a href="/#section3">See the ORL Growth Engine</a>
-  </section>
-
-  <footer class="blg__foot mono">&copy; 2026 ORL Media &mdash; Answer engine optimization for every company AI talks about</footer>
-</main>
-
-<script>
-  // category filter: show/hide cards, no layout library needed
-  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-blg-chip]')];
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-blg-card]')];
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      chips.forEach((c) => c.classList.toggle('is-on', c === chip));
-      const cat = chip.dataset.blgChip;
-      cards.forEach((card) => {
-        card.style.display = cat === 'All' || card.dataset.cat === cat ? '' : 'none';
-      });
-    });
-  });
-</script>
 </body>
 </html>

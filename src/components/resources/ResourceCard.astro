@@ -1,0 +1,128 @@
+---
+/* One resource card. Real resources render as links; upcoming entries
+   (slug: null) render as inert "Coming soon" articles — same silhouette,
+   muted, no arrow, so the grid stays honest about what exists. */
+import type { Resource } from '../../data/resources';
+import { CATEGORY_TINT } from '../../data/resources';
+
+interface Props { resource: Resource }
+const { resource: r } = Astro.props;
+const tint = CATEGORY_TINT[r.category];
+const Tag = r.slug ? 'a' : 'article';
+---
+
+<Tag
+  class={`rcard ${r.slug ? '' : 'rcard--soon'}`}
+  href={r.slug ? `/resources/${r.slug}/` : undefined}
+  data-res-card
+  data-cat={r.category}
+  data-search={`${r.title} ${r.description} ${r.category}`.toLowerCase()}
+  style={`--cat:${tint}`}
+>
+  <p class="rcard__top">
+    <span class="rcard__badge mono"><i aria-hidden="true"></i>{r.category}</span>
+    {r.slug
+      ? <span class="rcard__time mono">{r.readingTime}</span>
+      : <span class="rcard__time rcard__time--soon mono">Coming soon</span>}
+  </p>
+  <h3 class="rcard__title">{r.title}</h3>
+  <p class="rcard__desc">{r.description}</p>
+  {r.slug && (
+    <span class="rcard__go" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  )}
+</Tag>
+
+<style>
+  .rcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.5rem 1.5rem 1.4rem;
+    background: #fffdf9;
+    border: 1px solid #e6ddcc;
+    border-radius: 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  a.rcard:hover,
+  a.rcard:focus-visible {
+    transform: translateY(-3px);
+    border-color: #c9bda3;
+    box-shadow: 0 1px 2px rgba(31, 26, 18, 0.04), 0 16px 36px -18px rgba(31, 26, 18, 0.18);
+  }
+  a.rcard:focus-visible { outline: 2px solid #1f1d19; outline-offset: 2px; }
+
+  .rcard__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin: 0;
+  }
+  .rcard__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--cat);
+    transition: transform 0.22s ease;
+  }
+  .rcard__badge i {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--cat); flex: none;
+  }
+  a.rcard:hover .rcard__badge { transform: translateX(2px); }
+
+  .rcard__time {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: #8a8172;
+    transition: opacity 0.22s ease;
+  }
+  a.rcard:hover .rcard__time { opacity: 0.55; }
+  .rcard__time--soon { color: #a5824c; }
+
+  .rcard__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.35rem;
+    line-height: 1.18;
+    letter-spacing: 0.005em;
+    color: #1f1d19;
+  }
+  .rcard__desc {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #6f675a;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .rcard__go {
+    margin-top: auto;
+    padding-top: 0.35rem;
+    color: #1f1d19;
+    transition: transform 0.22s ease;
+  }
+  a.rcard:hover .rcard__go { transform: translateX(5px); }
+
+  /* upcoming: same silhouette, quieter voice, no lift */
+  .rcard--soon { background: transparent; border-style: dashed; }
+  .rcard--soon .rcard__title { color: #56503f; }
+  .rcard--soon .rcard__desc { color: #8a8172; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rcard, .rcard__badge, .rcard__time, .rcard__go { transition: none; }
+    a.rcard:hover { transform: none; }
+    a.rcard:hover .rcard__go { transform: none; }
+  }
+</style>

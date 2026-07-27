@@ -1,0 +1,160 @@
+---
+/* The one large featured resource. The "thumbnail" is a generative
+   cover — pure CSS + the display serif at poster scale — so there is
+   no image request, no layout shift, and it still reads as designed
+   rather than decorated. A real image takes over automatically when
+   the data gains one. */
+import type { Resource } from '../../data/resources';
+import { CATEGORY_TINT } from '../../data/resources';
+
+interface Props { resource: Resource }
+const { resource: r } = Astro.props;
+const tint = CATEGORY_TINT[r.category];
+---
+
+<a
+  class="rfeat"
+  href={`/resources/${r.slug}/`}
+  data-res-card
+  data-cat={r.category}
+  data-search={`${r.title} ${r.description} ${r.category}`.toLowerCase()}
+  style={`--cat:${tint}`}
+>
+  <div class="rfeat__cover" aria-hidden="true">
+    {r.image
+      ? <img src={r.image} alt="" width="1200" height="800" loading="lazy" decoding="async" />
+      : (
+        <div class="rfeat__gen">
+          <span class="rfeat__glyph">Aa&#8594;</span>
+          <span class="rfeat__genlabel mono">ORL &middot; Research &amp; Guides</span>
+        </div>
+      )}
+  </div>
+  <div class="rfeat__body">
+    <p class="rfeat__top">
+      <span class="rfeat__badge mono"><i aria-hidden="true"></i>{r.category} &middot; Featured</span>
+      <span class="rfeat__time mono">{r.readingTime}</span>
+    </p>
+    <h2 class="rfeat__title">{r.title}</h2>
+    <p class="rfeat__desc">{r.description}</p>
+    <span class="rfeat__go">
+      Read the guide
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </div>
+</a>
+
+<style>
+  .rfeat {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    background: #fffdf9;
+    border: 1px solid #e6ddcc;
+    border-radius: 18px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .rfeat:hover,
+  .rfeat:focus-visible {
+    transform: translateY(-4px);
+    border-color: #c9bda3;
+    box-shadow: 0 2px 4px rgba(31, 26, 18, 0.04), 0 28px 60px -24px rgba(31, 26, 18, 0.2);
+  }
+  .rfeat:focus-visible { outline: 2px solid #1f1d19; outline-offset: 2px; }
+
+  .rfeat__cover { position: relative; min-height: 300px; }
+  .rfeat__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rfeat__gen {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at 26% 22%, color-mix(in srgb, var(--cat) 14%, transparent), transparent 58%),
+      #f3eee2;
+    border-right: 1px solid #e6ddcc;
+  }
+  .rfeat__glyph {
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 9vw, 8rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: color-mix(in srgb, var(--cat) 68%, #1f1d19);
+  }
+  .rfeat__genlabel {
+    position: absolute;
+    left: 1.4rem;
+    bottom: 1.15rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    color: #8a8172;
+  }
+
+  .rfeat__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: clamp(1.6rem, 3.2vw, 2.6rem);
+  }
+  .rfeat__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin: 0;
+  }
+  .rfeat__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--cat);
+  }
+  .rfeat__badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--cat); }
+  .rfeat__time { font-size: 0.62rem; letter-spacing: 0.1em; color: #8a8172; transition: opacity 0.25s ease; }
+  .rfeat:hover .rfeat__time { opacity: 0.55; }
+
+  .rfeat__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+    line-height: 1.08;
+    letter-spacing: -0.005em;
+    color: #1f1d19;
+  }
+  .rfeat__desc {
+    margin: 0;
+    max-width: 34rem;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: #6f675a;
+  }
+  .rfeat__go {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #1f1d19;
+  }
+  .rfeat__go svg { transition: transform 0.25s ease; }
+  .rfeat:hover .rfeat__go svg { transform: translateX(5px); }
+
+  @media (max-width: 767px) {
+    .rfeat { grid-template-columns: 1fr; }
+    .rfeat__cover { min-height: 190px; }
+    .rfeat__gen { border-right: none; border-bottom: 1px solid #e6ddcc; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rfeat, .rfeat__time, .rfeat__go svg { transition: none; }
+    .rfeat:hover { transform: none; }
+    .rfeat:hover .rfeat__go svg { transform: none; }
+  }
+</style>
