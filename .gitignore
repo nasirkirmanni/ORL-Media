@@ -58,3 +58,6 @@ ruvector.db
 # Installed agent skills — reproducible from skills-lock.json via
 # `npx skills add`, which is tracked.
 /.agents/
+
+# AEO audit runs — generated JSON data, one file per run (scripts/aeo-audit.mjs).
+scripts/out/
