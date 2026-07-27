@@ -49,7 +49,7 @@ export const GET: APIRoute = async () => {
     <title>The ORL Journal — ${esc(SITE_NAME)}</title>
     <link>${SITE}/blog/</link>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Field notes on AI search visibility, buying-window intelligence, deal-stage proof and pipeline economics for B2B SaaS.</description>
+    <description>Field notes on AI search visibility, conversation demand, brand trust and AI-channel attribution.</description>
     <language>en-us</language>
     <lastBuildDate>${(posts[0]?.data.updated ?? posts[0]?.data.date ?? new Date()).toUTCString()}</lastBuildDate>
 ${items}

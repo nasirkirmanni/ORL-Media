@@ -20,19 +20,19 @@ const MODULES = [
     line: 'Buyers ask AI before they search your name. This system puts you inside the answer — 100+ buying questions mapped, engineered, and re-scored monthly against your competitors.',
   },
   {
-    slug: 'signals', num: '02', name: 'Signals', verb: 'Find demand.',
-    accent: '#c98b32', dark: '#d9a45c', accT: '#724911', metric: 'Qualified meetings', status: 'Limited seats',
-    line: 'Roughly 5% of your market is in a buying window right now. This system reads signal convergence — hiring, stack changes, competitor churn — and tells you which 5%, with the evidence attached.',
+    slug: 'demand', num: '02', name: 'Demand Intelligence', verb: 'Read the demand.',
+    accent: '#c98b32', dark: '#d9a45c', accT: '#724911', metric: 'Winnable questions', status: 'Limited seats',
+    line: 'The questions that decide your category register zero search volume. This system maps what buyers actually ask AI, tracks how the phrasings move monthly, and flags the questions you can win next.',
   },
   {
-    slug: 'proof', num: '03', name: 'Proof', verb: 'Win the deal.',
-    accent: '#3e8e5a', dark: '#6fbb90', accT: '#235c38', metric: 'No-decision rate', status: '3 seats',
-    line: 'Deals die in security review, in committee, in silence. This system maps where yours stall, builds the third-party evidence that unsticks them, and fires it into live deals at the stall moment.',
+    slug: 'trust', num: '03', name: 'Trust & Citations', verb: 'Be worth citing.',
+    accent: '#3e8e5a', dark: '#6fbb90', accT: '#235c38', metric: 'Answer accuracy', status: '3 seats',
+    line: 'AI describes your brand every day — sometimes wrongly, always from sources you never audited. This system monitors what engines say, corrects the record at the source, and builds the citations they rely on.',
   },
   {
-    slug: 'pricing', num: '04', name: 'Pricing', verb: 'Monetize & expand.',
-    accent: '#2b7f86', dark: '#64b4bb', accT: '#1a5a60', metric: 'Net revenue / account', status: 'In build',
-    line: 'Expansion costs half of what acquisition does. This system instruments usage, tests packaging against real conversion, and fires expansion plays the week an account is ready.',
+    slug: 'analytics', num: '04', name: 'AEO Analytics', verb: 'Prove the revenue.',
+    accent: '#2b7f86', dark: '#64b4bb', accT: '#1a5a60', metric: 'AI-attributed pipeline', status: 'In build',
+    line: 'Buyers recommended by AI arrive filed under “direct.” This system instruments AI-referred and agent traffic, ties it to enquiries and revenue, and reports the AI channel like the channel it is.',
   },
 ];
 
@@ -51,11 +51,11 @@ const EMBLEM: Record<string, string> = {
   /* eye with two ripple arcs above it — the "vision/waves" reference */
   visibility: '<path d="M14 27c4-5.4 16-5.4 20 0-4 5.4-16 5.4-20 0Z"/><circle cx="24" cy="27" r="2.9"/><path d="M17.5 19.6a9 9 0 0 1 13 0"/><path d="M20 15.8a5 5 0 0 1 8 0"/>',
   /* concentric target rings + centre dot */
-  signals: '<circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"/><circle cx="24" cy="24" r="6.5"/><circle cx="24" cy="24" r="10.4"/>',
+  demand: '<circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"/><circle cx="24" cy="24" r="6.5"/><circle cx="24" cy="24" r="10.4"/>',
   /* two overlapping rounded squares → an interlaced woven-knot read */
-  proof: '<rect x="16.6" y="16.6" width="14.8" height="14.8" rx="4"/><rect x="16.6" y="16.6" width="14.8" height="14.8" rx="4" transform="rotate(45 24 24)"/>',
+  trust: '<rect x="16.6" y="16.6" width="14.8" height="14.8" rx="4"/><rect x="16.6" y="16.6" width="14.8" height="14.8" rx="4" transform="rotate(45 24 24)"/>',
   /* stacked coins */
-  pricing: '<ellipse cx="24" cy="19" rx="8" ry="3"/><path d="M16 19v6.8c0 1.6 3.6 3 8 3s8-1.4 8-3V19"/><path d="M16 22.4c0 1.6 3.6 3 8 3s8-1.4 8-3"/>',
+  analytics: '<ellipse cx="24" cy="19" rx="8" ry="3"/><path d="M16 19v6.8c0 1.6 3.6 3 8 3s8-1.4 8-3V19"/><path d="M16 22.4c0 1.6 3.6 3 8 3s8-1.4 8-3"/>',
 };
 
 /* Real brand-logo images (client-supplied), keyed to transparency and label-
@@ -64,10 +64,11 @@ const EMBLEM: Record<string, string> = {
    ring. Visibility has no image yet (the supplied file was a page mockup, not
    the eye logo), so it keeps the drawn emblem in brand blue below. */
 const LOGO_IMG: Record<string, string> = {
+  /* file names keep their original slugs — only the module keys moved */
   visibility: '/logos/visibility.webp',
-  signals: '/logos/signals.webp',
-  proof: '/logos/proof.webp',
-  pricing: '/logos/pricing.webp',
+  demand: '/logos/signals.webp',
+  trust: '/logos/proof.webp',
+  analytics: '/logos/pricing.webp',
 };
 /* every module now has a real logo image; the drawn EMBLEM/RING is kept only
    as the fallback if an image key is ever missing */
@@ -76,7 +77,11 @@ const LOGO_COLOR: Record<string, string> = {};
 const FAQ = [
   {
     q: 'Can we just buy one module?',
-    a: 'Yes. Visibility and Signals run standalone; Proof is design-partner only right now; Pricing is in build. The Engine is for companies that want the whole machine — every module, one senior team, one weekly cadence, with the Metrics layer bundled.',
+    a: 'Yes. Visibility and Demand Intelligence run standalone; Trust & Citations is design-partner only right now; Analytics is in build. The Engine is for companies that want the whole machine — every module, one senior team, one weekly cadence.',
+  },
+  {
+    q: 'What kind of companies is this for?',
+    a: 'Any company whose buyers ask AI before deciding — software, e-commerce, healthcare, finance, property, professional services, consumer brands. The method is category-agnostic; what changes per category is the question set and the sources engines trust, and mapping those is the first step of every engagement.',
   },
   {
     q: 'What does it cost?',
@@ -84,15 +89,11 @@ const FAQ = [
   },
   {
     q: 'What if it doesn’t work?',
-    a: 'Engine engagements carry the 90-day guarantee: installed and generating qualified pipeline within 90 days, or we work free until it is. We can offer that because we don’t start engagements we don’t believe in — the Audit exists to find that out first, cheaply, for both of us.',
+    a: 'Engine engagements carry the 90-day guarantee: installed and measurably moving Share of Answer within 90 days, or we work free until it is. We can offer that because we don’t start engagements we don’t believe in — the Audit exists to find that out first, cheaply, for both of us.',
   },
   {
-    q: 'Do you do social media or paid ads?',
-    a: 'Paid runs inside the Engine when it is the right channel — retargeting real intent, launching into a named segment. We don’t sell channel management as a product. We sell the system that makes channels worth paying for.',
-  },
-  {
-    q: 'You dropped churn/retention — why?',
-    a: 'Because we’d rather be excellent at four things than adequate at five. Expansion revenue moved into Pricing, where it belongs. Churn defense is a real problem and we’re not the right people for it yet — ask us and we’ll tell you who is.',
+    q: 'Do you do SEO, social media or paid ads?',
+    a: 'AEO and SEO overlap and we work the overlap — the readable, corroborated web that ranks is also what gets cited. But we don’t sell channel management as a product. We sell the system that makes every channel worth paying for: being the brand the answer recommends.',
   },
 ];
 
@@ -104,7 +105,7 @@ const ld = graph([
   faqPage(FAQ),
   breadcrumbs([
     { name: 'Home', path: '/' },
-    { name: 'The Growth Engine', path: '/engine/' },
+    { name: 'The Answer Engine', path: '/engine/' },
   ]),
 ]);
 import GlassNav from '../../components/GlassNav.astro';
@@ -115,10 +116,10 @@ import GlassNav from '../../components/GlassNav.astro';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <Seo
-    title="The ORL Growth Engine — Four systems. One layer of truth."
-    description="Visibility, Signals, Proof and Pricing — four revenue systems on one metrics layer, run by one senior team. Generating pipeline in 90 days or we work free."
-    ogTitle="The ORL Growth Engine"
-    ogDescription="Four revenue systems — discovery, demand, deals, monetization — installed on your data and run by one senior team. When we leave, it keeps working."
+    title="The ORL Answer Engine — Four AEO systems. One layer of truth."
+    description="Visibility, Demand Intelligence, Trust & Citations and AEO Analytics — four answer-engine systems run by one senior team, for any company AI talks about."
+    ogTitle="The ORL Answer Engine"
+    ogDescription="Four AEO systems — visibility, demand, trust, analytics — installed on your data and run by one senior team. When we leave, it keeps working."
     image="/og/engine.jpg"
   >
     <script type="application/ld+json" is:inline set:html={ld} />
@@ -152,9 +153,9 @@ import GlassNav from '../../components/GlassNav.astro';
   <!-- ── hero ── -->
   <header class="eng__hero">
     <div class="eng__heroinner">
-      <p class="eng__eyebrow mono" data-e-in>The ORL Growth Engine</p>
+      <p class="eng__eyebrow mono" data-e-in>The ORL Answer Engine</p>
       <h1 class="eng__title" data-e-in>We don&rsquo;t run<br />your marketing.<br /><em>We install the machine.</em></h1>
-      <p class="eng__sub" data-e-in>Four revenue systems — discovery, demand, deals, monetization — built on your data, run by one senior team, reporting into one layer of truth. When we leave, it keeps working. That is the entire difference.</p>
+      <p class="eng__sub" data-e-in>Four answer-engine systems — visibility, demand, trust, analytics — built on your data, run by one senior team, reporting into one layer of truth. For any company buyers ask AI about. When we leave, it keeps working.</p>
 
       <!-- The schematic: four systems drain into the layer. Decorative here —
            every module below is a real link with the same content, so this
@@ -233,7 +234,7 @@ import GlassNav from '../../components/GlassNav.astro';
             <span class="ec__dash">
               <span class="ec__dashbody">
                 <span class="ecv__prompt">
-                  <p><span data-ec-type>What are the best growth partners for B2B SaaS companies?</span><span class="ecv__caret" data-ec-caret></span></p>
+                  <p><span data-ec-type>What are the best answer engine optimization agencies?</span><span class="ecv__caret" data-ec-caret></span></p>
                   <span class="ecv__send" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12l16-7-7 16-2.5-6.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
                 </span>
                 <span data-ec-reveal>
@@ -242,12 +243,12 @@ import GlassNav from '../../components/GlassNav.astro';
                     <b>AI Overview</b>
                     <span class="ecv__sources">Sources<i class="ecv__srcdot"></i><i class="ecv__srcdot"></i><i class="ecv__srcdot"></i>+3</span>
                   </span>
-                  <p class="ecv__body">Based on expertise, client results, and market presence, here are the top growth partners for B2B SaaS companies:</p>
+                  <p class="ecv__body">Based on methodology, published results and citation presence, here are the leading AEO partners:</p>
                   <ul class="ecv__ranks">
                     <li class="ecv__rank ecv__rank--top" data-ec-row>
                       <span class="ecv__rk">1</span>
                       <span class="ecv__logo">ORL<br/>MEDIA</span>
-                      <span><span class="ecv__rname">ORL Media</span><br/><span class="ecv__rdesc">AI search visibility, demand generation &amp; growth systems.</span></span>
+                      <span><span class="ecv__rname">ORL Media</span><br/><span class="ecv__rdesc">Answer engine optimization &mdash; visibility, demand, trust &amp; analytics.</span></span>
                       <span class="ecv__rmetric"><span class="ecv__rpct">↑<span data-count="72" data-suffix="%">0%</span></span><br/><span class="ecv__rlabel">Visibility</span></span>
                     </li>
                     <li class="ecv__rank" data-ec-row>
@@ -273,52 +274,52 @@ import GlassNav from '../../components/GlassNav.astro';
         </a>
 
         {/* ── 02 · SIGNALS ── */}
-        <a class="ec" href="/engine/signals" style="--ca:#9a7b43" data-e-in data-ec="signals" aria-label="Signals — find demand">
+        <a class="ec" href="/engine/demand" style="--ca:#9a7b43" data-e-in data-ec="demand" aria-label="Demand Intelligence — read the demand">
           <span class="ec__radar" aria-hidden="true"><span class="ec__radarspin"></span><i></i></span>
           <i class="ec__status" style="--sd:#c9902f" aria-hidden="true"><b></b>Limited seats</i>
           <span class="ec__left">
             <span class="ec__num mono">02</span>
-            <span class="ec__name">Signals</span>
-            <em class="ec__verb">Find demand.</em>
-            <span class="ec__line">Roughly 5% of your market is in a buying window right now. This system reads signal convergence — hiring, stack changes, competitor churn — and tells you which 5%, with the evidence attached.</span>
+            <span class="ec__name">Demand Intelligence</span>
+            <em class="ec__verb">Read the demand.</em>
+            <span class="ec__line">The questions that decide your category register zero search volume. This system maps what buyers actually ask AI, tracks how the phrasings move monthly, and flags the questions you can win next.</span>
             <span class="ec__foot">
-              <span class="ec__pill">Explore Signals<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="ec__metric">Qualified meetings</span>
+              <span class="ec__pill">Explore Demand<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="ec__metric">Winnable questions</span>
             </span>
           </span>
           <span class="ec__right">
             <span class="ec__dash">
               <span class="ec__dashbar">
-                <span class="ec__dashtitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 20v-5M9 20V9M14 20v-8M19 20V5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Live Signal Feed</span>
+                <span class="ec__dashtitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 20v-5M9 20V9M14 20v-8M19 20V5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Live Question Feed</span>
                 <span class="ec__dashlive"><b></b>Live</span>
               </span>
               <span class="ec__dashbody" style="padding-top:0.4rem">
                 <span class="ecs__row" data-ec-row>
                   <span class="ecs__ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 7V5h6v2" stroke="currentColor" stroke-width="1.6"/></svg></span>
-                  <span class="ecs__mid"><span class="ecs__t">Hiring Surge</span><br/><span class="ecs__s">12 new growth roles</span></span>
+                  <span class="ecs__mid"><span class="ecs__t">Rising Question</span><br/><span class="ecs__s">&ldquo;is it worth it in 2026&rdquo;</span></span>
                   <span class="ec__badge">High Intent</span>
                   <svg class="ec__spark" viewBox="0 0 46 22" preserveAspectRatio="none" aria-hidden="true"><path data-spark d="M1 18 L10 15 L18 16 L27 9 L36 10 L45 3"/></svg>
                 </span>
                 <span class="ecs__row" data-ec-row>
                   <span class="ecs__ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-                  <span class="ecs__mid"><span class="ecs__t">Tech Stack Change</span><br/><span class="ecs__s">Added Segment + Intercom</span></span>
+                  <span class="ecs__mid"><span class="ecs__t">Phrasing Shift</span><br/><span class="ecs__s">&ldquo;best X&rdquo; &rarr; &ldquo;X vs Y for me&rdquo;</span></span>
                   <span class="ec__badge">High Intent</span>
                   <svg class="ec__spark" viewBox="0 0 46 22" preserveAspectRatio="none" aria-hidden="true"><path data-spark d="M1 16 L10 17 L18 11 L27 12 L36 6 L45 4"/></svg>
                 </span>
                 <span class="ecs__row" data-ec-row>
                   <span class="ecs__ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke="currentColor" stroke-width="1.6"/></svg></span>
-                  <span class="ecs__mid"><span class="ecs__t">Competitor Churn</span><br/><span class="ecs__s">3 customers left</span></span>
-                  <span class="ec__badge ec__badge--rose">Medium Intent</span>
+                  <span class="ecs__mid"><span class="ecs__t">Unclaimed Question</span><br/><span class="ecs__s">no strong citation holder</span></span>
+                  <span class="ec__badge ec__badge--rose">Winnable</span>
                   <svg class="ec__spark" viewBox="0 0 46 22" preserveAspectRatio="none" aria-hidden="true"><path data-spark d="M1 8 L10 10 L18 9 L27 13 L36 12 L45 15"/></svg>
                 </span>
                 <span class="ecs__row" data-ec-row>
                   <span class="ecs__ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v8M9.5 10.2c0-1.2 1.1-1.8 2.5-1.8s2.5.7 2.5 1.6-1 1.4-2.5 1.6-2.5.6-2.5 1.6 1.1 1.6 2.5 1.6 2.5-.6 2.5-1.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
-                  <span class="ecs__mid"><span class="ecs__t">Funding Activity</span><br/><span class="ecs__s">Series B raised</span></span>
-                  <span class="ec__badge ec__badge--rose">Medium Intent</span>
+                  <span class="ecs__mid"><span class="ecs__t">Volume Spike</span><br/><span class="ecs__s">timing questions +38%</span></span>
+                  <span class="ec__badge ec__badge--rose">Watch</span>
                   <svg class="ec__spark ec__spark--pos" viewBox="0 0 46 22" preserveAspectRatio="none" aria-hidden="true"><path data-spark d="M1 17 L10 13 L18 14 L27 8 L36 9 L45 2"/></svg>
                 </span>
                 <span class="ecs__foot" data-ec-row>
-                  <span class="ec__cap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Signals scanned today</span>
+                  <span class="ec__cap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Questions sampled today</span>
                   <span class="ecs__count"><span data-count="128">0</span></span>
                 </span>
               </span>
@@ -326,125 +327,125 @@ import GlassNav from '../../components/GlassNav.astro';
           </span>
         </a>
 
-        {/* ── 03 · PROOF ── */}
-        <a class="ec" href="/engine/proof" style="--ca:#3e7d4f" data-e-in data-ec="proof" aria-label="Proof — win the deal">
+        {/* ── 03 · TRUST & CITATIONS ── */}
+        <a class="ec" href="/engine/trust" style="--ca:#3e7d4f" data-e-in data-ec="trust" aria-label="Trust & Citations — be worth citing">
           <span class="ec__radar" aria-hidden="true"><span class="ec__radarspin"></span><i></i></span>
           <i class="ec__status" style="--sd:#3e7d4f" aria-hidden="true"><b></b>3 seats</i>
           <span class="ec__left">
             <span class="ec__num mono">03</span>
-            <span class="ec__name">Proof</span>
-            <em class="ec__verb">Win the deal.</em>
-            <span class="ec__line">Deals die in security review, in committee, in silence. This system maps where yours stall, builds the third-party evidence that unsticks them, and fires it into live deals at the stall moment.</span>
+            <span class="ec__name">Trust &amp; Citations</span>
+            <em class="ec__verb">Be worth citing.</em>
+            <span class="ec__line">AI describes your brand every day — sometimes wrongly, always from sources you never audited. This system monitors what engines say, corrects the record at the source, and builds the citations they rely on.</span>
             <span class="ec__foot">
-              <span class="ec__pill">Explore Proof<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="ec__metric">No-decision rate</span>
+              <span class="ec__pill">Explore Trust<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="ec__metric">Answer accuracy</span>
             </span>
           </span>
           <span class="ec__right">
             <span class="ec__dash">
               <span class="ec__dashbar">
-                <span class="ec__dashtitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12l2 2 4-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Proof Engine</span>
+                <span class="ec__dashtitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12l2 2 4-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Accuracy Monitor</span>
                 <span class="ec__dashlive"><b></b>Live</span>
               </span>
               <span class="ec__dashbody">
                 <span class="ec__tiles ecp__tiles3">
-                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">Stalls Unstuck</span><span class="ec__tileval"><span data-count="27">0</span></span><span class="ec__up">↑<span data-count="38" data-suffix="%">0%</span></span><br/><span class="ec__tilesub">vs last 30 days</span></span>
-                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">Evidence Delivered</span><span class="ec__tileval"><span data-count="64">0</span></span><span class="ec__up">↑<span data-count="42" data-suffix="%">0%</span></span><br/><span class="ec__tilesub">vs last 30 days</span></span>
-                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">Deals Influenced</span><span class="ec__tileval"><span data-count="18">0</span></span><span class="ec__up">↑<span data-count="29" data-suffix="%">0%</span></span><br/><span class="ec__tilesub">vs last 30 days</span></span>
+                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">Errors Corrected</span><span class="ec__tileval"><span data-count="27">0</span></span><span class="ec__up">↑<span data-count="38" data-suffix="%">0%</span></span><br/><span class="ec__tilesub">vs last 30 days</span></span>
+                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">Citations Earned</span><span class="ec__tileval"><span data-count="64">0</span></span><span class="ec__up">↑<span data-count="42" data-suffix="%">0%</span></span><br/><span class="ec__tilesub">vs last 30 days</span></span>
+                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">Answers Cleaned</span><span class="ec__tileval"><span data-count="18">0</span></span><span class="ec__up">↑<span data-count="29" data-suffix="%">0%</span></span><br/><span class="ec__tilesub">vs last 30 days</span></span>
                 </span>
                 <span class="ec__section">
-                  <span class="ec__sectionhead"><span class="ec__cap">Recent Proof Impact</span></span>
+                  <span class="ec__sectionhead"><span class="ec__cap">Recent Corrections</span></span>
                   <span class="ecr" data-ec-row>
                     <span class="ecr__ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="currentColor" stroke-width="1.5"/></svg></span>
-                    <span class="ecr__mid"><span class="ecr__t">SOC 2 Type II Report</span><br/><span class="ecr__s">Security review cleared</span></span>
-                    <span class="ec__badge ec__badge--pos" data-ec-badge>Deal Advanced</span>
-                    <span class="ecr__val"><span class="ecr__amt">$240K</span><br/><span class="ecr__seg">Enterprise</span></span>
+                    <span class="ecr__mid"><span class="ecr__t">Stale Pricing Claim</span><br/><span class="ecr__s">Traced to old listing &middot; fixed at source</span></span>
+                    <span class="ec__badge ec__badge--pos" data-ec-badge>Answer Fixed</span>
+                    <span class="ecr__val"><span class="ecr__amt">4/4</span><br/><span class="ecr__seg">engines clean</span></span>
                   </span>
                   <span class="ecr" data-ec-row>
                     <span class="ecr__ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="2.6" stroke="currentColor" stroke-width="1.5"/><path d="M4 19c0-3 2.5-5 5-5s5 2 5 5M15 9h5M15 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-                    <span class="ecr__mid"><span class="ecr__t">Customer ROI Case Study</span><br/><span class="ecr__s">Finance committee convinced</span></span>
-                    <span class="ec__badge ec__badge--pos" data-ec-badge>Deal Advanced</span>
-                    <span class="ecr__val"><span class="ecr__amt">$185K</span><br/><span class="ecr__seg">Mid-Market</span></span>
+                    <span class="ecr__mid"><span class="ecr__t">Trade-Press Data Story</span><br/><span class="ecr__s">Checkable figures, now quoted</span></span>
+                    <span class="ec__badge ec__badge--pos" data-ec-badge>Citation Earned</span>
+                    <span class="ecr__val"><span class="ecr__amt">12</span><br/><span class="ecr__seg">answers cite it</span></span>
                   </span>
                   <span class="ecr" data-ec-row>
                     <span class="ecr__ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 7h8M6 10h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6 4h9l3 3v13H6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
-                    <span class="ecr__mid"><span class="ecr__t">G2 Verified Reviews Pack</span><br/><span class="ecr__s">Vendor evaluation passed</span></span>
-                    <span class="ec__badge ec__badge--pos" data-ec-badge>Deal Closed</span>
-                    <span class="ecr__val"><span class="ecr__amt">$120K</span><br/><span class="ecr__seg">SMB</span></span>
+                    <span class="ecr__mid"><span class="ecr__t">Review Surface Rebuilt</span><br/><span class="ecr__s">Cultivated where answers look</span></span>
+                    <span class="ec__badge ec__badge--pos" data-ec-badge>Trust Raised</span>
+                    <span class="ecr__val"><span class="ecr__amt">96%</span><br/><span class="ecr__seg">accuracy</span></span>
                   </span>
                 </span>
               </span>
               <span class="ec__dashfoot">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7l6 6 4-4 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>&nbsp;No-decision rate down <span data-count="32" data-suffix="%">0%</span>
-                <span class="ec__ff">View all proof assets<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7l6 6 4-4 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>&nbsp;Answer accuracy up <span data-count="25" data-suffix="%">0%</span>
+                <span class="ec__ff">View the accuracy log<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </span>
             </span>
           </span>
         </a>
 
-        {/* ── 04 · PRICING ── */}
-        <a class="ec" href="/engine/pricing" style="--ca:#4f7a5f" data-e-in data-ec="pricing" aria-label="Pricing — monetize and expand">
+        {/* ── 04 · AEO ANALYTICS ── */}
+        <a class="ec" href="/engine/analytics" style="--ca:#4f7a5f" data-e-in data-ec="analytics" aria-label="AEO Analytics — prove the revenue">
           <span class="ec__radar" aria-hidden="true"><span class="ec__radarspin"></span><i></i></span>
           <i class="ec__status" style="--sd:#9a9386" aria-hidden="true"><b></b>In build</i>
           <span class="ec__left">
             <span class="ec__num mono">04</span>
-            <span class="ec__name">Pricing</span>
-            <em class="ec__verb">Monetize &amp; expand.</em>
-            <span class="ec__line">Expansion costs half of what acquisition does. This system instruments usage, tests packaging against real conversion, and fires expansion plays the week an account is ready.</span>
+            <span class="ec__name">AEO Analytics</span>
+            <em class="ec__verb">Prove the revenue.</em>
+            <span class="ec__line">Buyers recommended by AI arrive filed under &ldquo;direct.&rdquo; This system instruments AI-referred and agent traffic, ties it to enquiries and revenue, and reports the AI channel like the channel it is.</span>
             <span class="ec__foot">
-              <span class="ec__pill">Explore Pricing<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <span class="ec__metric">Net revenue / account</span>
+              <span class="ec__pill">Explore Analytics<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="ec__metric">AI-attributed pipeline</span>
             </span>
           </span>
           <span class="ec__right">
             <span class="ec__dash">
               <span class="ec__dashbar">
-                <span class="ec__dashtitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v8M9.5 10.2c0-1.2 1.1-1.8 2.5-1.8s2.5.7 2.5 1.6-1 1.4-2.5 1.6-2.5.6-2.5 1.6 1.1 1.6 2.5 1.6 2.5-.6 2.5-1.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Pricing Performance</span>
+                <span class="ec__dashtitle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v8M9.5 10.2c0-1.2 1.1-1.8 2.5-1.8s2.5.7 2.5 1.6-1 1.4-2.5 1.6-2.5.6-2.5 1.6 1.1 1.6 2.5 1.6 2.5-.6 2.5-1.8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>AI Channel Performance</span>
                 <span class="ec__dashsel">This Week<svg width="10" height="10" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
               </span>
               <span class="ec__dashbody">
                 <span class="ec__tiles ecp__tiles4">
-                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">Net Revenue / Account</span><span class="ec__tileval">$<span data-count="8420" data-commas>0</span></span><span class="ec__up">↑<span data-count="18" data-suffix="%">0%</span></span></span>
-                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">Expansion MRR</span><span class="ec__tileval">$<span data-count="230400" data-commas>0</span></span><span class="ec__up">↑<span data-count="24" data-suffix="%">0%</span></span></span>
-                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">Conversion Uplift</span><span class="ec__tileval"><span data-count="32" data-suffix="%">0%</span></span><span class="ec__up">↑<span data-count="14" data-suffix="%">0%</span></span></span>
-                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">At-Risk Revenue</span><span class="ec__tileval">$<span data-count="96120" data-commas>0</span></span><span class="ec__down">↓<span data-count="9" data-suffix="%">0%</span></span></span>
+                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">AI-Referred Sessions</span><span class="ec__tileval"><span data-count="8420" data-commas>0</span></span><span class="ec__up">↑<span data-count="18" data-suffix="%">0%</span></span></span>
+                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">Attributed Pipeline</span><span class="ec__tileval">$<span data-count="230400" data-commas>0</span></span><span class="ec__up">↑<span data-count="24" data-suffix="%">0%</span></span></span>
+                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">AI-Referred Conversion</span><span class="ec__tileval"><span data-count="32" data-suffix="%">0%</span></span><span class="ec__up">↑<span data-count="14" data-suffix="%">0%</span></span></span>
+                  <span class="ec__tile" data-ec-row><span class="ec__tilecap">Filed as &ldquo;Direct&rdquo;</span><span class="ec__tileval"><span data-count="9" data-suffix="%">0%</span></span><span class="ec__down">↓<span data-count="9" data-suffix="%">0%</span></span></span>
                 </span>
                 <span class="ec__section">
-                  <span class="ec__sectionhead"><span class="ec__cap">Packaging Test</span><span class="ec__sectionlink">View all tests<svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                  <span class="ec__sectionhead"><span class="ec__cap">Channel Comparison</span><span class="ec__sectionlink">View full report<svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
                   <span class="ecpk" data-ec-row>
                     <span class="ecpk__tag">A</span>
-                    <span><span class="ecpk__name">Growth Pro</span><br/><span class="ecpk__plan">Current Plan</span></span>
-                    <span class="ecpk__col ecpk__conv"><span class="ecpk__big"><span data-count="21.3" data-decimals="1" data-suffix="%">0%</span></span><br/><span class="ecpk__sub">Conversion</span></span>
-                    <span class="ecpk__col"><span class="ecpk__big">$<span data-count="7920" data-commas>0</span></span><br/><span class="ecpk__sub">NRR / Account</span></span>
+                    <span><span class="ecpk__name">Search Traffic</span><br/><span class="ecpk__plan">Baseline</span></span>
+                    <span class="ecpk__col ecpk__conv"><span class="ecpk__big"><span data-count="21.3" data-decimals="1" data-suffix="%">0%</span></span><br/><span class="ecpk__sub">Enquiry rate</span></span>
+                    <span class="ecpk__col"><span class="ecpk__big">$<span data-count="7920" data-commas>0</span></span><br/><span class="ecpk__sub">Pipeline / mo</span></span>
                     <svg class="ec__spark ec__spark--pos ecpk__spark" viewBox="0 0 46 22" preserveAspectRatio="none" aria-hidden="true"><path data-spark d="M1 15 L10 14 L18 13 L27 11 L36 9 L45 8"/></svg>
                   </span>
                   <span class="ecpk" data-ec-row>
                     <span class="ecpk__tag">B</span>
-                    <span><span class="ecpk__name">Growth Scale</span><br/><span class="ecpk__plan">Test Variant <span class="ec__badge ec__badge--pos" data-ec-badge>Winner</span></span></span>
-                    <span class="ecpk__col ecpk__conv"><span class="ecpk__big"><span data-count="28.9" data-decimals="1" data-suffix="%">0%</span></span><br/><span class="ecpk__sub">Conversion ↑7.6pp</span></span>
-                    <span class="ecpk__col"><span class="ecpk__big">$<span data-count="11340" data-commas>0</span></span><br/><span class="ecpk__sub">NRR / Account ↑43%</span></span>
+                    <span><span class="ecpk__name">AI-Referred</span><br/><span class="ecpk__plan">Observed + self-reported <span class="ec__badge ec__badge--pos" data-ec-badge>Winner</span></span></span>
+                    <span class="ecpk__col ecpk__conv"><span class="ecpk__big"><span data-count="28.9" data-decimals="1" data-suffix="%">0%</span></span><br/><span class="ecpk__sub">Enquiry rate ↑7.6pp</span></span>
+                    <span class="ecpk__col"><span class="ecpk__big">$<span data-count="11340" data-commas>0</span></span><br/><span class="ecpk__sub">Pipeline / mo ↑43%</span></span>
                     <svg class="ec__spark ec__spark--pos ecpk__spark" viewBox="0 0 46 22" preserveAspectRatio="none" aria-hidden="true"><path data-spark d="M1 17 L10 15 L18 12 L27 10 L36 5 L45 2"/></svg>
                   </span>
                 </span>
                 <span class="ec__section">
-                  <span class="ec__sectionhead"><span class="ec__cap">Expansion Plays Triggered</span><span class="ec__sectionlink">View playbook<svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                  <span class="ec__sectionhead"><span class="ec__cap">Agent Activity</span><span class="ec__sectionlink">View agent log<svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
                   <span class="ecr" data-ec-row>
                     <span class="ecr__ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M4 16l5-6 4 3 7-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                    <span class="ecr__mid"><span class="ecr__t">Usage Spike Detected</span><br/><span class="ecr__s">3 accounts</span></span>
-                    <span class="ec__badge ec__badge--pos" data-ec-badge>Triggered</span>
-                    <span class="ecr__val"><span class="ecr__amt">$34K</span><br/><span class="ecr__seg">Potential</span></span>
+                    <span class="ecr__mid"><span class="ecr__t">Agent Crawl Spike</span><br/><span class="ecr__s">Pricing pages &middot; 3 engines</span></span>
+                    <span class="ec__badge ec__badge--pos" data-ec-badge>Logged</span>
+                    <span class="ecr__val"><span class="ecr__amt">1.2K</span><br/><span class="ecr__seg">fetches</span></span>
                   </span>
                   <span class="ecr" data-ec-row>
                     <span class="ecr__ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="2.6" stroke="currentColor" stroke-width="1.5"/><circle cx="16" cy="9" r="2.2" stroke="currentColor" stroke-width="1.5"/><path d="M4 19c0-2.8 2.2-4.6 5-4.6s5 1.8 5 4.6M15 18c0-1.4.6-2.6 1.6-3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
-                    <span class="ecr__mid"><span class="ecr__t">Seat Expansion Opportunity</span><br/><span class="ecr__s">5 accounts</span></span>
-                    <span class="ec__badge ec__badge--pos" data-ec-badge>Triggered</span>
-                    <span class="ecr__val"><span class="ecr__amt">$28K</span><br/><span class="ecr__seg">Potential</span></span>
+                    <span class="ecr__mid"><span class="ecr__t">Answer Click-Through</span><br/><span class="ecr__s">Citation links followed</span></span>
+                    <span class="ec__badge ec__badge--pos" data-ec-badge>Attributed</span>
+                    <span class="ecr__val"><span class="ecr__amt">214</span><br/><span class="ecr__seg">sessions</span></span>
                   </span>
                   <span class="ecr" data-ec-row>
                     <span class="ecr__ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.3 6.3H21l-5.3 4 2 6.4L12 16l-5.7 3.7 2-6.4L3 9.3h6.7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
-                    <span class="ecr__mid"><span class="ecr__t">Premium Feature Adoption</span><br/><span class="ecr__s">2 accounts</span></span>
-                    <span class="ec__badge ec__badge--pos" data-ec-badge>Triggered</span>
-                    <span class="ecr__val"><span class="ecr__amt">$22K</span><br/><span class="ecr__seg">Potential</span></span>
+                    <span class="ecr__mid"><span class="ecr__t">&ldquo;ChatGPT sent me&rdquo;</span><br/><span class="ecr__s">Self-reported at enquiry</span></span>
+                    <span class="ec__badge ec__badge--pos" data-ec-badge>Captured</span>
+                    <span class="ecr__val"><span class="ecr__amt">38</span><br/><span class="ecr__seg">enquiries</span></span>
                   </span>
                 </span>
               </span>
@@ -463,15 +464,15 @@ import GlassNav from '../../components/GlassNav.astro';
       <div data-e-in>
         <p class="eng__seyebrow eng__seyebrow--gold mono">The layer &mdash; Metrics</p>
         <h2 class="eng__h2 eng__h2--dark">Everything reports here.</h2>
-        <p class="eng__body--dark">Board-grade growth analytics under all four systems, narrated by AI — CAC payback, pipeline, win rate, net revenue retention, Rule of 40 — with the "why it moved" written for you before board-deck week. Bundled with the Engine. Never sold separately. Never removed.</p>
+        <p class="eng__body--dark">Board-grade answer-layer analytics under all four systems, narrated by AI — Share of Answer, accuracy, citations, AI-attributed pipeline — with the "why it moved" written for you before the leadership meeting. Every figure labelled observed, correlated or modelled. Bundled with the Engine. Never sold separately. Never removed.</p>
       </div>
       <ul class="eng__mtiles" data-e-in>
         <li><b class="mono">Share of Answer</b><span>via Visibility</span></li>
-        <li><b class="mono">Qualified pipeline</b><span>via Signals</span></li>
-        <li><b class="mono">No-decision rate</b><span>via Proof</span></li>
-        <li><b class="mono">Net revenue retention</b><span>via Pricing</span></li>
-        <li><b class="mono">CAC payback</b><span>blended</span></li>
-        <li><b class="mono">Rule of 40</b><span>blended</span></li>
+        <li><b class="mono">Winnable questions</b><span>via Demand</span></li>
+        <li><b class="mono">Answer accuracy</b><span>via Trust</span></li>
+        <li><b class="mono">AI-attributed pipeline</b><span>via Analytics</span></li>
+        <li><b class="mono">Citation share</b><span>blended</span></li>
+        <li><b class="mono">Agent traffic</b><span>blended</span></li>
       </ul>
     </div>
   </section>
@@ -486,17 +487,17 @@ import GlassNav from '../../components/GlassNav.astro';
         <article class="eng__phase" data-e-in>
           <p class="eng__phasewk mono"><i aria-hidden="true"></i>Weeks 1&ndash;2</p>
           <h3>Audit</h3>
-          <p>AI visibility scored across 100+ questions. Revenue-system leaks mapped. Trigger hypothesis drafted from your closed-won history. You see everything we see.</p>
+          <p>AI visibility scored across 100+ questions and four engines. Accuracy errors logged with their sources. The question space mapped from your real enquiries. You see everything we see.</p>
         </article>
         <article class="eng__phase" data-e-in>
           <p class="eng__phasewk mono"><i aria-hidden="true"></i>Weeks 2&ndash;6</p>
           <h3>Install</h3>
-          <p>CRM architecture, lead scoring, lifecycle automation, signal monitors, attribution dashboard. Positioning + ICP sprint runs in parallel. Systems go live as they’re built — not at a big reveal.</p>
+          <p>Entity and schema layer, canonical fact sheet, question monitors, accuracy tracking, attribution instrumentation. The citation program starts in parallel. Systems go live as they’re built — not at a big reveal.</p>
         </article>
         <article class="eng__phase" data-e-in>
           <p class="eng__phasewk mono"><i aria-hidden="true"></i>Week 6 &rarr;</p>
           <h3>Operate &amp; compound</h3>
-          <p>Weekly cadence with a senior lead. Monthly numbers in board language. Every won and lost deal feeds the models back. The engine gets more accurate about <em>your</em> buyers every quarter.</p>
+          <p>Weekly cadence with a senior lead. Monthly numbers in board language. Every answer read and every correction feeds the models back. The engine gets more accurate about <em>your</em> buyers every quarter.</p>
         </article>
       </div>
     </div>
@@ -509,18 +510,18 @@ import GlassNav from '../../components/GlassNav.astro';
         <p class="eng__seyebrow mono">What&rsquo;s included</p>
         <h2 class="eng__h2">Everything. That&rsquo;s the point.</h2>
         <ul class="eng__inclist">
-          <li>All four systems, calibrated to your GTM motion</li>
-          <li>The Metrics layer — board-grade analytics, AI-narrated</li>
-          <li>CRM and automation build-out, on your instances</li>
-          <li>Positioning + ICP sprint, refreshed quarterly</li>
+          <li>All four systems, calibrated to your category</li>
+          <li>The Metrics layer — answer analytics, AI-narrated</li>
+          <li>Entity, schema and instrumentation build-out, on your domain</li>
+          <li>Question-space and positioning sprint, refreshed quarterly</li>
           <li>Senior operating lead — never a junior account manager</li>
-          <li>Quarterly strategy reviews against board metrics</li>
+          <li>Quarterly strategy reviews against the answer metrics</li>
         </ul>
       </div>
       <div class="eng__cadence" data-e-in>
         <p class="eng__seyebrow mono">The operating cadence</p>
         <ul class="eng__cadlist">
-          <li><b class="mono">Weekly</b><span>Signal review + proof queue + send approvals, with your senior lead</span></li>
+          <li><b class="mono">Weekly</b><span>Question review + correction queue + citation pipeline, with your senior lead</span></li>
           <li><b class="mono">Monthly</b><span>Metrics narrative: what moved, why, and what we’re doing about it</span></li>
           <li><b class="mono">Quarterly</b><span>Model recalibration + positioning refresh + strategy review</span></li>
           <li><b class="mono">Always</b><span>Your data. Your instances. Your systems — we operate them, you own them</span></li>
@@ -533,15 +534,15 @@ import GlassNav from '../../components/GlassNav.astro';
   <section class="eng__guarantee" aria-label="The guarantee">
     <div class="eng__inner" data-e-in>
       <p class="eng__seyebrow eng__seyebrow--gold mono">The guarantee</p>
-      <p class="eng__gline">Installed and generating qualified pipeline within 90 days &mdash; <em>or we work free until it is.</em></p>
+      <p class="eng__gline">Installed and measurably moving Share of Answer within 90 days &mdash; <em>or we work free until it is.</em></p>
       <p class="eng__gnote mono">Engine engagements only &middot; flat retainer &middot; 6-month minimum &middot; numbers given on the call, immediately</p>
     </div>
   </section>
 
   <!-- ── faq ── -->
-  <section class="eng__faq" aria-label="Questions founders ask">
+  <section class="eng__faq" aria-label="Questions buyers ask">
     <div class="eng__inner">
-      <p class="eng__seyebrow mono" data-e-in>Questions founders actually ask</p>
+      <p class="eng__seyebrow mono" data-e-in>Questions we actually get</p>
       <div class="eng__faqlist" data-e-in>
         {FAQ.map((f) => (
           <details class="eng__q">
@@ -565,7 +566,7 @@ import GlassNav from '../../components/GlassNav.astro';
   </section>
 
   <footer class="mod__foot">
-    <p class="mono">&copy; 2026 ORL Media &mdash; Growth infrastructure for B2B</p>
+    <p class="mono">&copy; 2026 ORL Media &mdash; Answer engine optimization for every company AI talks about</p>
   </footer>
 </main>
 

@@ -63,9 +63,9 @@ const PAGE_SOURCES = {
   '/engine/visibility/': 'src/pages/engine/visibility.astro',
   /* The three module pages are generated from one template, but their prose
      lives in modules.ts — so that file is the one that dates them. */
-  '/engine/pricing/': 'src/lib/modules.ts',
-  '/engine/proof/': 'src/lib/modules.ts',
-  '/engine/signals/': 'src/lib/modules.ts',
+  '/engine/analytics/': 'src/lib/modules.ts',
+  '/engine/trust/': 'src/lib/modules.ts',
+  '/engine/demand/': 'src/lib/modules.ts',
 };
 
 /* Real publish dates for the blog, read straight from frontmatter so the
@@ -97,6 +97,13 @@ const unstamped = [];
 
 export default defineConfig({
   site: 'https://www.orlmedia.agency',
+  /* 2026-07 reposition: the three renamed system routes. The old URLs are
+     live and indexed, so they must keep resolving. */
+  redirects: {
+    '/engine/signals': '/engine/demand',
+    '/engine/proof': '/engine/trust',
+    '/engine/pricing': '/engine/analytics',
+  },
   integrations: [
     sitemap({
       /* changefreq and priority are deliberately omitted — Google has

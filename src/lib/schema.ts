@@ -116,7 +116,7 @@ export const person = () => ({
   // this person worth quoting on GTM/AEO — years in-market, categories
   // shipped, notable outcomes. Not adjectives.
   description:
-    'TODO — Short bio establishing first-hand expertise in B2B SaaS growth infrastructure and answer engine optimization.',
+    'TODO — Short bio establishing first-hand expertise in answer engine optimization.',
   url: abs('/about/'),
   worksFor: { '@id': ORG_ID },
   // TODO(orl): personal profiles — LinkedIn at minimum. Delete any
@@ -134,15 +134,15 @@ export const organization = () => ({
   name: SITE_NAME,
   url: SITE,
   description:
-    'ORL Media installs growth infrastructure for B2B SaaS and AI companies — AI search visibility, buying-signal intelligence, deal-stage proof, and monetization systems on one analytics layer.',
+    'ORL Media installs answer engine optimization systems for any company AI talks about — answer visibility, conversation demand, brand trust, and AI-channel analytics on one layer.',
   slogan: 'We don’t run your marketing. We install the machine.',
   knowsAbout: [
-    'GTM infrastructure',
-    'Buying window intelligence',
     'Answer engine optimization',
-    'Intent data',
-    'Revenue operations',
-    'B2B SaaS pipeline generation',
+    'AI search visibility',
+    'Conversation-demand intelligence',
+    'Brand accuracy in AI answers',
+    'Citation building',
+    'AI-channel attribution',
   ],
   /* sameAs is how an engine reconciles this site with our off-site
      profiles into ONE entity. Without it, the brand and its LinkedIn
@@ -265,7 +265,7 @@ export const service = (s: {
   areaServed: 'Worldwide',
   audience: {
     '@type': 'BusinessAudience',
-    name: 'B2B SaaS and AI companies, $1M–$20M ARR',
+    name: 'Companies in any category buyers research with AI',
   },
 });
 

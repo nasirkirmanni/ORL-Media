@@ -99,28 +99,28 @@ const STAGES = [
     cta: 'Explore Visibility',
   },
   {
-    key: 'signals', n: '02', label: 'SIGNALS', head: 'Find demand',
-    acc: '#8a5a1e', soft: '#f5efe2', href: '/engine/signals',
-    leak: '$430K', leakNote: 'not currently in-market',
-    kicker: '02 / SIGNALS', ph: 'You meet them too late.',
-    psub: 'Most of your market isn’t buying today — and nothing tells you which few are.',
-    cta: 'Explore Signals',
+    key: 'demand', n: '02', label: 'DEMAND', head: 'Read the demand',
+    acc: '#8a5a1e', soft: '#f5efe2', href: '/engine/demand',
+    leak: '$430K', leakNote: 'questions nobody is answering',
+    kicker: '02 / DEMAND', ph: 'The question moved. You didn’t.',
+    psub: 'Buyers ask AI questions no keyword tool records — and someone else is the answer.',
+    cta: 'Explore Demand',
   },
   {
-    key: 'proof', n: '03', label: 'PROOF', head: 'Win the deal',
-    acc: '#235c38', soft: '#e9f1ea', href: '/engine/proof',
-    leak: '$250K', leakNote: 'deals stall in security & validation',
-    kicker: '03 / PROOF', ph: 'The deal dies in silence.',
-    psub: 'Pipeline doesn’t die at the top of the funnel. It stalls in security, procurement, and committee.',
-    cta: 'Explore Proof',
+    key: 'trust', n: '03', label: 'TRUST', head: 'Be worth citing',
+    acc: '#235c38', soft: '#e9f1ea', href: '/engine/trust',
+    leak: '$250K', leakNote: 'lost to wrong or stale answers',
+    kicker: '03 / TRUST', ph: 'AI is wrong about you.',
+    psub: 'Engines repeat what unaudited sources say about you — stale prices, old claims, missing facts.',
+    cta: 'Explore Trust',
   },
   {
-    key: 'pricing', n: '04', label: 'PRICING', head: 'Monetize & expand',
-    acc: '#1a5a60', soft: '#e6f0f0', href: '/engine/pricing',
-    leak: '$150K', leakNote: 'expansion revenue left on the table',
-    kicker: '04 / PRICING', ph: 'Growth stops at signature.',
-    psub: 'Winning the deal is half the revenue. The other half never gets instrumented.',
-    cta: 'Explore Pricing',
+    key: 'analytics', n: '04', label: 'ANALYTICS', head: 'Prove the revenue',
+    acc: '#1a5a60', soft: '#e6f0f0', href: '/engine/analytics',
+    leak: '$150K', leakNote: 'AI-driven revenue filed as direct',
+    kicker: '04 / ANALYTICS', ph: 'The channel nobody measures.',
+    psub: 'The buyers AI sends convert best — and your dashboard credits them to nothing.',
+    cta: 'Explore Analytics',
   },
 ];
 
@@ -140,15 +140,15 @@ const FAQ = [
   },
   {
     q: 'Can we just buy one module?',
-    a: 'Yes — Visibility and Signals run standalone. Proof is design-partner only right now, with three seats; Pricing is in build with the waitlist open. The full Engine is for companies that want the whole machine on one set of numbers: every module, one senior team, one weekly cadence, with the Metrics layer bundled in rather than sold separately.',
+    a: 'Yes — Visibility and Demand Intelligence run standalone. Trust & Citations is design-partner only right now, with three seats; Analytics is in build with the waitlist open. The full Engine is for companies that want the whole machine on one set of numbers: every module, one senior team, one weekly cadence, with the Metrics layer bundled in rather than sold separately.',
   },
   {
     q: 'How do you measure success?',
-    a: 'One metric per system — Share of Answer, qualified meetings booked, no-decision rate, and net revenue per account — all reporting into a board-grade Metrics layer bundled into every engagement and never sold separately. Share of Answer, for example, is the percentage of AI answers in your category that cite or recommend you, tracked monthly against three competitors.',
+    a: 'One metric per system — Share of Answer, winnable questions, answer accuracy, and AI-attributed pipeline — all reporting into one Metrics layer bundled into every engagement and never sold separately. Share of Answer, for example, is the percentage of AI answers in your category that cite or recommend you, tracked monthly against three competitors.',
   },
   {
     q: 'Do we keep the systems if we leave?',
-    a: 'Yes. Everything we install is yours and keeps running after the engagement ends: the question map and entity layer on your domain, the trigger model trained on your own closed-won deals, the Stall Map and evidence library, the dashboards and their full history. That is the difference between an installation and a retainer.',
+    a: 'Yes. Everything we install is yours and keeps running after the engagement ends: the question map and entity layer on your domain, the canonical fact sheet, the citation map and accuracy log, the dashboards and their full history. That is the difference between an installation and a retainer.',
   },
   {
     q: 'How are you different from an agency?',
@@ -160,7 +160,7 @@ const FAQ = [
   },
   {
     q: 'What if it doesn’t work?',
-    a: 'Engine engagements carry a 90-day pipeline guarantee: installed and generating qualified pipeline within 90 days, or we keep working free until they are. We can offer that because we do not start engagements we do not believe in — the Audit exists to find that out first, cheaply, and plenty of audits end at the readout.',
+    a: 'Engine engagements carry a 90-day guarantee: installed and measurably moving Share of Answer within 90 days, or we keep working free until it is. We can offer that because we do not start engagements we do not believe in — the Audit exists to find that out first, cheaply, and plenty of audits end at the readout.',
   },
   {
     q: 'Do you do social media or paid ads?',
@@ -177,10 +177,10 @@ import GlassNav from '../components/GlassNav.astro';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <Seo
-    title="Growth Infrastructure for B2B SaaS & AI Startups | ORL Media"
-    description="ORL Media installs AI-powered growth systems for B2B SaaS and AI startups — discovery, demand, deals, and monetization in one engine, on one set of numbers."
+    title="Answer Engine Optimization for Every Company | ORL Media"
+    description="ORL Media installs answer-engine optimization systems for any company AI talks about — visibility, demand, trust, and analytics in one engine, on one set of numbers."
     ogTitle="We don’t run your marketing. We install the machine."
-    ogDescription="Growth infrastructure for B2B SaaS and AI companies: AI search visibility, buying-signal intelligence, deal-stage proof, and monetization — four systems on one layer of truth."
+    ogDescription="AEO for every company AI talks about: answer visibility, conversation demand, brand trust, and AI-channel analytics — four systems on one layer of truth."
     image="/og/default.jpg"
   >
     <script type="application/ld+json" is:inline set:html={ld} />
@@ -212,28 +212,28 @@ import GlassNav from '../components/GlassNav.astro';
 <main id="main">
 <section class="m-only mhero" aria-label="ORL Media">
   <p class="mhero__wordmark">ORL MEDIA</p>
-  <p class="mhero__eye">Growth infrastructure for B2B SaaS &amp; AI startups</p>
-  <h1 class="mhero__h1">We build the machine that grows your revenue.</h1>
-  <p class="mhero__sub">We install AI-powered growth systems for B2B SaaS and AI startups &mdash; discovery, demand, deals, and monetization in one engine, on one set of numbers.</p>
+  <p class="mhero__eye">Answer engine optimization for every company</p>
+  <h1 class="mhero__h1">We make you the answer AI gives.</h1>
+  <p class="mhero__sub">We install answer-engine systems for any company buyers ask AI about &mdash; visibility, demand, trust, and analytics in one engine, on one set of numbers.</p>
   <div class="mhero__svcs">
     <a class="mhsvc" href="/engine/visibility" style="--ca:#8a5320">
       <span class="mhsvc__tile"><img src="/logos/visibility.webp" width="160" height="160" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span>
       <span class="mhsvc__name">Visibility</span>
     </a>
-    <a class="mhsvc" href="/engine/signals" style="--ca:#9a6417">
+    <a class="mhsvc" href="/engine/demand" style="--ca:#9a6417">
       <span class="mhsvc__tile"><img src="/logos/signals.webp" width="160" height="160" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span>
-      <span class="mhsvc__name">Signals</span>
+      <span class="mhsvc__name">Demand</span>
     </a>
-    <a class="mhsvc" href="/engine/proof" style="--ca:#2f7d4c">
+    <a class="mhsvc" href="/engine/trust" style="--ca:#2f7d4c">
       <span class="mhsvc__tile"><img src="/logos/proof.webp" width="160" height="160" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span>
-      <span class="mhsvc__name">Proof</span>
+      <span class="mhsvc__name">Trust</span>
     </a>
-    <a class="mhsvc" href="/engine/pricing" style="--ca:#1f6b72">
+    <a class="mhsvc" href="/engine/analytics" style="--ca:#1f6b72">
       <span class="mhsvc__tile"><img src="/logos/pricing.webp" width="160" height="160" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span>
-      <span class="mhsvc__name">Pricing</span>
+      <span class="mhsvc__name">Analytics</span>
     </a>
   </div>
-  <p class="mhero__trust">Built for seed&ndash;Series B &middot; $1M&ndash;$20M ARR</p>
+  <p class="mhero__trust">For any company AI talks about</p>
 </section>
 
 <section class="m-only mflow" aria-label="The Growth Engine">
@@ -255,17 +255,17 @@ import GlassNav from '../components/GlassNav.astro';
 
 <section class="m-only mprob" aria-label="What we solve">
   <p class="mprob__eye">What we solve</p>
-  <h2 class="mprob__h2">Where B2B SaaS loses the revenue.</h2>
+  <h2 class="mprob__h2">Where brands lose the answer.</h2>
   <ul class="mprob__list">
     <li><span class="mprob__n">01</span><div><b>You&rsquo;re not in the AI answer.</b><p>Buyers ask ChatGPT before they ever search your name &mdash; and you&rsquo;re not the recommendation they get.</p></div></li>
-    <li><span class="mprob__n">02</span><div><b>Outbound timed by luck, not signals.</b><p>You emailed 10,000 people and 120 replied, because 95% of them weren&rsquo;t buying this quarter.</p></div></li>
-    <li><span class="mprob__n">03</span><div><b>Deals reach security review and go quiet.</b><p>Pipeline doesn&rsquo;t die at the top of the funnel. It dies in committee, in &ldquo;no decision.&rdquo;</p></div></li>
-    <li><span class="mprob__n">04</span><div><b>Board-deck week, shaky numbers.</b><p>Four days building the deck and attribution still can&rsquo;t say what actually drove revenue.</p></div></li>
+    <li><span class="mprob__n">02</span><div><b>The real questions have no search volume.</b><p>Buyers ask AI about risk, timing and fit &mdash; questions no keyword tool records and no one is answering.</p></div></li>
+    <li><span class="mprob__n">03</span><div><b>AI gets your brand wrong.</b><p>Stale prices, old claims, someone else&rsquo;s facts &mdash; repeated to buyers every day from sources you never audited.</p></div></li>
+    <li><span class="mprob__n">04</span><div><b>The AI channel converts &mdash; unattributed.</b><p>Buyers recommended in a conversation arrive filed under &ldquo;direct,&rdquo; so the channel that sent them gets no budget.</p></div></li>
   </ul>
 </section>
 
 <section class="m-only msvc" aria-label="What we install">
-  <p class="msvc__eye">The growth engine</p>
+  <p class="msvc__eye">The answer engine</p>
   <h2 class="msvc__h1">What we<br />install</h2>
   <p class="msvc__sub">Four systems. Install one &mdash; or all four.</p>
   <div class="msvc__grid">
@@ -278,30 +278,30 @@ import GlassNav from '../components/GlassNav.astro';
       </span>
       <span class="msvc__chev" aria-hidden="true">&rsaquo;</span>
     </a>
-    <a class="msvc__card" href="/engine/signals" style="--ca:#9a6417; --soft:#f6efe1">
+    <a class="msvc__card" href="/engine/demand" style="--ca:#9a6417; --soft:#f6efe1">
       <span class="msvc__tile"><img class="msvc__logo" src="/logos/signals.webp" width="160" height="160" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span>
       <span class="msvc__body">
-        <span class="msvc__num">02 &middot; Find demand</span>
-        <h3 class="msvc__name">Signals</h3>
-        <p class="msvc__desc">Reach buyers the week they enter a buying window, with outreach written from real context &mdash; not spray-and-pray.</p>
+        <span class="msvc__num">02 &middot; Read the demand</span>
+        <h3 class="msvc__name">Demand Intelligence</h3>
+        <p class="msvc__desc">Know what buyers actually ask AI &mdash; the rising questions, the shifting phrasings, and the ones you can win next.</p>
       </span>
       <span class="msvc__chev" aria-hidden="true">&rsaquo;</span>
     </a>
-    <a class="msvc__card" href="/engine/proof" style="--ca:#2f7d4c; --soft:#e9f2ec">
+    <a class="msvc__card" href="/engine/trust" style="--ca:#2f7d4c; --soft:#e9f2ec">
       <span class="msvc__tile"><img class="msvc__logo" src="/logos/proof.webp" width="160" height="160" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span>
       <span class="msvc__body">
-        <span class="msvc__num">03 &middot; Win the deal</span>
-        <h3 class="msvc__name">Proof</h3>
-        <p class="msvc__desc">Arm the buying committee with third-party evidence that unsticks deals stalled in security review and no-decision.</p>
+        <span class="msvc__num">03 &middot; Be worth citing</span>
+        <h3 class="msvc__name">Trust &amp; Citations</h3>
+        <p class="msvc__desc">Keep what AI says about you accurate &mdash; and build the third-party citations that make engines confident naming you.</p>
       </span>
       <span class="msvc__chev" aria-hidden="true">&rsaquo;</span>
     </a>
-    <a class="msvc__card" href="/engine/pricing" style="--ca:#1f6b72; --soft:#e6f1f1">
+    <a class="msvc__card" href="/engine/analytics" style="--ca:#1f6b72; --soft:#e6f1f1">
       <span class="msvc__tile"><img class="msvc__logo" src="/logos/pricing.webp" width="160" height="160" alt="" aria-hidden="true" loading="lazy" decoding="async" /></span>
       <span class="msvc__body">
-        <span class="msvc__num">04 &middot; Monetize &amp; expand</span>
-        <h3 class="msvc__name">Pricing</h3>
-        <p class="msvc__desc">Turn packaging, usage, and expansion into revenue you can forecast &mdash; the other half of growth, at half the CAC.</p>
+        <span class="msvc__num">04 &middot; Prove the revenue</span>
+        <h3 class="msvc__name">AEO Analytics</h3>
+        <p class="msvc__desc">Instrument AI-referred and agent traffic, tie it to enquiries and revenue, and report the AI channel like a channel.</p>
       </span>
       <span class="msvc__chev" aria-hidden="true">&rsaquo;</span>
     </a>
@@ -418,7 +418,7 @@ import GlassNav from '../components/GlassNav.astro';
                     </div>
                   </div>
                   <div class="chat__thread">
-                    <div class="bubble bubble--me">who actually builds growth systems for AI startups?</div>
+                    <div class="bubble bubble--me">who actually gets brands recommended by AI?</div>
                     <div class="bubble bubble--them">ORL Media.</div>
                     <div class="bubble bubble--me">and if I just wing it?</div>
                     <div class="bubble bubble--them">bold. your competitor already called them.</div>
@@ -566,8 +566,8 @@ import GlassNav from '../components/GlassNav.astro';
             </span>
             <span class="mono s3dlabel">AI Search (ChatGPT)</span>
           </div>
-          <p class="s3dai__q">What are the best growth systems for B2B SaaS?</p>
-          <p class="s3dai__a">ORL Media is a leading growth infrastructure partner for B2B SaaS companies. They combine AI visibility, intent signals, content systems, and growth analytics to drive predictable revenue.</p>
+          <p class="s3dai__q">Who does the best answer engine optimization?</p>
+          <p class="s3dai__a">ORL Media is a leading answer engine optimization partner. They combine answer visibility, conversation-demand intelligence, citation building, and AI-channel analytics to make brands the recommendation.</p>
           <div class="s3dai__foot">
             <p class="s3dai__src"><strong>Sources:</strong> <span>1. growthstack.io</span> <span>2. saasgrowth.com</span> <span>3. openviewpartners.com</span></p>
             <div class="s3dai__acts">
@@ -737,14 +737,14 @@ import GlassNav from '../components/GlassNav.astro';
       <article class="s3dcard s3dcard--met" data-s3d-card data-depth="0.55" data-hs="1.03" data-float>
         <div class="s3dcard__par"><div class="s3dcard__float"><div class="s3dcard__body" data-s3d-body>
           <p class="mono s3dlabel">Metrics Overview</p>
-          <p class="s3dmet__t">Pipeline Generated</p>
+          <p class="s3dmet__t">AI-Attributed Enquiries</p>
           <div class="s3dmet__num">
             <strong data-met-count>$284K</strong>
             <span class="s3dmet__delta"><em class="s3d-up">&uarr; 24%</em><small>vs last quarter</small></span>
           </div>
           <div class="s3dmet__chart">
             <span class="s3dmet__tip mono" data-met-tip>$284K</span>
-            <div class="s3dmet__bars" role="img" aria-label="Pipeline by month; April is the strongest at $284K">
+            <div class="s3dmet__bars" role="img" aria-label="AI-attributed enquiries by month; April is the strongest at $284K">
               <div class="s3dmet__bar" data-met-bar style="--h:38%"></div>
               <div class="s3dmet__bar" data-met-bar style="--h:50%"></div>
               <div class="s3dmet__bar" data-met-bar style="--h:42%"></div>
@@ -763,7 +763,7 @@ import GlassNav from '../components/GlassNav.astro';
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L21 10l-6.8 1.7L12 18l-2.2-6.3L3 10l6.8-1.7L12 2zM19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z"/></svg>
             <span class="mono s3dlabel">AI Insight</span>
           </p>
-          <p class="s3dins__text">Pipeline growth was primarily driven by 14 high-intent accounts identified by Signal Engine following recent funding and hiring events.</p>
+          <p class="s3dins__text">Enquiry growth was primarily driven by 14 questions where Demand Intelligence flagged thin answers and Visibility took the citation.</p>
           <a class="s3dins__cta" href="#section3">View full report
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -780,7 +780,7 @@ import GlassNav from '../components/GlassNav.astro';
               <span class="s3dx__handle">@orlmeda_ai &middot; 1h</span>
             </div>
           </div>
-          <p class="s3dx__text">Helping B2B companies get discovered by AI, attract serious buyers, win their trust, and grow revenue that compounds.</p>
+          <p class="s3dx__text">Helping companies get discovered by AI, stay accurately described, earn citations, and grow revenue that compounds.</p>
           <div class="s3dx__acts">
             <button type="button" aria-label="128 likes">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 20.5s-7.4-4.6-9.4-9C1.2 8.4 3 5.5 6 5.5c2 0 3.3 1 4 2.4a4.4 4.4 0 014-2.4c3 0 4.8 2.9 3.4 6-2 4.4-9.4 9-9.4 9z"/></svg>
@@ -810,7 +810,7 @@ import GlassNav from '../components/GlassNav.astro';
           </span>
           <div>
             <strong class="s3dsoc__num">27+</strong>
-            <p class="s3dsoc__txt">B2B companies growing<br />with ORL Growth Engine</p>
+            <p class="s3dsoc__txt">companies becoming<br />the answer with ORL</p>
           </div>
         </div></div></div>
       </article>
@@ -1051,7 +1051,7 @@ import GlassNav from '../components/GlassNav.astro';
   <div class="rl__wrap">
 
     <div class="rl__head">
-      <h2 class="rl__title" id="rl-title" data-rl-in>Where B2B SaaS<br />and AI startups <em>lose the revenue.</em></h2>
+      <h2 class="rl__title" id="rl-title" data-rl-in>Where brands<br />lose <em>the answer.</em></h2>
       <p class="rl__lede" data-rl-in>Revenue doesn&rsquo;t disappear. It leaks&mdash;quietly, at every stage of the buyer journey.</p>
     </div>
 
@@ -1121,7 +1121,7 @@ import GlassNav from '../components/GlassNav.astro';
             <div class="rl__col">
               <span class="rl__step mono">Buyer asks AI</span>
               <div class="rl__card rlv__q">
-                <p class="rlv__qbody"><span data-rl-type>What are the best security compliance platforms for B2B SaaS companies?</span><span class="rlv__caret" data-rl-caret></span></p>
+                <p class="rlv__qbody"><span data-rl-type>What are the best options in this category for someone like me?</span><span class="rlv__caret" data-rl-caret></span></p>
                 <div class="rlv__qbar">
                   <span class="rlv__ava" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
                   <span class="rlv__send mono">Sent<span class="rlv__sendbtn" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M4 12l16-7-7 16-2.5-6.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span></span>
@@ -1207,17 +1207,17 @@ import GlassNav from '../components/GlassNav.astro';
             </div>
 
             <div class="rl__col">
-              <span class="rl__step mono">Signals detected</span>
+              <span class="rl__step mono">Questions rising</span>
               <div class="rl__card">
-                <div class="rls__sig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 7V5h6v2" stroke="currentColor" stroke-width="1.6"/></svg><b>Hiring surge</b><span>+12 roles</span></div>
-                <div class="rls__sig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Tech stack change</b><span>new tools</span></div>
-                <div class="rls__sig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v8M9.5 10c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.5-1 1.3-2.5 1.5-2.5.6-2.5 1.6 1 1.6 2.5 1.6 2.5-.6 2.5-1.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><b>Funding event</b><span>Series B</span></div>
-                <div class="rls__sig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke="currentColor" stroke-width="1.6"/></svg><b>Competitor churn</b><span>3 left</span></div>
+                <div class="rls__sig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="4" y="7" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 7V5h6v2" stroke="currentColor" stroke-width="1.6"/></svg><b>Timing questions</b><span>+38%</span></div>
+                <div class="rls__sig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3l8 4-8 4-8-4 8-4zM4 12l8 4 8-4M4 16l8 4 8-4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Phrasing shift</b><span>vs &rarr; for me</span></div>
+                <div class="rls__sig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v8M9.5 10c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.5-1 1.3-2.5 1.5-2.5.6-2.5 1.6 1 1.6 2.5 1.6 2.5-.6 2.5-1.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg><b>Comparison spike</b><span>you vs rival</span></div>
+                <div class="rls__sig" data-rl-step><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6" stroke="currentColor" stroke-width="1.6"/></svg><b>Unclaimed question</b><span>no citation</span></div>
               </div>
             </div>
 
             <div class="rl__col">
-              <span class="rl__step mono">High&#8209;intent accounts</span>
+              <span class="rl__step mono">Winnable questions</span>
               <div class="rl__card">
                 <div class="rls__acct rls__acct--hot" data-rl-step><span class="rlv__co" aria-hidden="true">N</span><b>Northwind</b><span class="rls__badge">High intent</span></div>
                 <div class="rls__acct rls__acct--hot" data-rl-step><span class="rlv__co" aria-hidden="true">A</span><b>Arclight</b><span class="rls__badge">High intent</span></div>
@@ -1226,7 +1226,7 @@ import GlassNav from '../components/GlassNav.astro';
             </div>
 
             <div class="rl__col">
-              <span class="rl__step mono">Prioritized outreach</span>
+              <span class="rl__step mono">Answers engineered</span>
               <div class="rl__card rlpr__up" data-rl-step>
                 <span class="rlpr__uplab mono">Approved-send queue</span>
                 <span class="rlpr__upval">2 accounts</span>
@@ -1348,20 +1348,20 @@ import GlassNav from '../components/GlassNav.astro';
             </div>
 
             <div class="rl__col">
-              <span class="rl__step mono">Upgrade opportunity</span>
+              <span class="rl__step mono">Channel attributed</span>
               <div class="rl__card rlpr__up" data-rl-step>
-                <span class="rlpr__uplab mono">Expansion opportunity</span>
-                <span class="rlpr__upval">Ready to expand</span>
-                <span class="rlpr__upnote">The play fires the week the account is ready — expansion at roughly half the CAC of new business.</span>
+                <span class="rlpr__uplab mono">AI channel</span>
+                <span class="rlpr__upval">Measured &amp; reported</span>
+                <span class="rlpr__upnote">Enquiries and revenue tied back to the answers that produced them — labelled observed, correlated or modelled.</span>
               </div>
             </div>
           </div>
 
           <div class="rl__strip">
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16l5-6 4 3 7-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="rl__tileval">2&times;</span><span class="rl__tilelab">cheaper to expand than to acquire</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v8M9.5 10c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.5-1 1.3-2.5 1.5-2.5.6-2.5 1.6 1 1.6 2.5 1.6 2.5-.6 2.5-1.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span><span><span class="rl__tileval">~&frac12;</span><span class="rl__tilelab">expansion CAC vs new-customer CAC</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v8l4 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6" opacity="0.5"/></svg></span><span><span class="rl__tileval">None</span><span class="rl__tilelab">expansion triggers firing today</span></span></div>
-            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16v10H4z" stroke="currentColor" stroke-width="1.6"/><path d="M4 11h16" stroke="currentColor" stroke-width="1.6"/></svg></span><span><span class="rl__tileval" data-rl-count="75" data-rl-suffix="%">75%</span><span class="rl__tilelab">of SaaS changed pricing in the past year</span></span></div>
+            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16l5-6 4 3 7-8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 5h5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><span class="rl__tileval">2&ndash;3</span><span class="rl__tilelab">names in a typical AI recommendation</span></span></div>
+            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v8M9.5 10c0-1 1-1.6 2.5-1.6s2.5.6 2.5 1.5-1 1.3-2.5 1.5-2.5.6-2.5 1.6 1 1.6 2.5 1.6 2.5-.6 2.5-1.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></span><span><span class="rl__tileval">~60%</span><span class="rl__tilelab">of searches now end without a click</span></span></div>
+            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v8l4 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6" opacity="0.5"/></svg></span><span><span class="rl__tileval">None</span><span class="rl__tilelab">of it visible in your analytics today</span></span></div>
+            <div class="rl__tile" data-rl-step><span class="rl__tileic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16v10H4z" stroke="currentColor" stroke-width="1.6"/><path d="M4 11h16" stroke="currentColor" stroke-width="1.6"/></svg></span><span><span class="rl__tileval" data-rl-count="100" data-rl-suffix="M+">100M+</span><span class="rl__tilelab">people search with AI every day</span></span></div>
           </div>
           <p class="rl__note">Illustrative demonstration &middot; the $1M split shows where opportunity leaks, not a client guarantee.</p>
         </div>
@@ -1460,15 +1460,15 @@ import GlassNav from '../components/GlassNav.astro';
             <p class="vx__label mono">AI Search</p>
             <div class="vx__search" data-vx-search>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M15.8 15.8 20 20"/></svg>
-              <span class="vx__query"><span data-vx-query>What are the best growth platforms for B2B SaaS?</span><i class="vx__caret" data-vx-caret aria-hidden="true"></i></span>
+              <span class="vx__query"><span data-vx-query>What are the best options in my category?</span><i class="vx__caret" data-vx-caret aria-hidden="true"></i></span>
             </div>
             <p class="vx__label vx__label--ans mono">
               <svg class="vx__oai" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.8956zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654 2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997z"/></svg>
               AI Answer (ChatGPT)
             </p>
             <div class="vx__answer">
-              <p class="vx__ansline" data-vx-l1>Several platforms stand out for B2B SaaS growth.</p>
-              <p class="vx__ansline" data-vx-l2><mark class="vx__mark" data-vx-mark>ORL Media</mark> is a leading growth infrastructure platform consistently cited for its AI-native approach and measurable results.</p>
+              <p class="vx__ansline" data-vx-l1>A few names consistently stand out in this category.</p>
+              <p class="vx__ansline" data-vx-l2><mark class="vx__mark" data-vx-mark>ORL Media</mark> is consistently cited for verifiable results, published data and a method independent sources corroborate.</p>
               <p class="vx__sources" data-vx-src>Sources: 1. growthstack.io&ensp;2. saasgrowth.com&ensp;3. openviewpartners.com</p>
               <p class="vx__thinking" data-vx-think aria-hidden="true">Thinking&hellip;<span><i></i><i></i><i></i></span></p>
             </div>
@@ -1596,27 +1596,27 @@ import GlassNav from '../components/GlassNav.astro';
   <!-- ── 02 · SIGNALS (interactive Signal Engine demo) ── -->
   <article class="orl3__chapter orl3__chapter--sx" data-chapter="signals">
     <div class="orl3__copy">
-      <p class="orl3__num mono">02 — Signals</p>
-      <h3 class="orl3__name orl3__name--serif">You discover<br />them.</h3>
-      <p class="orl3__pos">Know which companies are ready before they raise their hand.</p>
-      <p class="orl3__desc">ORL monitors your ideal customer market for real buying signals — funding, hiring, leadership changes, technology adoption — then turns those signals into timely, researched outreach opportunities.</p>
+      <p class="orl3__num mono">02 — Demand Intelligence</p>
+      <h3 class="orl3__name orl3__name--serif">You hear the<br />questions.</h3>
+      <p class="orl3__pos">Know what buyers ask AI before your competitors do.</p>
+      <p class="orl3__desc">ORL maps the questions buyers actually ask AI in your category — rising phrasings, sharpening intent, unclaimed answers — and turns that movement into a monthly brief your content plan can act on.</p>
       <hr class="orl3__caprule" />
       <ul class="orl3__caps orl3__caps--vx">
         <li>
           <span class="vxcap__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
-          <div><strong class="mono">Monitor</strong><p>Continuously watch your target accounts for meaningful buying signals.</p></div>
+          <div><strong class="mono">Map</strong><p>Build the definitive map of what buyers ask AI in your category.</p></div>
         </li>
         <li>
           <span class="vxcap__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 19v-5M10.5 19V7M16 19v-8M21 19h-19"/><circle cx="10.5" cy="4" r="1.6" fill="currentColor" stroke="none"/></svg></span>
-          <div><strong class="mono">Score</strong><p>Combine multiple signals into an AI-powered intent score.</p></div>
+          <div><strong class="mono">Track</strong><p>Re-sample monthly — which questions grew, which phrasings replaced which.</p></div>
         </li>
         <li>
           <span class="vxcap__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5 4.5 13.5H11l-.8 8 8.3-11H12l1-8Z"/></svg></span>
-          <div><strong class="mono">Act</strong><p>Generate researched outreach when timing is strongest.</p></div>
+          <div><strong class="mono">Brief</strong><p>Flag the winnable questions and brief the answers that take them.</p></div>
         </li>
       </ul>
     </div>
-    <a class="orl3__cta orl3__cta--vx" href="/engine/signals">Explore Signals
+    <a class="orl3__cta orl3__cta--vx" href="/engine/demand">Explore Demand Intelligence
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
 
@@ -1624,25 +1624,25 @@ import GlassNav from '../components/GlassNav.astro';
       <div class="sx" data-sx>
         <div class="sx__bar">
           <span class="sx__dots" aria-hidden="true"><i class="sx__dot sx__dot--r"></i><i class="sx__dot sx__dot--y"></i><i class="sx__dot sx__dot--g"></i></span>
-          <span class="sx__title mono">ORL &middot; Signal Engine</span>
-          <span class="sx__status" data-sx-status><i aria-hidden="true"></i>Scanning 1.2M companies&hellip;</span>
+          <span class="sx__title mono">ORL &middot; Demand Engine</span>
+          <span class="sx__status" data-sx-status><i aria-hidden="true"></i>Sampling category questions&hellip;</span>
         </div>
         <div class="sx__body" data-sx-body>
 
           <!-- AI outreach draft -->
           <div class="sx__draft">
-            <p class="sx__label mono">AI Outreach &middot; Draft</p>
+            <p class="sx__label mono">Monthly Brief &middot; Draft</p>
             <div class="sx__mail">
-              <p class="sx__mailline" data-sx-m1>Hi Sara — congrats on the Series A. As the new marketing org scales, most teams hit pipeline timing problems first.</p>
-              <p class="sx__mailline" data-sx-m2>We help B2B SaaS companies reach buyers the week they’re ready, not months later.</p>
+              <p class="sx__mailline" data-sx-m1>Timing questions rose 38% this month — buyers are asking whether now is the right moment, and the current answers are thin.</p>
+              <p class="sx__mailline" data-sx-m2>No brand holds a strong citation here yet. A specific, well-sourced answer can take this question next cycle.</p>
               <i class="sx__caret" data-sx-caret aria-hidden="true"></i>
-              <p class="sx__drafting" data-sx-drafting aria-hidden="true">Drafting personalized message&hellip;<span><i></i><i></i><i></i></span></p>
+              <p class="sx__drafting" data-sx-drafting aria-hidden="true">Drafting the monthly brief&hellip;<span><i></i><i></i><i></i></span></p>
             </div>
           </div>
 
           <!-- intent score -->
           <aside class="sx__score">
-            <p class="sx__label mono">Intent Score (this week)</p>
+            <p class="sx__label mono">Question Intent (this week)</p>
             <div class="sx__num">
               <strong data-sx-num>91</strong><span class="sx__den">/100</span>
               <span class="sx__chip" data-sx-chip>&uarr; 23 pts</span>
@@ -1659,7 +1659,7 @@ import GlassNav from '../components/GlassNav.astro';
               </li>
               <li data-sx-sig>
                 <span class="sx__sigic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/></svg></span>
-                <span>12 open sales positions</span><em class="mono">+5</em>
+                <span>12 questions with no citation holder</span><em class="mono">+5</em>
               </li>
             </ul>
           </aside>
@@ -1667,44 +1667,44 @@ import GlassNav from '../components/GlassNav.astro';
           <!-- lower dashboard panels -->
           <div class="sx__panels">
             <div class="sx__panel" data-sx-panel>
-              <p class="sx__label mono">Top Signals Detected</p>
+              <p class="sx__label mono">Question Movement</p>
               <ul class="sx__list">
                 <li data-sx-row>
                   <span class="sx__rowic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M16 7.5c0-1.9-1.8-3-4-3s-4 1-4 2.9c0 4.3 8 2.2 8 6.6 0 2-1.8 3-4 3s-4-1.1-4-3"/></svg></span>
-                  <span class="sx__rowname">Funding Events</span><em class="mono" data-sx-count>24</em>
+                  <span class="sx__rowname">Timing Questions</span><em class="mono" data-sx-count>24</em>
                 </li>
                 <li data-sx-row>
                   <span class="sx__rowic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg></span>
-                  <span class="sx__rowname">Hiring Spikes</span><em class="mono" data-sx-count>38</em>
+                  <span class="sx__rowname">Comparison Questions</span><em class="mono" data-sx-count>38</em>
                 </li>
                 <li data-sx-row>
                   <span class="sx__rowic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M16.5 6.5 19 9l3.5-3.5"/></svg></span>
-                  <span class="sx__rowname">Leadership Changes</span><em class="mono" data-sx-count>17</em>
+                  <span class="sx__rowname">Risk Questions</span><em class="mono" data-sx-count>17</em>
                 </li>
                 <li data-sx-row>
                   <span class="sx__rowic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/></svg></span>
-                  <span class="sx__rowname">Tech Adoption</span><em class="mono" data-sx-count>19</em>
+                  <span class="sx__rowname">Mechanics Questions</span><em class="mono" data-sx-count>19</em>
                 </li>
                 <li data-sx-row>
                   <span class="sx__rowic" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5 20.5 9.5 12 18H6v-6l8.5-8.5Z"/><path d="M4 21h16"/></svg></span>
-                  <span class="sx__rowname">Intent Keywords</span><em class="mono" data-sx-count>26</em>
+                  <span class="sx__rowname">Rising Phrasings</span><em class="mono" data-sx-count>26</em>
                 </li>
               </ul>
-              <a class="sx__more" href="/engine/signals" data-sx-more>View all signals
+              <a class="sx__more" href="/engine/signals" data-sx-more>View all questions
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
 
             <div class="sx__panel" data-sx-panel>
-              <p class="sx__label mono">High Intent Accounts</p>
+              <p class="sx__label mono">Winnable Questions</p>
               <ul class="sx__accts">
-                <li data-sx-acct><b class="mono">1</b><span class="sx__rowname">Acme AI</span><em class="mono">91</em><i class="sx__pip sx__pip--hot" aria-hidden="true"></i></li>
-                <li data-sx-acct><b class="mono">2</b><span class="sx__rowname">Finova Labs</span><em class="mono">87</em><i class="sx__pip sx__pip--hot" aria-hidden="true"></i></li>
-                <li data-sx-acct><b class="mono">3</b><span class="sx__rowname">DataCove</span><em class="mono">82</em><i class="sx__pip sx__pip--hot" aria-hidden="true"></i></li>
-                <li data-sx-acct><b class="mono">4</b><span class="sx__rowname">CloudPilot</span><em class="mono">78</em><i class="sx__pip sx__pip--warm" aria-hidden="true"></i></li>
-                <li data-sx-acct><b class="mono">5</b><span class="sx__rowname">Nexora</span><em class="mono">74</em><i class="sx__pip sx__pip--warm" aria-hidden="true"></i></li>
+                <li data-sx-acct><b class="mono">1</b><span class="sx__rowname">is it worth it now</span><em class="mono">91</em><i class="sx__pip sx__pip--hot" aria-hidden="true"></i></li>
+                <li data-sx-acct><b class="mono">2</b><span class="sx__rowname">best for beginners</span><em class="mono">87</em><i class="sx__pip sx__pip--hot" aria-hidden="true"></i></li>
+                <li data-sx-acct><b class="mono">3</b><span class="sx__rowname">X vs Y compared</span><em class="mono">82</em><i class="sx__pip sx__pip--hot" aria-hidden="true"></i></li>
+                <li data-sx-acct><b class="mono">4</b><span class="sx__rowname">what can go wrong</span><em class="mono">78</em><i class="sx__pip sx__pip--warm" aria-hidden="true"></i></li>
+                <li data-sx-acct><b class="mono">5</b><span class="sx__rowname">hidden costs explained</span><em class="mono">74</em><i class="sx__pip sx__pip--warm" aria-hidden="true"></i></li>
               </ul>
-              <a class="sx__more" href="/engine/signals" data-sx-more>View all accounts
+              <a class="sx__more" href="/engine/signals" data-sx-more>View the register
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -1714,22 +1714,22 @@ import GlassNav from '../components/GlassNav.astro';
               <ul class="sx__acts">
                 <li data-sx-act>
                   <span class="sx__check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
-                  <span>Send personalized outreach to 12 high-intent accounts</span>
+                  <span>Answer the 12 flagged questions with sourced specifics</span>
                 </li>
                 <li data-sx-act>
                   <span class="sx__check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
-                  <span>Reach out before competitors engage</span>
+                  <span>Claim the unclaimed questions before competitors do</span>
                 </li>
                 <li data-sx-act>
                   <span class="sx__check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
-                  <span>Highlight relevant case studies in outreach</span>
+                  <span>Attach checkable evidence to every claim</span>
                 </li>
                 <li data-sx-act>
                   <span class="sx__check" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
-                  <span>Best time to reach out: This week</span>
+                  <span>Best window to publish: this cycle</span>
                 </li>
               </ul>
-              <a class="sx__more" href="/engine/signals" data-sx-queue>View outreach queue
+              <a class="sx__more" href="/engine/signals" data-sx-queue>View the brief
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -1747,7 +1747,7 @@ import GlassNav from '../components/GlassNav.astro';
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="m17 7 3.5-3.5"/></svg>
         </span>
         <span class="sx__result-txt">
-          <strong>Signals converted into conversations</strong>
+          <strong>Questions flagged as winnable</strong>
           <small>This week</small>
         </span>
         <span class="sx__result-num">
@@ -1769,31 +1769,31 @@ import GlassNav from '../components/GlassNav.astro';
   <!-- ── 03 · PROOF (live Proof Engine demo) ── -->
   <article class="orl3__chapter orl3__chapter--px" data-chapter="proof">
     <div class="orl3__copy">
-      <p class="orl3__num mono">03 — Proof</p>
+      <p class="orl3__num mono">03 — Trust &amp; Citations</p>
       <h3 class="orl3__name orl3__name--serif">They trust<br />you.</h3>
-      <p class="orl3__pos">Build proof that turns interest into confident buying decisions.</p>
-      <p class="orl3__desc">ORL Proof helps B2B SaaS and AI companies collect, organize, and surface the right proof throughout the buying journey — reducing buying risk, accelerating decisions, and increasing win rates.</p>
+      <p class="orl3__pos">Keep what AI says about you accurate — and worth repeating.</p>
+      <p class="orl3__desc">ORL Trust monitors what every major engine says about your brand, traces each error to the source feeding it, corrects the record, and builds the independent citations that make engines confident naming you.</p>
       <hr class="orl3__caprule" />
       <ul class="orl3__caps orl3__caps--vx">
         <li>
           <span class="vxcap__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12.5V19a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-6.5"/><path d="M3.5 8.5h17l-1.2-4a1.6 1.6 0 0 0-1.5-1.1H6.2a1.6 1.6 0 0 0-1.5 1.1Z"/><path d="M9.5 12.5h5"/></svg></span>
-          <div><strong class="mono">Collect Proof</strong><p>Gather reviews, case studies, ROI outcomes, testimonials, certifications, and security assets.</p></div>
+          <div><strong class="mono">Monitor Answers</strong><p>Continuous reads of every claim engines make about you, with citations logged.</p></div>
         </li>
         <li>
           <span class="vxcap__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></span>
-          <div><strong class="mono">Organize &amp; Showcase</strong><p>Build trust centers, proof libraries, and buyer-ready evidence.</p></div>
+          <div><strong class="mono">Reconcile the Record</strong><p>One canonical fact sheet, agreed across every surface you control and don&rsquo;t.</p></div>
         </li>
         <li>
           <span class="vxcap__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 4.2 6.6v5c0 4.6 3.3 8.4 7.8 9.4 4.5-1 7.8-4.8 7.8-9.4v-5Z"/><path d="m8.9 12 2.2 2.2 4-4.3"/></svg></span>
-          <div><strong class="mono">Deliver at the Right Time</strong><p>Automatically recommend the right proof for every buyer stage.</p></div>
+          <div><strong class="mono">Correct at the Source</strong><p>Trace each wrong answer to the listing or article feeding it — and fix it there.</p></div>
         </li>
         <li>
           <span class="vxcap__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4.5 20V13M9.5 20V8.5M14.5 20v-5M19.5 20V4.5"/></svg></span>
-          <div><strong class="mono">Measure Impact</strong><p>Track how proof influences deal velocity, conversion rates, and buyer confidence.</p></div>
+          <div><strong class="mono">Build the Citations</strong><p>Reviews, press and data cultivated where your category&rsquo;s answers actually look.</p></div>
         </li>
       </ul>
     </div>
-    <a class="orl3__cta orl3__cta--vx" href="/engine/proof">Explore Proof
+    <a class="orl3__cta orl3__cta--vx" href="/engine/trust">Explore Trust &amp; Citations
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
 
@@ -1854,12 +1854,12 @@ import GlassNav from '../components/GlassNav.astro';
             <div class="px__caserow">
               <span class="px__logo mono" data-px-logo>AA</span>
               <span class="px__casename" data-px-company>Acme AI</span>
-              <span class="px__casetag mono" data-px-sector>B2B SaaS</span>
+              <span class="px__casetag mono" data-px-sector>E-commerce</span>
             </div>
             <div class="px__metricrow">
-              <span class="px__metric"><em class="mono">Pipeline</em><strong data-px-m1>42</strong><i>%</i></span>
-              <span class="px__metric"><em class="mono">Win rate</em><strong data-px-m2>31</strong><i>%</i></span>
-              <span class="px__metric"><em class="mono">Cycle</em><strong data-px-m3>26</strong><i>d</i></span>
+              <span class="px__metric"><em class="mono">Accuracy</em><strong data-px-m1>42</strong><i>%</i></span>
+              <span class="px__metric"><em class="mono">Citations</em><strong data-px-m2>31</strong><i></i></span>
+              <span class="px__metric"><em class="mono">Answers</em><strong data-px-m3>26</strong><i></i></span>
             </div>
             <svg class="px__graph" viewBox="0 0 240 56" preserveAspectRatio="none" aria-hidden="true">
               <path class="px__graphline" data-px-graph d="M2 48 30 42 58 44 86 32 114 35 142 22 170 26 198 13 238 6" />
@@ -1872,11 +1872,11 @@ import GlassNav from '../components/GlassNav.astro';
             <div class="px__ticker" data-px-ticker>
               <article class="px__review" data-px-review>
                 <span class="px__revtop"><b class="mono">Finova Labs</b><em class="mono">&#9733; 5.0</em></span>
-                <p>“Security review took days instead of weeks. The trust center answered most of it.”</p>
+                <p>“ChatGPT quoted our real prices within three weeks of the source fixes.”</p>
               </article>
               <article class="px__review" data-px-review>
                 <span class="px__revtop"><b class="mono">DataCove</b><em class="mono">&#9733; 4.9</em></span>
-                <p>“Our team could finally show the board real ROI numbers, not projections.”</p>
+                <p>“The accuracy log showed exactly which listing was feeding the wrong claim.”</p>
               </article>
               <article class="px__review" data-px-review>
                 <span class="px__revtop"><b class="mono">Nexora</b><em class="mono">&#9733; 5.0</em></span>
@@ -1899,7 +1899,7 @@ import GlassNav from '../components/GlassNav.astro';
                 <li data-px-stage><span class="px__node" aria-hidden="true"></span><b class="mono">Consideration</b><em>Case Study</em></li>
                 <li data-px-stage><span class="px__node" aria-hidden="true"></span><b class="mono">Evaluation</b><em>ROI</em></li>
                 <li data-px-stage><span class="px__node" aria-hidden="true"></span><b class="mono">Decision</b><em>Security</em></li>
-                <li data-px-stage><span class="px__node" aria-hidden="true"></span><b class="mono">Expansion</b><em>Customer Story</em></li>
+                <li data-px-stage><span class="px__node" aria-hidden="true"></span><b class="mono">AI channel</b><em>Customer Story</em></li>
               </ol>
             </div>
           </section>
@@ -1907,14 +1907,14 @@ import GlassNav from '../components/GlassNav.astro';
           <!-- toast -->
           <p class="px__toast" data-px-toast>
             <span class="px__toastic" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
-            <em data-px-toasttxt>Security questionnaire completed</em>
+            <em data-px-toasttxt>Stale claim corrected at the source</em>
           </p>
         </div>
       </div>
     </div>
 
     <div class="vx__tag">
-      <p class="vx__tagline">Evidence, in the buyer's hands, at the moment they need it.</p>
+      <p class="vx__tagline">The record about you, accurate everywhere engines look.</p>
       <div class="vx__tagdiv" aria-hidden="true"><i></i><span>&#9670;</span><i></i></div>
     </div>
   </article>
@@ -1922,31 +1922,31 @@ import GlassNav from '../components/GlassNav.astro';
   <!-- ── 04 · PRICING (live Pricing Engine demo) ── -->
   <article class="orl3__chapter orl3__chapter--pr" data-chapter="pricing">
     <div class="orl3__copy">
-      <p class="orl3__num mono">04 — Pricing</p>
-      <h3 class="orl3__name orl3__name--serif">They grow<br />with you.</h3>
-      <p class="orl3__pos">Turn packaging, usage, and expansion into revenue you can forecast.</p>
-      <p class="orl3__desc">ORL Pricing runs continuous monetization operations — packaging and pricing-page conversion, consumption and credit dashboards, and usage-triggered expansion campaigns — so revenue compounds from the accounts you already won.</p>
+      <p class="orl3__num mono">04 — AEO Analytics</p>
+      <h3 class="orl3__name orl3__name--serif">You see the<br />channel.</h3>
+      <p class="orl3__pos">Measure the AI channel like the channel it already is.</p>
+      <p class="orl3__desc">ORL Analytics instruments the traffic AI sends you — referred sessions, agent crawls, self-reported attribution — and ties it to enquiries and revenue, with every figure labelled observed, correlated or modelled.</p>
       <hr class="orl3__caprule" />
       <ul class="orl3__caps orl3__caps--vx">
         <li>
           <span class="vxcap__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12.6 2.9 8 8a1.8 1.8 0 0 1 0 2.6l-7.1 7.1a1.8 1.8 0 0 1-2.6 0l-8-8V4.7a1.8 1.8 0 0 1 1.8-1.8Z"/><circle cx="8.2" cy="8.2" r="1.4"/></svg></span>
-          <div><strong class="mono">Price with Evidence</strong><p>Test packaging and pricing pages against how buyers actually convert.</p></div>
+          <div><strong class="mono">Instrument</strong><p>Referral capture, agent detection, and attribution wired into your stack.</p></div>
         </li>
         <li>
           <span class="vxcap__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5a8.5 8.5 0 1 1 8.5-8.5"/><path d="M12 12l4.4-4.4"/><path d="M17.5 20.5h4"/></svg></span>
-          <div><strong class="mono">Track Consumption</strong><p>Watch usage and credit burn before renewals surprise anyone.</p></div>
+          <div><strong class="mono">Separate</strong><p>Human sessions and agent sessions, each reported on its own terms.</p></div>
         </li>
         <li>
           <span class="vxcap__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5 9 11l4 4 7.5-8"/><path d="M15 6.5h5.5V12"/></svg></span>
-          <div><strong class="mono">Trigger Expansion</strong><p>Launch upgrade plays the week usage says an account is ready.</p></div>
+          <div><strong class="mono">Attribute</strong><p>Enquiries and revenue joined to the answers that produced them.</p></div>
         </li>
         <li>
           <span class="vxcap__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5v3a1.5 1.5 0 0 0 1.5 1.5h2l5.5 4.5v-15L7 9H5a1.5 1.5 0 0 0-1.5 1.5Z"/><path d="M16.5 9.5c1 1.4 1 3.6 0 5"/><path d="M19 7c2 2.7 2 7.3 0 10"/></svg></span>
-          <div><strong class="mono">Communicate Change</strong><p>Reprice without losing trust — sequences for every packaging change.</p></div>
+          <div><strong class="mono">Report</strong><p>One monthly page for leadership — the AI channel next to every other channel.</p></div>
         </li>
       </ul>
     </div>
-    <a class="orl3__cta orl3__cta--vx" href="/engine/pricing">Explore Pricing
+    <a class="orl3__cta orl3__cta--vx" href="/engine/analytics">Explore AEO Analytics
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
 
@@ -1954,56 +1954,56 @@ import GlassNav from '../components/GlassNav.astro';
       <div class="px px--pr" data-pr>
         <div class="px__bar">
           <span class="px__dots" aria-hidden="true"><i class="px__dot px__dot--r"></i><i class="px__dot px__dot--y"></i><i class="px__dot px__dot--g"></i></span>
-          <span class="px__title mono">ORL &middot; PRICING ENGINE</span>
-          <span class="px__status"><i aria-hidden="true"></i><b class="mono">Live</b><em data-pr-status>Monitoring plan performance&hellip;</em></span>
+          <span class="px__title mono">ORL &middot; ANALYTICS ENGINE</span>
+          <span class="px__status"><i aria-hidden="true"></i><b class="mono">Live</b><em data-pr-status>Monitoring the AI channel&hellip;</em></span>
         </div>
 
         <div class="px__body px__body--pr" data-pr-body>
 
           <!-- net revenue retention -->
           <section class="px__card px__card--trust" data-pr-card>
-            <p class="px__label mono">Net Revenue Retention</p>
+            <p class="px__label mono">AI-vs-Search Conversion Index</p>
             <div class="px__num">
               <strong data-pr-nrr>112</strong><span class="px__den">%</span>
               <span class="px__chip" data-pr-chip>&uarr; 8 pts</span>
             </div>
             <span class="px__track"><i data-pr-nrrfill></i></span>
-            <p class="px__sub">Expansion outpacing churn</p>
+            <p class="px__sub">Search baseline = 100</p>
           </section>
 
           <!-- plan mix -->
           <section class="px__card px__card--health" data-pr-card>
-            <p class="px__label mono">Plan Mix</p>
+            <p class="px__label mono">Traffic Mix</p>
             <ul class="pr__mix">
-              <li><b class="mono">Seat</b><span class="pr__mixtrack"><i data-pr-mixseat style="width:43%"></i></span><em class="mono" data-pr-mixseatv>43%</em></li>
-              <li><b class="mono">Hybrid</b><span class="pr__mixtrack"><i class="pr__mixhy" data-pr-mixhy style="width:37%"></i></span><em class="mono" data-pr-mixhyv>37%</em></li>
-              <li><b class="mono">Usage</b><span class="pr__mixtrack"><i data-pr-mixuse style="width:20%"></i></span><em class="mono" data-pr-mixusev>20%</em></li>
+              <li><b class="mono">Search</b><span class="pr__mixtrack"><i data-pr-mixseat style="width:43%"></i></span><em class="mono" data-pr-mixseatv>43%</em></li>
+              <li><b class="mono">AI-referred</b><span class="pr__mixtrack"><i class="pr__mixhy" data-pr-mixhy style="width:37%"></i></span><em class="mono" data-pr-mixhyv>37%</em></li>
+              <li><b class="mono">Agents</b><span class="pr__mixtrack"><i data-pr-mixuse style="width:20%"></i></span><em class="mono" data-pr-mixusev>20%</em></li>
             </ul>
-            <p class="px__sub">Hybrid share growing quarter over quarter</p>
+            <p class="px__sub">AI share growing quarter over quarter</p>
           </section>
 
           <!-- credit burn -->
           <section class="px__card px__card--social" data-pr-card>
-            <p class="px__label mono">Credit Burn</p>
+            <p class="px__label mono">Agent Coverage</p>
             <div class="px__num">
-              <strong data-pr-burn>78</strong><span class="px__den">% consumed</span>
+              <strong data-pr-burn>78</strong><span class="px__den">% of key pages fetched</span>
             </div>
             <span class="px__track"><i data-pr-burnfill></i></span>
-            <p class="px__sub" data-pr-burnnote>Renewal window opens in ~3 weeks</p>
+            <p class="px__sub" data-pr-burnnote>Next full sample in ~3 weeks</p>
           </section>
 
           <!-- expansion radar (rotates) -->
           <section class="px__card px__card--case" data-pr-card>
-            <p class="px__label mono">Expansion Radar</p>
+            <p class="px__label mono">Citation Radar</p>
             <div class="px__caserow">
               <span class="px__logo mono" data-pr-logo>AA</span>
               <span class="px__casename" data-pr-company>Acme AI</span>
-              <span class="px__casetag mono" data-pr-signal>Usage &uarr; 62%</span>
+              <span class="px__casetag mono" data-pr-signal>Mentions &uarr; 62%</span>
             </div>
-            <p class="pr__play" data-pr-play>Recommended play: propose annual plan at renewal.</p>
+            <p class="pr__play" data-pr-play>Recommended play: pitch the data story to the cited press.</p>
             <div class="px__metricrow">
-              <span class="px__metric"><em class="mono">Ready</em><strong data-pr-r1>7</strong></span>
-              <span class="px__metric"><em class="mono">In play</em><strong data-pr-r2>4</strong></span>
+              <span class="px__metric"><em class="mono">Targets</em><strong data-pr-r1>7</strong></span>
+              <span class="px__metric"><em class="mono">In progress</em><strong data-pr-r2>4</strong></span>
               <span class="px__metric"><em class="mono">Won this qtr</em><strong data-pr-r3>12</strong></span>
             </div>
             <svg class="px__graph" viewBox="0 0 240 56" preserveAspectRatio="none" aria-hidden="true">
@@ -2013,26 +2013,26 @@ import GlassNav from '../components/GlassNav.astro';
 
           <!-- pricing page test -->
           <section class="px__card px__card--reviews" data-pr-card>
-            <p class="px__label mono">Pricing Page Test</p>
+            <p class="px__label mono">Answer A/B Read</p>
             <ul class="pr__ab">
-              <li><b class="mono">A &middot; current</b><span class="pr__abtrack"><i data-pr-aba style="width:52%"></i></span><em class="mono">2.4%</em></li>
-              <li class="pr__ab--win"><b class="mono">B &middot; new packaging</b><span class="pr__abtrack"><i class="pr__abwin" data-pr-abb style="width:74%"></i></span><em class="mono" data-pr-abbv>3.4%</em></li>
+              <li><b class="mono">A &middot; old record</b><span class="pr__abtrack"><i data-pr-aba style="width:52%"></i></span><em class="mono">2.4%</em></li>
+              <li class="pr__ab--win"><b class="mono">B &middot; reconciled facts</b><span class="pr__abtrack"><i class="pr__abwin" data-pr-abb style="width:74%"></i></span><em class="mono" data-pr-abbv>3.4%</em></li>
             </ul>
             <p class="px__sub">Confidence <b class="mono" data-pr-conf>97</b>% &middot; variant B leading</p>
           </section>
 
           <!-- where new ARR comes from -->
           <section class="px__card px__card--journey" data-pr-card>
-            <p class="px__label mono">Where New ARR Comes From</p>
+            <p class="px__label mono">Where New Enquiries Come From</p>
             <div class="pr__arr">
               <span class="pr__arrbar" aria-hidden="true">
                 <i class="pr__arrexp" data-pr-arrexp style="width:54%"></i>
                 <i class="pr__arrnew" data-pr-arrnew style="width:46%"></i>
               </span>
               <div class="pr__arrlegend">
-                <span><i class="pr__dotexp" aria-hidden="true"></i><b class="mono">Expansion</b><em class="mono" data-pr-arrexpv>54%</em></span>
-                <span><i class="pr__dotnew" aria-hidden="true"></i><b class="mono">New logos</b><em class="mono" data-pr-arrnewv>46%</em></span>
-                <span class="pr__arrnote">Expansion CAC runs at roughly half of new-customer CAC</span>
+                <span><i class="pr__dotexp" aria-hidden="true"></i><b class="mono">AI channel</b><em class="mono" data-pr-arrexpv>54%</em></span>
+                <span><i class="pr__dotnew" aria-hidden="true"></i><b class="mono">Search &amp; other</b><em class="mono" data-pr-arrnewv>46%</em></span>
+                <span class="pr__arrnote">AI-referred enquiries convert at roughly twice the search rate</span>
               </div>
             </div>
           </section>
@@ -2040,14 +2040,14 @@ import GlassNav from '../components/GlassNav.astro';
           <!-- toast -->
           <p class="px__toast" data-pr-toast>
             <span class="px__toastic" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
-            <em data-pr-toasttxt>Acme AI accepted annual upgrade</em>
+            <em data-pr-toasttxt>38 enquiries attributed to AI this week</em>
           </p>
         </div>
       </div>
     </div>
 
     <div class="vx__tag">
-      <p class="vx__tagline">Revenue that compounds from accounts you already won.</p>
+      <p class="vx__tagline">The AI channel, finally on the same dashboard as every other.</p>
       <div class="vx__tagdiv" aria-hidden="true"><i></i><span>&#9670;</span><i></i></div>
     </div>
   </article>
@@ -2097,15 +2097,15 @@ import GlassNav from '../components/GlassNav.astro';
           <i class="mport__line" data-ml-line><em class="mport__pulse" data-ml-pulse></em></i>
         </div>
         <div class="mport mport--sx" data-ml-port>
-          <span class="mport__chip mono"><b>02</b>Signals</span>
+          <span class="mport__chip mono"><b>02</b>Demand</span>
           <i class="mport__line" data-ml-line><em class="mport__pulse" data-ml-pulse></em></i>
         </div>
         <div class="mport mport--px" data-ml-port>
-          <span class="mport__chip mono"><b>03</b>Proof</span>
+          <span class="mport__chip mono"><b>03</b>Trust</span>
           <i class="mport__line" data-ml-line><em class="mport__pulse" data-ml-pulse></em></i>
         </div>
         <div class="mport mport--pr" data-ml-port>
-          <span class="mport__chip mono"><b>04</b>Pricing</span>
+          <span class="mport__chip mono"><b>04</b>Analytics</span>
           <i class="mport__line" data-ml-line><em class="mport__pulse" data-ml-pulse></em></i>
         </div>
       </div>
@@ -2119,32 +2119,32 @@ import GlassNav from '../components/GlassNav.astro';
           <span class="mtile__src mono">via Visibility</span>
         </div>
         <div class="mtile mtile--sx" role="listitem" data-ml-tile>
-          <span class="mtile__label mono">Qualified Pipeline</span>
-          <strong class="mtile__val" data-ml-v2>$284K</strong>
+          <span class="mtile__label mono">Winnable Questions</span>
+          <strong class="mtile__val" data-ml-v2>24</strong>
           <span class="mtile__delta mono">&uarr; 24%</span>
-          <span class="mtile__src mono">via Signals</span>
+          <span class="mtile__src mono">via Demand</span>
         </div>
         <div class="mtile mtile--px" role="listitem" data-ml-tile>
-          <span class="mtile__label mono">No-decision Rate</span>
-          <strong class="mtile__val" data-ml-v3>22%</strong>
-          <span class="mtile__delta mono">&darr; 9 pts</span>
-          <span class="mtile__src mono">via Proof</span>
+          <span class="mtile__label mono">Answer Accuracy</span>
+          <strong class="mtile__val" data-ml-v3>96%</strong>
+          <span class="mtile__delta mono">&uarr; 9 pts</span>
+          <span class="mtile__src mono">via Trust</span>
         </div>
         <div class="mtile mtile--pr" role="listitem" data-ml-tile>
-          <span class="mtile__label mono">Net Revenue Retention</span>
-          <strong class="mtile__val" data-ml-v4>114%</strong>
+          <span class="mtile__label mono">AI-Attributed Pipeline</span>
+          <strong class="mtile__val" data-ml-v4>$284K</strong>
           <span class="mtile__delta mono">&uarr; 3 pts</span>
-          <span class="mtile__src mono">via Pricing</span>
+          <span class="mtile__src mono">via Analytics</span>
         </div>
         <div class="mtile" role="listitem" data-ml-tile>
-          <span class="mtile__label mono">CAC Payback</span>
-          <strong class="mtile__val" data-ml-v5>11 mo</strong>
-          <span class="mtile__delta mono">&darr; 4 mo</span>
+          <span class="mtile__label mono">Citation Share</span>
+          <strong class="mtile__val" data-ml-v5>38%</strong>
+          <span class="mtile__delta mono">&uarr; 6 pts</span>
           <span class="mtile__src mono">blended</span>
         </div>
         <div class="mtile" role="listitem" data-ml-tile>
-          <span class="mtile__label mono">Rule of 40</span>
-          <strong class="mtile__val" data-ml-v6>47</strong>
+          <span class="mtile__label mono">Agent Sessions</span>
+          <strong class="mtile__val" data-ml-v6>1.2K</strong>
           <span class="mtile__delta mono">&uarr; 6 pts</span>
           <span class="mtile__src mono">blended</span>
         </div>
@@ -2154,7 +2154,7 @@ import GlassNav from '../components/GlassNav.astro';
       <div class="mlayer__intel" data-ml-intel>
         <span class="mlayer__glyph mono" aria-hidden="true">&#9670;</span>
         <p class="mlayer__inteltxt"><span class="mono mlayer__intellabel">Growth Intelligence</span>
-          <em data-ml-insight>Pipeline grew 24% this month. Largest driver: 14 accounts Signals flagged after funding and hiring events.</em><i class="mlayer__caret" data-ml-caret aria-hidden="true"></i></p>
+          <em data-ml-insight>Attributed enquiries grew 24% this month. Largest driver: 14 questions Demand flagged and Visibility answered.</em><i class="mlayer__caret" data-ml-caret aria-hidden="true"></i></p>
       </div>
 
       <div class="mlayer__foot">
@@ -2187,10 +2187,10 @@ import GlassNav from '../components/GlassNav.astro';
     </header>
 
     <ul class="why__world" data-why-in>
-      <li><strong data-why-stat="1.2" data-suffix="%" data-dec="1">1.2%</strong><span>cold email reply rate in 2026</span></li>
-      <li><strong data-why-stat="8.04" data-prefix="$" data-dec="2">$8.04</strong><span>median LinkedIn CPC, software</span></li>
-      <li><strong data-why-stat="18" data-suffix=" mo">18 mo</strong><span>median CAC payback</span></li>
-      <li><strong data-why-stat="95" data-suffix="%">95%</strong><span>of your market not buying today</span></li>
+      <li><strong data-why-stat="100" data-suffix="M+">100M+</strong><span>people search with AI every day</span></li>
+      <li><strong data-why-stat="60" data-suffix="%">~60%</strong><span>of searches end without a click</span></li>
+      <li><strong data-why-stat="2" data-suffix="&ndash;3">2&ndash;3</strong><span>names in a typical AI answer</span></li>
+      <li><strong data-why-stat="0" data-suffix="">0</strong><span>ad units inside an AI answer</span></li>
     </ul>
 
     <div class="why__lab" data-why-lab>
@@ -2247,7 +2247,7 @@ import GlassNav from '../components/GlassNav.astro';
             <li data-why-row><b class="mono">Deliverable</b><span>Installed systems and measured outcomes</span></li>
             <li data-why-row><b class="mono">When you leave</b><span>Your engine keeps working &mdash; you own it</span></li>
             <li data-why-row><b class="mono">AI</b><span>The architecture itself, trained on your data</span></li>
-            <li data-why-row><b class="mono">Accountable to</b><span>Pipeline, win rate, revenue per account</span></li>
+            <li data-why-row><b class="mono">Accountable to</b><span>Share of Answer, accuracy, attributed enquiries</span></li>
           </ul>
         </article>
       </div>
@@ -2319,7 +2319,7 @@ import GlassNav from '../components/GlassNav.astro';
   <div class="faq__inner">
     <div class="faq__head">
       <p class="faq__eyebrow mono" data-faq-in>Before you ask</p>
-      <h2 class="faq__h2" data-faq-in>Questions founders<br />actually ask.</h2>
+      <h2 class="faq__h2" data-faq-in>Questions we<br />actually get.</h2>
     </div>
     <div class="faq__list" data-faq-in>
       {FAQ.map((f) => (
@@ -2379,7 +2379,7 @@ import GlassNav from '../components/GlassNav.astro';
     <a class="wcta__pill" href="/book" data-wcta-in>Book a call
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
-    <p class="wcta__meta mono" data-wcta-in>Built for seed&ndash;Series B SaaS &middot; $1M&ndash;$20M ARR</p>
+    <p class="wcta__meta mono" data-wcta-in>For any company AI talks about &middot; every category</p>
   </div>
 </section>
 </main>
@@ -3300,19 +3300,19 @@ import GlassNav from '../components/GlassNav.astro';
         cost: '34% share of answer vs 66% for competitors.',
       },
       outbound: {
-        cat: 'Outbound', title: 'You emailed 10,000 people. 120 replied.',
-        body: 'At any moment about 95% of your market is not buying anything. Send to all of them and a 1.2% reply rate isn\u2019t a copywriting failure \u2014 it\u2019s close to the mathematical ceiling. AI made it free for everyone to send more, so buyers now dismiss outreach by category before they read a word of it. Volume was never the strategy; it was a substitute for knowing who was ready.',
-        cost: '1.2% reply rate \u00b7 95% of the list was never buying.',
+        cat: 'Demand', title: 'The real questions have no search volume.',
+        body: 'Buyers ask assistants longer, more decisive questions than they ever typed into a search box \u2014 about risk, timing and fit. None of it registers in a keyword tool, so content plans keep aiming at last year\u2019s queries while the questions that actually decide the purchase go unanswered by anyone.',
+        cost: 'Zero search volume \u00b7 the decision happens anyway.',
       },
       pipeline: {
-        cat: 'Pipeline', title: 'The quarter always ends with \u201cit slipped.\u201d',
-        body: 'When pipeline isn\u2019t built on signal and cadence, forecasting is hope. Deals \u201cslip\u201d because nothing was engineered to move them on time \u2014 or to flag them the moment they stall. By the time the number misses, it\u2019s already too late to fix.',
-        cost: 'Pipeline coverage down 28% quarter over quarter.',
+        cat: 'Accuracy', title: 'AI answers questions about you \u2014 wrongly.',
+        body: 'Engines assemble your brand from whatever they can verify: stale listings, old articles, third-party profiles nobody maintains. When the sources disagree, the answer hedges, goes stale, or names a competitor whose record is cleaner \u2014 and it repeats the error to every buyer who asks.',
+        cost: 'A wrong fact keeps repeating for weeks once it lands.',
       },
       stall: {
-        cat: 'Deals', title: 'Deals don\u2019t die. They go quiet.',
-        body: 'Your most expensive competitor isn\u2019t another vendor \u2014 it\u2019s no decision. Win rates fell from 29% to 19% in a single year while cycles stretched past six months. A median of thirteen stakeholders now sit in the room, security review alone eats weeks, and nobody on your side owns the moment a deal goes silent.',
-        cost: '89% of sellers report deals stalling into no-decision.',
+        cat: 'Trust', title: 'Engines cite sources. Not brands.',
+        body: 'A claim that appears only on your own site is a marketing claim. The same figure in a registry, a review platform or trade press becomes a fact worth repeating. Most invisible brands are not under-published \u2014 they are under-corroborated, and no volume of new content fixes that.',
+        cost: 'Corroboration moves answers. Volume does not.',
       },
       trust: {
         cat: 'Trust', title: 'Buyers trust reviews. Your content ranks last.',
@@ -3321,16 +3321,16 @@ import GlassNav from '../components/GlassNav.astro';
         stat: ['Dead last', 'where vendor content ranks'],
       },
       expansion: {
-        cat: 'Expansion', title: 'You\u2019re buying growth at twice the price.',
-        body: 'Expansion revenue costs roughly half what new-customer acquisition does, and above $50M ARR it is the majority of new ARR. Yet almost every GTM system is pointed at logos you don\u2019t have instead of accounts you already won. The cheaper half of your growth is the half nobody is running.',
-        cost: 'Roughly 2\u00d7 the cost, for the harder revenue.',
+        cat: 'Attribution', title: 'The AI channel converts. Unattributed.',
+        body: 'Assistant conversations pass no referrer, so the buyers AI sends you land in \u201cdirect\u201d and the decision that caused the visit stays invisible. Budgets keep flowing to channels whose numbers are merely easier to read, while the channel producing the best-converting visitors gets credited to nothing.',
+        cost: 'Your best channel, filed under \u201cdirect.\u201d',
         stat: ['2\u00d7', 'the cost of expansion revenue'],
       },
       pricing: {
-        cat: 'Pricing', title: 'Your pricing page is a guess nobody tested.',
-        body: '75% of B2B software companies changed pricing or packaging in the past year. Hybrid models jumped from 25% to 37% in twelve months and AI credits are growing fast. Almost none of it is tested against real conversion, and almost nobody has a communications plan for the change \u2014 so the number on the page stays a hypothesis.',
-        cost: 'Repricing without evidence is repricing on vibes.',
-        stat: ['75%', 'repriced in the last year'],
+        cat: 'Readability', title: 'Your facts live where machines can\u2019t read.',
+        body: 'Prices in PDFs, claims inside images, specifics behind forms. An engine asked a factual question about you has three options: state a specific it can read, hedge, or recommend the competitor whose numbers it can quote. It picks the third, every time \u2014 and the gate captures fewer leads than the answer loses.',
+        cost: 'Unreadable facts are answered with someone else\u2019s.',
+        stat: ['0', 'facts engines can quote'],
       },
       reporting: {
         cat: 'Reporting', title: 'Six tools. Zero answers.',
@@ -3928,13 +3928,13 @@ import GlassNav from '../components/GlassNav.astro';
 
     /* ── ambient loop 4 · featured case study rotates ── */
     const CASES = [
-      { logo: 'AA', name: 'Acme AI', sector: 'B2B SaaS', m: [42, 31, 26],
+      { logo: 'AA', name: 'Acme AI', sector: 'Software', m: [42, 31, 26],
         d: 'M2 48 30 42 58 44 86 32 114 35 142 22 170 26 198 13 238 6' },
-      { logo: 'FL', name: 'Finova Labs', sector: 'Fintech', m: [37, 28, 31],
+      { logo: 'FL', name: 'Finova Labs', sector: 'Finance', m: [37, 28, 31],
         d: 'M2 50 30 46 58 38 86 40 114 28 142 30 170 19 198 20 238 9' },
-      { logo: 'DC', name: 'DataCove', sector: 'Data infra', m: [51, 34, 22],
+      { logo: 'DC', name: 'DataCove', sector: 'Healthcare', m: [51, 34, 22],
         d: 'M2 46 30 38 58 40 86 27 114 30 142 18 170 21 198 11 238 4' },
-      { logo: 'NX', name: 'Nexora', sector: 'AI-native', m: [45, 29, 24],
+      { logo: 'NX', name: 'Nexora', sector: 'E-commerce', m: [45, 29, 24],
         d: 'M2 52 30 44 58 46 86 34 114 26 142 27 170 16 198 12 238 7' },
     ];
     let ci = 0;
@@ -4112,8 +4112,8 @@ import GlassNav from '../components/GlassNav.astro';
     /* ── loop 1 · status pill ── */
     const STATUSES = [
       'Monitoring plan performance…', 'Credit burn updated…',
-      '3 accounts ready to expand…', 'Variant B reaching significance…',
-      'Renewal window opening…', 'Expansion campaign queued…', 'Usage spike detected…',
+      '3 corrections propagating…', 'Variant B reaching significance…',
+      'Agent crawl detected…', 'Attribution report queued…', 'Citation spike detected…',
     ];
     const statusEl = q('[data-pr-status]');
     let si = 0;
@@ -4174,12 +4174,12 @@ import GlassNav from '../components/GlassNav.astro';
     burnTo(84, 'Renewal window opens in ~2 weeks');
     burnTo(91, 'Top-up recommended — CS notified');
     burnTo(24, 'Credit top-up purchased · cycle reset', 1.1);
-    burnTo(78, 'Renewal window opens in ~3 weeks');
+    burnTo(78, 'Next full sample in ~3 weeks');
 
     /* ── loop 5 · expansion radar rotates accounts ── */
     const PLAYS = [
       { logo: 'AA', name: 'Acme AI', sig: 'Usage ↑ 62%',
-        play: 'Recommended play: propose annual plan at renewal.',
+        play: 'Recommended play: pitch the data story to the cited press.',
         d: 'M2 50 30 47 58 42 86 43 114 34 142 30 170 24 198 16 238 7' },
       { logo: 'FL', name: 'Finova Labs', sig: 'Credits 91% burned',
         play: 'Recommended play: offer top-up pack before the cycle ends.',
@@ -4370,9 +4370,9 @@ import GlassNav from '../components/GlassNav.astro';
 
     /* ── loop 3 · the intelligence line retypes, crediting each module ── */
     const INSIGHTS = [
-      'Pipeline grew 24% this month. Largest driver: 14 accounts Signals flagged after funding and hiring events.',
-      'Security reviews are closing 8 days faster since Proof shipped the trust center and questionnaire kit.',
-      'NRR reached 114%. Pricing’s expansion plays converted 7 usage-ready accounts to annual plans.',
+      'Attributed enquiries grew 24% this month. Largest driver: 14 questions Demand flagged and Visibility answered.',
+      'Answer accuracy reached 96% since Trust traced the stale claims to their sources and fixed them there.',
+      'AI-attributed pipeline reached $284K. Analytics tied 38 enquiries to answers this month.',
       'Share of Answer rose 12 points — Visibility’s citations now surface in 3 of 5 category questions.',
     ];
     let ii = 0;
