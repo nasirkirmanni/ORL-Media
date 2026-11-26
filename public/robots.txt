@@ -1,4 +1,4 @@
-# ORL Media
+# Mathyra
 # Crawling is welcome — being found and cited is the entire thesis.
 
 User-agent: *

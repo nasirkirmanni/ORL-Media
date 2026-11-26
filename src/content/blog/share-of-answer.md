@@ -42,4 +42,4 @@ One anonymized arc from our own book: 34% → 61% in ninety days, with the large
 
 Whoever owns Share of Answer owns the earliest moment of the deal. Assign it, baseline it, report it next to pipeline — because within a quarter or two, it *is* pipeline.
 
-ORL's Visibility Engine runs this loop as managed infrastructure: automated tracking across engines, competitor benchmarks, and a prioritized fix list every month. But whether you run it with us or build it in a spreadsheet, run it. The answer is being written either way.
+Mathyra's Visibility Engine runs this loop as managed infrastructure: automated tracking across engines, competitor benchmarks, and a prioritized fix list every month. But whether you run it with us or build it in a spreadsheet, run it. The answer is being written either way.

@@ -45,7 +45,7 @@ Churn is not an event. It's a sequence — and every step emits a signal:
 
 Retention infrastructure means wiring those sources into one composite health score per account, trending it, and alerting *inside the intervention window* — 60 to 90 days before renewal, while an executive check-in and a resolved ticket queue can still change the outcome. The same pipes catch the inverse signals: usage up 60%, new seats added, a team adopting a second workflow. That's your expansion pipeline, detected instead of hoped for.
 
-This is exactly what ORL's Retention Engine installs: product, support, and CRM signals unified into account health, churn-risk alerts with recommended actions, and the save measured in ARR. One flagged account — usage down 42%, three unresolved tickets, engagement down 28% — is $48,000 of ARR that either gets a phone call this week or a cancellation notice next quarter.
+This is exactly what Mathyra's Retention Engine installs: product, support, and CRM signals unified into account health, churn-risk alerts with recommended actions, and the save measured in ARR. One flagged account — usage down 42%, three unresolved tickets, engagement down 28% — is $48,000 of ARR that either gets a phone call this week or a cancellation notice next quarter.
 
 ## The uncomfortable conclusion
 

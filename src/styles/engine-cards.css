@@ -192,7 +192,7 @@
 .ecv__rank { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.6rem; border-radius: 10px; }
 .ecv__rank--top { background: color-mix(in srgb, var(--ca) 10%, transparent); border: 1px solid color-mix(in srgb, var(--ca) 24%, transparent); }
 .ecv__rk { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.72rem; color: var(--ink-3); width: 0.9rem; }
-.ecv__logo { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: #fff; border: 1px solid var(--rule); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.42rem; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); line-height: 1; text-align: center; }
+.ecv__logo { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; background: #fff; border: 1px solid var(--rule); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.34rem; font-weight: 700; letter-spacing: 0.02em; color: var(--ink); line-height: 1; text-align: center; }
 .ecv__rname { font-size: 0.78rem; font-weight: 600; color: var(--ink); }
 .ecv__rdesc { font-size: 0.62rem; line-height: 1.35; color: var(--ink-3); }
 .ecv__rmetric { margin-left: auto; text-align: right; }

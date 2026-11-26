@@ -8,7 +8,7 @@
    ───────────────────────────────────────────────────────────── */
 
 export const SITE = 'https://www.mathyra.com';
-export const SITE_NAME = 'ORL Media';
+export const SITE_NAME = 'Mathyra';
 
 const abs = (path: string) => new URL(path, SITE).href;
 
@@ -79,9 +79,14 @@ const prune = (node: any): any => {
 const FOUNDER_NAME = 'TODO — Founder Full Name';
 export const FOUNDER_READY = !FOUNDER_NAME.includes('TODO');
 
-/* The ORL wordmark, shipped 2026-07-22. Same artwork as the favicon set at
-   the site root — one mark, one file, so the icon Google shows beside a
-   result and the logo it reads from this graph cannot drift apart. */
+/* ⚠ TODO(brand) — THE ARTWORK STILL READS "ORL".
+
+   orl-mark-512.png was drawn 2026-07-22, before the 2026-11 rename, and the
+   favicon set at the site root is the same mark. The caption below is
+   SITE_NAME, so until these files are redrawn this node hands engines a logo
+   whose pixels contradict its own label. Replace the PNGs in place — one
+   mark, one file, so the icon Google shows beside a result and the logo it
+   reads from this graph cannot drift apart. */
 const LOGO_PATH: string | null = '/logos/orl-mark-512.png';
 const LOGO_SIZE = { width: 512, height: 512 };
 const LOGO = LOGO_PATH
@@ -98,7 +103,7 @@ const LOGO = LOGO_PATH
 /* The human behind the work.
 
    Answer engines weight named, credentialed authors far more than a
-   faceless brand byline — this node is what turns "ORL Media says"
+   faceless brand byline — this node is what turns "Mathyra says"
    into "<name>, <title>, says". It is the single highest-leverage
    addition to this graph.
 
@@ -110,7 +115,7 @@ export const person = () => ({
   // TODO(orl): real full name, spelled as it appears on LinkedIn —
   // engines match the string across sources to resolve the entity.
   name: FOUNDER_NAME,
-  // TODO(orl): real title, e.g. 'Founder & Principal, ORL Media'.
+  // TODO(orl): real title, e.g. 'Founder & Principal, Mathyra'.
   jobTitle: 'TODO — Job Title',
   // TODO(orl): 1–2 sentence bio. Lead with the credential that makes
   // this person worth quoting on GTM/AEO — years in-market, categories
@@ -134,7 +139,7 @@ export const organization = () => ({
   name: SITE_NAME,
   url: SITE,
   description:
-    'ORL Media installs answer engine optimization systems for any company AI talks about — answer visibility, conversation demand, brand trust, and AI-channel analytics on one layer.',
+    'Mathyra installs answer engine optimization systems for any company AI talks about — answer visibility, conversation demand, brand trust, and AI-channel analytics on one layer.',
   slogan: 'We don’t run your marketing. We install the machine.',
   knowsAbout: [
     'Answer engine optimization',
@@ -151,10 +156,10 @@ export const organization = () => ({
   // TODO(orl): replace all four with real profile URLs. DELETE any
   // line for a profile that doesn't exist yet.
   sameAs: [
-    'https://www.linkedin.com/company/TODO-orl-media/',
-    'https://www.crunchbase.com/organization/TODO-orl-media',
-    'https://www.g2.com/sellers/TODO-orl-media',
-    'https://x.com/TODO-orl-media',
+    'https://www.linkedin.com/company/TODO-mathyra/',
+    'https://www.crunchbase.com/organization/TODO-mathyra',
+    'https://www.g2.com/sellers/TODO-mathyra',
+    'https://x.com/TODO-mathyra',
   ],
   /* logo/image ship together or not at all — an ImageObject pointing at a
      missing file is a broken claim, and a dangling {'@id': LOGO_ID} image
@@ -185,11 +190,12 @@ export const website = () => ({
   '@id': WEBSITE_ID,
   url: SITE,
   name: SITE_NAME,
-  /* "ORL Media" is not a unique string — it collides with OREL Media UG
-     (Stuttgart) and ORL Creative (Orlando), and bare "ORL" is the medical
-     abbreviation. alternateName gives the engine the domain-qualified form
-     to reconcile against, which is the one variant nobody else owns. */
-  alternateName: 'ORL Media Agency',
+  /* The former name, kept deliberately. Everything published, linked and
+     cited before the 2026-11 rename says "ORL Media", and alternateName is
+     how an engine reconciles that history with the renamed entity instead
+     of treating Mathyra as a brand with no past. Remove it once the old
+     name stops appearing in citations. */
+  alternateName: 'ORL Media',
   publisher: { '@id': ORG_ID },
   inLanguage: 'en-US',
 });
@@ -257,7 +263,7 @@ export const service = (s: {
 }) => ({
   '@type': 'Service',
   '@id': `${abs(s.path)}#service`,
-  name: `ORL ${s.name}`,
+  name: `Mathyra ${s.name}`,
   serviceType: s.name,
   description: s.description,
   url: abs(s.path),

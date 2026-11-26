@@ -1,4 +1,4 @@
-# Pricing — ORL Media
+# Pricing — Mathyra
 
 <!-- TODO(orl): three values below need your confirmation before this is
      accurate. They are marked "TODO — confirm" inline. Everything else on
@@ -17,7 +17,7 @@
 
 ## Summary
 
-ORL Media does not publish fixed package prices. Every engagement is scoped on a call and priced as a flat monthly retainer matched to the modules and volume required. There is one fixed-scope, one-time entry product — the AI Visibility Audit — and four subscription systems that can be bought individually or together.
+Mathyra does not publish fixed package prices. Every engagement is scoped on a call and priced as a flat monthly retainer matched to the modules and volume required. There is one fixed-scope, one-time entry product — the AI Visibility Audit — and four subscription systems that can be bought individually or together.
 
 ## Entry point — AI Visibility Audit
 
@@ -67,7 +67,7 @@ Each system is a flat monthly retainer, scoped on the call.
 
 ## Engagement bands
 
-TODO — confirm these may be published as pricing. Taken verbatim from the "Monthly growth budget" field on the booking form, so they reflect the budget ranges ORL Media works within:
+TODO — confirm these may be published as pricing. Taken verbatim from the "Monthly growth budget" field on the booking form, so they reflect the budget ranges Mathyra works within:
 
 | Band | Monthly |
 |------|---------|

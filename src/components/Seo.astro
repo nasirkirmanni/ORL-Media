@@ -38,7 +38,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const SITE_NAME = 'ORL Media';
+const SITE_NAME = 'Mathyra';
 
 /* Astro.site is set in astro.config.mjs; fall back to the URL origin so a
    misconfigured site key can never emit a broken canonical. */
@@ -53,7 +53,7 @@ const ogImage = image ? new URL(image, base).href : undefined;
 {/* Feed autodiscovery — how readers, aggregators and several AI crawlers
     find the journal without being told it exists. Site-wide, not just on
     /blog/, because that is the convention clients look for. */}
-<link rel="alternate" type="application/rss+xml" title="The ORL Journal" href={new URL('/rss.xml', base).href} />
+<link rel="alternate" type="application/rss+xml" title="The Mathyra Journal" href={new URL('/rss.xml', base).href} />
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
 {/* Brand mark. Google will only render an icon beside a result when the site

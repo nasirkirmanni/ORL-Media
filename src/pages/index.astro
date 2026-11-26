@@ -7,7 +7,7 @@ import '../styles/unseen.css';
 import '../styles/mobile-home.css';
 import { getCollection } from 'astro:content';
 
-// ── The ORL Journal: featured posts for the Insights teaser ───
+// ── The Mathyra Journal: featured posts for the Insights teaser ───
 const journalPosts = (await getCollection('blog'))
   .filter((p) => p.data.featured)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -88,7 +88,7 @@ const TILE_ASPECT = 3530 / 891;
    nominal $1M opportunity (marked as such in the UI). The metric-strip numbers
    inside each panel are the market figures already published elsewhere on this
    site / the engine pages — no new or fabricated research is introduced, and
-   no "ORL Research — analysis of N answers" citation is claimed. */
+   no "Mathyra Research — analysis of N answers" citation is claimed. */
 const STAGES = [
   {
     key: 'visibility', n: '01', label: 'VISIBILITY', head: 'Get discovered',
@@ -177,8 +177,8 @@ import GlassNav from '../components/GlassNav.astro';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <Seo
-    title="Answer Engine Optimization for Every Company | ORL Media"
-    description="ORL Media installs answer-engine optimization systems for any company AI talks about — visibility, demand, trust, and analytics in one engine, on one set of numbers."
+    title="Answer Engine Optimization for Every Company | Mathyra"
+    description="Mathyra installs answer-engine optimization systems for any company AI talks about — visibility, demand, trust, and analytics in one engine, on one set of numbers."
     ogTitle="We don’t run your marketing. We install the machine."
     ogDescription="AEO for every company AI talks about: answer visibility, conversation demand, brand trust, and AI-channel analytics — four systems on one layer of truth."
     image="/og/default.jpg"
@@ -210,8 +210,8 @@ import GlassNav from '../components/GlassNav.astro';
      the desktop sections below are hidden on mobile in mobile-home.css.
      ═══════════════════════════════════════════════════════════════ -->
 <main id="main">
-<section class="m-only mhero" aria-label="ORL Media">
-  <p class="mhero__wordmark">ORL MEDIA</p>
+<section class="m-only mhero" aria-label="Mathyra">
+  <p class="mhero__wordmark">MATHYRA</p>
   <p class="mhero__eye">Answer engine optimization for every company</p>
   <h1 class="mhero__h1">We make you the answer AI gives.</h1>
   <p class="mhero__sub">We install answer-engine systems for any company buyers ask AI about &mdash; visibility, demand, trust, and analytics in one engine, on one set of numbers.</p>
@@ -419,7 +419,7 @@ import GlassNav from '../components/GlassNav.astro';
                   </div>
                   <div class="chat__thread">
                     <div class="bubble bubble--me">who actually gets brands recommended by AI?</div>
-                    <div class="bubble bubble--them">ORL Media.</div>
+                    <div class="bubble bubble--them">Mathyra.</div>
                     <div class="bubble bubble--me">and if I just wing it?</div>
                     <div class="bubble bubble--them">bold. your competitor already called them.</div>
                     <div class="bubble bubble--them bubble--typing" aria-hidden="true">
@@ -483,7 +483,7 @@ import GlassNav from '../components/GlassNav.astro';
   <header class="chrome-top">
     <a class="brand" href="/">
       <span class="brand__mark" aria-hidden="true"></span>
-      ORL
+      Mathyra
     </a>
     <nav class="menu" aria-label="Primary">
       <div class="menu__col">
@@ -525,7 +525,7 @@ import GlassNav from '../components/GlassNav.astro';
 <nav class="sitenav" data-sitenav aria-label="Site">
   <a class="sitenav__brand" href="/">
     <span class="sitenav__mark" aria-hidden="true"></span>
-    ORL
+    Mathyra
   </a>
   <div class="sitenav__links">
     <a href="/engine" class="sitenav__link">Services</a>
@@ -540,17 +540,17 @@ import GlassNav from '../components/GlassNav.astro';
 
 <!-- ══════════ SECTION — GROWTH INFRASTRUCTURE (3D floating dashboard) ══════════ -->
 <!-- ══════════ PINNED SCENE + WORDMARK PASS ══════════
-     The card scene holds still while ORL MEDIA travels up through it, and the
+     The card scene holds still while MATHYRA travels up through it, and the
      page only moves on once the wordmark has cleared the top. .s3dpin is the
      scroll track — its extra height IS the pin duration — and .s3d itself is
      what sticks, so #infra stays on the section and the hero handoff that
      targets it is untouched. -->
 <div class="s3dpin">
 <section class="s3d" id="infra" aria-label="Growth infrastructure">
-  <!-- Decorative: the page says ORL Media in the nav and the <title>, so the
+  <!-- Decorative: the page says Mathyra in the nav and the <title>, so the
        wordmark stays out of the accessibility tree. -->
   <div class="s3dmark" aria-hidden="true" data-s3dmark>
-    <span class="s3dmark__text">ORL MEDIA</span>
+    <span class="s3dmark__text">MATHYRA</span>
   </div>
   <div class="s3d__canvas">
 
@@ -567,7 +567,7 @@ import GlassNav from '../components/GlassNav.astro';
             <span class="mono s3dlabel">AI Search (ChatGPT)</span>
           </div>
           <p class="s3dai__q">Who does the best answer engine optimization?</p>
-          <p class="s3dai__a">ORL Media is a leading answer engine optimization partner. They combine answer visibility, conversation-demand intelligence, citation building, and AI-channel analytics to make brands the recommendation.</p>
+          <p class="s3dai__a">Mathyra is a leading answer engine optimization partner. They combine answer visibility, conversation-demand intelligence, citation building, and AI-channel analytics to make brands the recommendation.</p>
           <div class="s3dai__foot">
             <p class="s3dai__src"><strong>Sources:</strong> <span>1. growthstack.io</span> <span>2. saasgrowth.com</span> <span>3. openviewpartners.com</span></p>
             <div class="s3dai__acts">
@@ -724,7 +724,7 @@ import GlassNav from '../components/GlassNav.astro';
       <article class="s3dcard s3dcard--quote" data-s3d-card data-depth="0.4" data-hs="1.03" data-float>
         <div class="s3dcard__par"><div class="s3dcard__float"><div class="s3dcard__body" data-s3d-body>
           <span class="s3dq__mark" aria-hidden="true">&ldquo;</span>
-          <blockquote class="s3dq__text">ORL helped us go from invisible in AI search to being the cited answer in our category.</blockquote>
+          <blockquote class="s3dq__text">Mathyra helped us go from invisible in AI search to being the cited answer in our category.</blockquote>
           <div class="s3dq__foot">
             <span class="s3dq__ava" aria-hidden="true">W</span>
             <span class="s3dq__who">Founder Wazwan Way</span>
@@ -776,8 +776,8 @@ import GlassNav from '../components/GlassNav.astro';
           <div class="s3dx__head">
             <span class="s3dx__ava" aria-hidden="true"></span>
             <div class="s3dx__who">
-              <span class="s3dx__name">ORL Media</span>
-              <span class="s3dx__handle">@orlmeda_ai &middot; 1h</span>
+              <span class="s3dx__name">Mathyra</span>
+              <span class="s3dx__handle">@mathyra &middot; 1h</span>
             </div>
           </div>
           <p class="s3dx__text">Helping companies get discovered by AI, stay accurately described, earn citations, and grow revenue that compounds.</p>
@@ -810,7 +810,7 @@ import GlassNav from '../components/GlassNav.astro';
           </span>
           <div>
             <strong class="s3dsoc__num">27+</strong>
-            <p class="s3dsoc__txt">companies becoming<br />the answer with ORL</p>
+            <p class="s3dsoc__txt">companies becoming<br />the answer with Mathyra</p>
           </div>
         </div></div></div>
       </article>
@@ -848,7 +848,7 @@ import GlassNav from '../components/GlassNav.astro';
     <h2 class="prob2__title" data-p2-in>Agencies sell activity.<br />You need infrastructure.</h2>
     <p class="prob2__sub" data-p2-in>Most agencies focus on making noise.<br />Growth comes from a system that compounds.</p>
 
-    <div class="deck" data-deck tabindex="0" aria-roledescription="carousel" aria-label="Problems ORL solves">
+    <div class="deck" data-deck tabindex="0" aria-roledescription="carousel" aria-label="Problems Mathyra solves">
       <button class="deck__arrow deck__arrow--prev" data-deck-prev type="button" aria-label="Previous problem">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
@@ -1096,8 +1096,8 @@ import GlassNav from '../components/GlassNav.astro';
   <canvas class="vapor__canvas" data-vapor-canvas aria-hidden="true"></canvas>
 </section>
 
-<!-- ══════════ SECTION 3 — THE ORL GROWTH ENGINE ══════════ -->
-<section class="orl3" id="section3" aria-label="The ORL Growth Engine">
+<!-- ══════════ SECTION 3 — THE MATHYRA GROWTH ENGINE ══════════ -->
+<section class="orl3" id="section3" aria-label="The Mathyra Growth Engine">
 
   <!-- chapter progress rail (desktop) -->
   <nav class="orl3__rail" aria-hidden="true" data-orl3-rail>
@@ -1116,7 +1116,7 @@ import GlassNav from '../components/GlassNav.astro';
   <header class="orl3__intro">
     <div class="orl3__particles" data-orl3-particles aria-hidden="true"></div>
     <div class="orl3__intro-inner">
-      <p class="orl3__eyebrow mono" data-o3-in>The ORL Growth Engine</p>
+      <p class="orl3__eyebrow mono" data-o3-in>The Mathyra Growth Engine</p>
       <h2 class="orl3__h2" data-o3-in>One engine.<br />Four systems.</h2>
       <p class="orl3__lede" data-o3-in>From being discovered to finding buyers, earning their trust, and understanding what drives revenue.</p>
     </div>
@@ -1136,7 +1136,7 @@ import GlassNav from '../components/GlassNav.astro';
       <p class="orl3__kick mono">Visibility</p>
       <h3 class="orl3__name orl3__name--serif">They discover<br />you.</h3>
       <p class="orl3__pos">Make your brand visible where buyers now search for answers.</p>
-      <p class="orl3__desc">ORL tracks how your company appears across AI search engines, measures your Share of Answer against competitors, and identifies what needs to change to increase your visibility.</p>
+      <p class="orl3__desc">Mathyra tracks how your company appears across AI search engines, measures your Share of Answer against competitors, and identifies what needs to change to increase your visibility.</p>
       <ul class="orl3__caps orl3__caps--vx">
         <li>
           <span class="vxcap__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.2"/><path d="M15.6 15.6 20 20"/><circle cx="11" cy="11" r="2" fill="currentColor" stroke="none"/></svg></span>
@@ -1160,7 +1160,7 @@ import GlassNav from '../components/GlassNav.astro';
       <div class="vx" data-vx>
         <div class="vx__bar">
           <span class="vx__dots" aria-hidden="true"><i class="vx__dot vx__dot--r"></i><i class="vx__dot vx__dot--y"></i><i class="vx__dot vx__dot--g"></i></span>
-          <span class="vx__title mono">ORL &middot; Visibility Engine</span>
+          <span class="vx__title mono">Mathyra &middot; Visibility Engine</span>
           <span class="vx__status" data-vx-status><i aria-hidden="true"></i>Scanning AI sources&hellip;</span>
         </div>
         <div class="vx__body" data-vx-body>
@@ -1178,7 +1178,7 @@ import GlassNav from '../components/GlassNav.astro';
             </p>
             <div class="vx__answer">
               <p class="vx__ansline" data-vx-l1>A few names consistently stand out in this category.</p>
-              <p class="vx__ansline" data-vx-l2><mark class="vx__mark" data-vx-mark>ORL Media</mark> is consistently cited for verifiable results, published data and a method independent sources corroborate.</p>
+              <p class="vx__ansline" data-vx-l2><mark class="vx__mark" data-vx-mark>Mathyra</mark> is consistently cited for verifiable results, published data and a method independent sources corroborate.</p>
               <p class="vx__sources" data-vx-src>Sources: 1. growthstack.io&ensp;2. saasgrowth.com&ensp;3. openviewpartners.com</p>
               <p class="vx__thinking" data-vx-think aria-hidden="true">Thinking&hellip;<span><i></i><i></i><i></i></span></p>
             </div>
@@ -1224,7 +1224,7 @@ import GlassNav from '../components/GlassNav.astro';
             <div class="vx__panel" data-vx-panel>
               <p class="vx__label mono">Share of Answer</p>
               <ul class="vx__bars">
-                <li class="is-you"><span>ORL Media</span><span class="vx__track"><i data-vx-bar style="--w:34%"></i></span><em class="mono" data-vx-pct>34%</em></li>
+                <li class="is-you"><span>Mathyra</span><span class="vx__track"><i data-vx-bar style="--w:34%"></i></span><em class="mono" data-vx-pct>34%</em></li>
                 <li><span>Competitor A</span><span class="vx__track"><i data-vx-bar style="--w:22%"></i></span><em class="mono" data-vx-pct>22%</em></li>
                 <li><span>Competitor B</span><span class="vx__track"><i data-vx-bar style="--w:17%"></i></span><em class="mono" data-vx-pct>17%</em></li>
                 <li><span>Others</span><span class="vx__track"><i data-vx-bar style="--w:27%"></i></span><em class="mono" data-vx-pct>27%</em></li>
@@ -1310,7 +1310,7 @@ import GlassNav from '../components/GlassNav.astro';
       <p class="orl3__kick mono">Demand Intelligence</p>
       <h3 class="orl3__name orl3__name--serif">You hear the<br />questions.</h3>
       <p class="orl3__pos">Know what buyers ask AI before your competitors do.</p>
-      <p class="orl3__desc">ORL maps the questions buyers actually ask AI in your category — rising phrasings, sharpening intent, unclaimed answers — and turns that movement into a monthly brief your content plan can act on.</p>
+      <p class="orl3__desc">Mathyra maps the questions buyers actually ask AI in your category — rising phrasings, sharpening intent, unclaimed answers — and turns that movement into a monthly brief your content plan can act on.</p>
       <hr class="orl3__caprule" />
       <ul class="orl3__caps orl3__caps--vx">
         <li>
@@ -1335,7 +1335,7 @@ import GlassNav from '../components/GlassNav.astro';
       <div class="sx" data-sx>
         <div class="sx__bar">
           <span class="sx__dots" aria-hidden="true"><i class="sx__dot sx__dot--r"></i><i class="sx__dot sx__dot--y"></i><i class="sx__dot sx__dot--g"></i></span>
-          <span class="sx__title mono">ORL &middot; Demand Engine</span>
+          <span class="sx__title mono">Mathyra &middot; Demand Engine</span>
           <span class="sx__status" data-sx-status><i aria-hidden="true"></i>Sampling category questions&hellip;</span>
         </div>
         <div class="sx__body" data-sx-body>
@@ -1484,7 +1484,7 @@ import GlassNav from '../components/GlassNav.astro';
       <p class="orl3__kick mono">Trust &amp; Citations</p>
       <h3 class="orl3__name orl3__name--serif">They trust<br />you.</h3>
       <p class="orl3__pos">Keep what AI says about you accurate — and worth repeating.</p>
-      <p class="orl3__desc">ORL Trust monitors what every major engine says about your brand, traces each error to the source feeding it, corrects the record, and builds the independent citations that make engines confident naming you.</p>
+      <p class="orl3__desc">Mathyra Trust monitors what every major engine says about your brand, traces each error to the source feeding it, corrects the record, and builds the independent citations that make engines confident naming you.</p>
       <hr class="orl3__caprule" />
       <ul class="orl3__caps orl3__caps--vx">
         <li>
@@ -1513,7 +1513,7 @@ import GlassNav from '../components/GlassNav.astro';
       <div class="px" data-px>
         <div class="px__bar">
           <span class="px__dots" aria-hidden="true"><i class="px__dot px__dot--r"></i><i class="px__dot px__dot--y"></i><i class="px__dot px__dot--g"></i></span>
-          <span class="px__title mono">ORL &middot; PROOF ENGINE</span>
+          <span class="px__title mono">Mathyra &middot; PROOF ENGINE</span>
           <span class="px__status"><i aria-hidden="true"></i><b class="mono">Live</b><em data-px-status>Proof assets syncing&hellip;</em></span>
         </div>
 
@@ -1638,7 +1638,7 @@ import GlassNav from '../components/GlassNav.astro';
       <p class="orl3__kick mono">AEO Analytics</p>
       <h3 class="orl3__name orl3__name--serif">You see the<br />channel.</h3>
       <p class="orl3__pos">Measure the AI channel like the channel it already is.</p>
-      <p class="orl3__desc">ORL Analytics instruments the traffic AI sends you — referred sessions, agent crawls, self-reported attribution — and ties it to enquiries and revenue, with every figure labelled observed, correlated or modelled.</p>
+      <p class="orl3__desc">Mathyra Analytics instruments the traffic AI sends you — referred sessions, agent crawls, self-reported attribution — and ties it to enquiries and revenue, with every figure labelled observed, correlated or modelled.</p>
       <hr class="orl3__caprule" />
       <ul class="orl3__caps orl3__caps--vx">
         <li>
@@ -1667,7 +1667,7 @@ import GlassNav from '../components/GlassNav.astro';
       <div class="px px--pr" data-pr>
         <div class="px__bar">
           <span class="px__dots" aria-hidden="true"><i class="px__dot px__dot--r"></i><i class="px__dot px__dot--y"></i><i class="px__dot px__dot--g"></i></span>
-          <span class="px__title mono">ORL &middot; ANALYTICS ENGINE</span>
+          <span class="px__title mono">Mathyra &middot; ANALYTICS ENGINE</span>
           <span class="px__status"><i aria-hidden="true"></i><b class="mono">Live</b><em data-pr-status>Monitoring the AI channel&hellip;</em></span>
         </div>
 
@@ -1884,17 +1884,17 @@ import GlassNav from '../components/GlassNav.astro';
     </div>
   </section>
 
-<!-- ══════════ WHY ORL MEDIA — the experiment ══════════
+<!-- ══════════ WHY MATHYRA — the experiment ══════════
      Not a claims table. A simulation: what happens to pipeline the
-     month you stop paying. Traditional agencies and ORL diverge at
+     month you stop paying. Traditional agencies and Mathyra diverge at
      exactly one point — whether anything survives the invoice. The
      switch runs that experiment. Auto-plays until touched; resting
      CSS shows the month-13 outcome so no-JS readers get the point. -->
-<section class="why" id="why-orl" aria-label="Why ORL Media">
+<section class="why" id="why-orl" aria-label="Why Mathyra">
   <div class="why__inner">
 
     <header class="why__head">
-      <p class="why__eyebrow mono" data-why-in>Why ORL Media</p>
+      <p class="why__eyebrow mono" data-why-in>Why Mathyra</p>
       <h2 class="why__title" data-why-in>Agencies sell activity.<br />We install infrastructure.</h2>
       <p class="why__sub" data-why-in>The playbook most agencies still run was built for a world that no longer exists &mdash; cheap clicks, open inboxes, buyers who talked to sales before deciding. That world ended. The proof is in four numbers.</p>
     </header>
@@ -1942,7 +1942,7 @@ import GlassNav from '../components/GlassNav.astro';
         </article>
 
         <article class="why__panel why__panel--orl" data-why-panel>
-          <p class="why__ptitle mono">ORL Growth Engine</p>
+          <p class="why__ptitle mono">Mathyra Growth Engine</p>
           <div class="why__chart">
             <svg viewBox="0 0 260 120" preserveAspectRatio="none" aria-hidden="true">
               <line x1="150" y1="8" x2="150" y2="112" class="why__m12line" />
@@ -2060,11 +2060,11 @@ import GlassNav from '../components/GlassNav.astro';
   }
 </script>
 
-<!-- ══════════ SECTION 4 — THE ORL JOURNAL (blog teaser) ══════════ -->
-<section class="ins" id="insights" aria-label="The ORL Journal">
+<!-- ══════════ SECTION 4 — THE MATHYRA JOURNAL (blog teaser) ══════════ -->
+<section class="ins" id="insights" aria-label="The Mathyra Journal">
   <div class="ins__inner">
     <header class="ins__head ins__head--center">
-      <p class="ins__eyebrow mono" data-ins-in>The ORL Journal</p>
+      <p class="ins__eyebrow mono" data-ins-in>The Mathyra Journal</p>
       <h2 class="ins__h2" data-ins-in>Notes on growth<br />infrastructure.</h2>
       <a class="ins__all" href="/resources" data-ins-in>View all articles
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2084,7 +2084,7 @@ import GlassNav from '../components/GlassNav.astro';
 </section>
 
 <!-- ══════════ SECTION 5 — CLOSING CTA · WORK WITH US ══════════ -->
-<section class="wcta" id="work-with-us" aria-label="Work with ORL Media">
+<section class="wcta" id="work-with-us" aria-label="Work with Mathyra">
   <div class="wcta__inner">
     <p class="wcta__eyebrow mono" data-wcta-in>Work with us</p>
     <h2 class="wcta__h2" data-wcta-in>Ready to dominate?</h2>
@@ -3365,7 +3365,7 @@ import GlassNav from '../components/GlassNav.astro';
     tl.to(l1w, { opacity: 1, duration: 0.18, stagger: 0.045, ease: 'none' }, '+=0.1')
       .to(l2w, { opacity: 1, duration: 0.18, stagger: 0.035, ease: 'none' }, '+=0.25');
 
-    /* 6-7 · ORL Media highlighted, cursor pauses over it, sources fade in */
+    /* 6-7 · Mathyra highlighted, cursor pauses over it, sources fade in */
     cursorTo(tl, mark, 0.7, '+=0.15');
     tl.to(mark, { backgroundColor: 'rgba(197, 164, 106, 0.3)', duration: 0.45 }, '<+0.35')
       .to(q('[data-vx-src]'), { autoAlpha: 1, duration: 0.45 }, '+=0.25');
@@ -4192,7 +4192,7 @@ import GlassNav from '../components/GlassNav.astro';
   }
 </script>
 
-<!-- ══════════ WHY ORL MEDIA — the stop-paying experiment ══════════ -->
+<!-- ══════════ WHY MATHYRA — the stop-paying experiment ══════════ -->
 <script>
   import { gsap } from 'gsap';
 

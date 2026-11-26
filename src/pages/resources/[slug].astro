@@ -76,25 +76,25 @@ const CAT_COLOR: Record<string, string> = {
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 // service posts point readers at the matching module; others get the generic close.
-// 'Retention' stays a valid content category — ORL retired the Retain module in
+// 'Retention' stays a valid content category — Mathyra retired the Retain module in
 // July 2026, so those posts close on expansion revenue, not a service we don't sell.
 const CTA: Record<string, { t: string; s: string }> = {
   'AI Search': {
     t: 'See your Share of Answer.',
-    s: 'ORL Visibility tracks how AI answers your category’s buying questions — and what to fix first.',
+    s: 'Mathyra Visibility tracks how AI answers your category’s buying questions — and what to fix first.',
   },
   'Pipeline': {
     t: 'See how many buying windows are open right now.',
-    s: 'ORL Signals detects the accounts entering a buying window before they fill in a form.',
+    s: 'Mathyra Signals detects the accounts entering a buying window before they fill in a form.',
   },
   'Retention': {
     t: 'Expansion costs half what acquisition does.',
-    s: 'ORL Pricing turns packaging, usage, and expansion into revenue you can forecast.',
+    s: 'Mathyra Pricing turns packaging, usage, and expansion into revenue you can forecast.',
   },
 };
 const cta = CTA[post.data.category] ?? {
   t: 'Growth that compounds.',
-  s: 'ORL installs visibility, demand, trust, and analytics as one answer engine — on one set of numbers.',
+  s: 'Mathyra installs visibility, demand, trust, and analytics as one answer engine — on one set of numbers.',
 };
 import GlassNav from '../../components/GlassNav.astro';
 ---
@@ -104,7 +104,7 @@ import GlassNav from '../../components/GlassNav.astro';
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <Seo
-    title={`${post.data.seoTitle ?? post.data.title} | ORL Media`}
+    title={`${post.data.seoTitle ?? post.data.title} | Mathyra`}
     description={post.data.seoDescription ?? post.data.description}
     ogTitle={post.data.title}
     type="article"
@@ -135,7 +135,7 @@ import GlassNav from '../../components/GlassNav.astro';
 <nav class="sitenav sitenav--page is-visible" aria-label="Site">
   <a class="sitenav__brand" href="/">
     <span class="sitenav__mark" aria-hidden="true"></span>
-    ORL
+    Mathyra
   </a>
   <div class="sitenav__links">
     <a href="/engine" class="sitenav__link">Services</a>
@@ -151,7 +151,7 @@ import GlassNav from '../../components/GlassNav.astro';
       <p class="post__cat mono" style={`--cat:${CAT_COLOR[post.data.category]}`}><i aria-hidden="true"></i>{post.data.category} &middot; {post.data.readTime}</p>
       <h1 class="post__title">{post.data.title}</h1>
       <p class="post__desc">{post.data.description}</p>
-      <p class="post__meta mono">{fmt(post.data.date)} &middot; ORL Media</p>
+      <p class="post__meta mono">{fmt(post.data.date)} &middot; Mathyra</p>
     </header>
 
     <div class="prose">
@@ -160,7 +160,7 @@ import GlassNav from '../../components/GlassNav.astro';
   </article>
 
   {!post.data.hideCta && (
-    <aside class="post__cta" aria-label="Work with ORL">
+    <aside class="post__cta" aria-label="Work with Mathyra">
       <div>
         <p class="post__cta-t">{cta.t}</p>
         <p class="post__cta-s">{cta.s}</p>
@@ -185,7 +185,7 @@ import GlassNav from '../../components/GlassNav.astro';
     </section>
   )}
 
-  <footer class="blg__foot mono">&copy; 2026 ORL Media &mdash; Answer engine optimization for every company AI talks about</footer>
+  <footer class="blg__foot mono">&copy; 2026 Mathyra &mdash; Answer engine optimization for every company AI talks about</footer>
 </main>
 
 <script>

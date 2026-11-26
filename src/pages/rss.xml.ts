@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { SITE, SITE_NAME } from '../lib/schema';
 
 /* ─────────────────────────────────────────────────────────────
-   RSS 2.0 feed for The ORL Journal.
+   RSS 2.0 feed for The Mathyra Journal.
 
    Why hand-rolled rather than @astrojs/rss: the feed is ~20 lines
    of XML and adding a dependency to generate it is not a trade
@@ -46,7 +46,7 @@ export const GET: APIRoute = async () => {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>The ORL Journal — ${esc(SITE_NAME)}</title>
+    <title>The Mathyra Journal — ${esc(SITE_NAME)}</title>
     <link>${SITE}/resources/</link>
     <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />
     <description>Field notes on AI search visibility, conversation demand, brand trust and AI-channel attribution.</description>

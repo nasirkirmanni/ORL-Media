@@ -26,7 +26,7 @@ The volume-based GTM engine was built in an era when reaching the 95% was cheap 
 
 The correction isn't better copy, tighter segments, or more AI-generated sequences. It is a missing architectural layer: a system that continuously detects **when** accounts enter buying windows, rather than a database that describes **who** they are. Firmographics are a static description of a market. Buying windows are a live state.
 
-This piece has two halves. The first establishes — with data, not assertion — why the traditional engine broke and why the standard fixes are treating symptoms. The second describes the layer that's missing, why existing intent platforms only partially fill it, and how ORL Signals is built to close the gap.
+This piece has two halves. The first establishes — with data, not assertion — why the traditional engine broke and why the standard fixes are treating symptoms. The second describes the layer that's missing, why existing intent platforms only partially fill it, and how Mathyra Signals is built to close the gap.
 
 <div class="stat-row" data-reveal>
   <div class="stat"><span class="stat__n" data-count="1.2" data-suffix="%">1.2%</span><span class="stat__l">Cold email response rate, 2026</span></div>
@@ -363,20 +363,20 @@ Notice these are **decision questions, not data questions.** The failure mode of
 
 ## Part III — The infrastructure
 
-### 10. Introducing ORL Signals
+### 10. Introducing Mathyra Signals
 
-**ORL Signals is buying window intelligence infrastructure for B2B SaaS revenue teams.**
+**Mathyra Signals is buying window intelligence infrastructure for B2B SaaS revenue teams.**
 
 It is not a lead list, an outbound tool, a CRM add-on, or a campaign. It's a system that runs continuously inside a client's revenue operation, monitoring their defined market and answering one question with evidence, every week:
 
 > **Which companies in your ICP are entering a buying window right now — and why?**
 
-The distinction from conventional intent tooling isn't the volume of data collected. It's the object being produced. Most platforms collect signals and hand you signals. **ORL Signals transforms scattered organizational changes into buying intelligence** — converging evidence about which accounts are structurally ready to buy, delivered with the reasoning attached, into the systems your team already works in.
+The distinction from conventional intent tooling isn't the volume of data collected. It's the object being produced. Most platforms collect signals and hand you signals. **Mathyra Signals transforms scattered organizational changes into buying intelligence** — converging evidence about which accounts are structurally ready to buy, delivered with the reasoning attached, into the systems your team already works in.
 
 The design philosophy is a single sentence: **we are building a decision system, not a data product.** Every architectural choice below follows from that.
 
 <figure class="fig fig--wide" data-reveal>
-<svg viewBox="0 0 760 420" role="img" aria-label="Architecture diagram of the ORL Signals pipeline showing eleven stages from ICP definition through continuous improvement, with a feedback loop returning to the analysis layer.">
+<svg viewBox="0 0 760 420" role="img" aria-label="Architecture diagram of the Mathyra Signals pipeline showing eleven stages from ICP definition through continuous improvement, with a feedback loop returning to the analysis layer.">
   <defs>
     <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#a5824c"/></marker>
   </defs>
@@ -406,10 +406,10 @@ The design philosophy is a single sentence: **we are building a decision system,
   <text x="380" y="370" text-anchor="middle" font-size="11.5" font-family="ui-monospace,monospace" fill="#6e6759">HUMAN LAYER &mdash; strategist review across stages 6 through 9</text>
   <text x="380" y="387" text-anchor="middle" font-size="11" font-family="ui-monospace,monospace" fill="#8a8578">software scores the account; a person turns the score into a conversation</text>
 </svg>
-<figcaption class="fig__cap"><strong>ORL Signals architecture.</strong> Eleven stages, one loop. The dashed return path is the component most intent platforms omit — and the reason accuracy compounds rather than plateaus.</figcaption>
+<figcaption class="fig__cap"><strong>Mathyra Signals architecture.</strong> Eleven stages, one loop. The dashed return path is the component most intent platforms omit — and the reason accuracy compounds rather than plateaus.</figcaption>
 </figure>
 
-### 11. How ORL Signals works, stage by stage
+### 11. How Mathyra Signals works, stage by stage
 
 #### Stage 1 — Define the ICP
 
@@ -417,7 +417,7 @@ Every detection system is bounded by the market it is told to watch, so this sta
 
 This is deliberately not the standard firmographic exercise. A conventional ICP describes attributes: industry, headcount, geography, funding stage, tech stack. Necessary, but static — it tells us who to watch, never when to act.
 
-The ORL definition adds a second dimension: **what changes inside this kind of company immediately before they buy.** We work backward from the client's actual closed-won history. What was true at those accounts sixty days before the first conversation? What role had just been hired? What had just been funded, adopted, expanded, or broken?
+The Mathyra definition adds a second dimension: **what changes inside this kind of company immediately before they buy.** We work backward from the client's actual closed-won history. What was true at those accounts sixty days before the first conversation? What role had just been hired? What had just been funded, adopted, expanded, or broken?
 
 The output is not a list of attributes. It is a **trigger hypothesis** — a documented, testable model of what causes companies in this market to enter a buying window. Everything downstream is instrumentation against that hypothesis, and stage 4 of the deployment process (backtesting) exists to falsify it before anyone relies on it.
 
@@ -427,7 +427,7 @@ Continuously is the operative word, and it is where this diverges from how most 
 
 Market research at most companies is periodic: a quarterly ICP review, an annual segmentation study, an ad-hoc list build before a campaign. Buying windows don't respect quarterly cadences. A window that opens in week three of a quarter and closes in week nine is invisible to a system that looks twice a year.
 
-ORL Signals monitors the defined market on an ongoing basis — the full addressable set, not a sampled subset — because the value of detection decays with latency. A window identified four weeks after it opened has already surrendered most of its advantage to whoever saw it first.
+Mathyra Signals monitors the defined market on an ongoing basis — the full addressable set, not a sampled subset — because the value of detection decays with latency. A window identified four weeks after it opened has already surrendered most of its advantage to whoever saw it first.
 
 #### Stage 3 — Collect buying signals
 
@@ -498,7 +498,7 @@ The strategic point is worth stating plainly, because it's easy to mistake this 
 
 Infrastructure that requires a new habit dies within a month. This is an adoption law, not a preference, and it has killed more intent deployments than model inaccuracy ever has.
 
-ORL Signals is delivered where sales already works:
+Mathyra Signals is delivered where sales already works:
 
 - **Pushed into HubSpot or Salesforce** as a scored field or a generated task — not a separate login.
 - **Delivered as a daily or weekly digest** inside Slack or Teams, where the team already reads.
@@ -536,7 +536,7 @@ This is a deliberate architectural position, not a services upsell. Software can
 
 <div class="cmp" data-reveal>
 
-| | Traditional intent platform | ORL Signals |
+| | Traditional intent platform | Mathyra Signals |
 | --- | --- | --- |
 | **Primary object** | Isolated events | Convergent buying windows |
 | **Output** | A score | A claim with evidence and a timestamp |
@@ -553,13 +553,13 @@ This is a deliberate architectural position, not a services upsell. Software can
 
 ### 13. Why this is infrastructure, not a campaign
 
-The distinction between infrastructure and campaign is not positioning language. It's a structural difference in how value behaves over time, and it's the clearest way to explain why ORL is not an agency.
+The distinction between infrastructure and campaign is not positioning language. It's a structural difference in how value behaves over time, and it's the clearest way to explain why Mathyra is not an agency.
 
 **Campaign economics.** Most agencies sell activity: more emails, more content, more ads, more campaigns. The defining property is that **when the activity stops, the results stop.** A client spends $50K, receives leads for a period, stops spending, and returns to baseline. Nothing was accumulated. The relationship is a rental agreement on someone else's execution capacity, and the client's dependency deepens over time rather than resolving.
 
 **Infrastructure economics.** A system installed into a revenue operation keeps answering questions after installation. It doesn't produce a campaign; it produces the intelligence that makes every subsequent campaign, hire, and dollar better-aimed. Its accuracy improves as it accumulates outcome data. **The asset appreciates rather than depreciating on a monthly cycle.**
 
-ORL Signals is built to answer the same set of questions a revenue team faces every week, permanently:
+Mathyra Signals is built to answer the same set of questions a revenue team faces every week, permanently:
 
 - Which companies should Sales contact this week?
 - Which industries are showing rising buying activity, and which are cooling?
@@ -568,7 +568,7 @@ ORL Signals is built to answer the same set of questions a revenue team faces ev
 
 Every future campaign gets sharper because the underlying intelligence gets sharper, quarter over quarter.
 
-This is why the correct category for ORL is **GTM infrastructure company**, not agency. Agencies run campaigns on behalf of clients. **We install systems that clients operate.** The distinction shows up concretely in the deliverable: an agency's output is work performed; ours is a capability that persists whether or not we perform work in a given week.
+This is why the correct category for Mathyra is **GTM infrastructure company**, not agency. Agencies run campaigns on behalf of clients. **We install systems that clients operate.** The distinction shows up concretely in the deliverable: an agency's output is work performed; ours is a capability that persists whether or not we perform work in a given week.
 
 It also implies a different standard of accountability. A campaign is judged on activity delivered. Infrastructure is judged on whether the decisions it informs were better than the decisions made without it — which is a harder standard, measurable against pipeline quality, cycle length, and CAC payback rather than impressions and MQLs. That's the standard this system should be held to.
 
@@ -607,10 +607,10 @@ That's the infrastructure we build. That's the system we install.
 <div class="finale" data-reveal>
 <p class="finale__k">Before you commit to it</p>
 <h2 class="finale__t">See how many buying windows exist inside your market today.</h2>
-<p class="finale__s">We'll run an ORL Signals Buying Window Assessment against your last twelve months of closed-won deals — free — and show you exactly which of those accounts would have been flagged before they ever became opportunities. If the model can't find the deals you already closed, it has no business predicting your next ones. You'll see that either way.</p>
+<p class="finale__s">We'll run a Mathyra Signals Buying Window Assessment against your last twelve months of closed-won deals — free — and show you exactly which of those accounts would have been flagged before they ever became opportunities. If the model can't find the deals you already closed, it has no business predicting your next ones. You'll see that either way.</p>
 <p class="finale__s"><strong>What you get:</strong> a backtest against your closed-won history, a map of buying windows currently open in your defined market, and the trigger hypothesis that explains what actually causes companies in your category to buy.</p>
 <a class="finale__btn" href="/book">Book a Buying Window Assessment &rarr;</a>
-<p class="finale__f">ORL installs infrastructure, not campaigns.</p>
+<p class="finale__f">Mathyra installs infrastructure, not campaigns.</p>
 </div>
 
 ---

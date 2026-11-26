@@ -1,8 +1,8 @@
-# ORL Media
+# Mathyra
 
-> Answer engine optimization for every company AI talks about. ORL Media installs four systems — answer visibility, conversation-demand intelligence, brand trust & citations, and AI-channel analytics — on one shared metrics layer, then hands them over. Clients own what gets installed and keep running it after the engagement ends.
+> Answer engine optimization for every company AI talks about. Mathyra installs four systems — answer visibility, conversation-demand intelligence, brand trust & citations, and AI-channel analytics — on one shared metrics layer, then hands them over. Clients own what gets installed and keep running it after the engagement ends.
 
-ORL Media works with companies in any category buyers research with AI — software, e-commerce, healthcare, finance, property, professional services, consumer brands. Each system is accountable to exactly one number, and all four report into a single Metrics layer that is bundled into every engagement and never sold separately.
+Mathyra works with companies in any category buyers research with AI — software, e-commerce, healthcare, finance, property, professional services, consumer brands. Each system is accountable to exactly one number, and all four report into a single Metrics layer that is bundled into every engagement and never sold separately.
 
 The four systems:
 
@@ -15,11 +15,11 @@ Every engagement starts with the AI Visibility Audit: fixed scope, 10 business d
 
 ## Core pages
 
-- [Home](https://www.mathyra.com/): What ORL Media installs and the problems each system solves.
+- [Home](https://www.mathyra.com/): What Mathyra installs and the problems each system solves.
 - [The Answer Engine](https://www.mathyra.com/engine/): All four systems, the Metrics layer, and how they run together.
 - [AI Visibility Audit](https://www.mathyra.com/audit/): The fixed-scope 10-day entry point to every engagement.
 - [Results](https://www.mathyra.com/results/): Outcomes and evidence.
-- [About](https://www.mathyra.com/about/): Who ORL Media is and how it operates.
+- [About](https://www.mathyra.com/about/): Who Mathyra is and how it operates.
 - [Book a call](https://www.mathyra.com/book/): Scoping conversation and pricing.
 - [Pricing summary](https://www.mathyra.com/pricing.md): Machine-readable pricing overview.
 
@@ -32,7 +32,7 @@ Every engagement starts with the AI Visibility Audit: fixed scope, 10 business d
 
 ## Writing
 
-- [The ORL Journal](https://www.mathyra.com/resources/): Index of all articles.
+- [The Mathyra Journal](https://www.mathyra.com/resources/): Index of all articles.
 - [Buying windows: the missing layer in modern GTM](https://www.mathyra.com/resources/buying-windows/): How AI conversations form the shortlist.
 - [If AI doesn't cite you, you don't exist](https://www.mathyra.com/resources/ai-search-invisible/): How AI shortlists get formed.
 - [Share of Answer: the visibility metric that replaced rankings](https://www.mathyra.com/resources/share-of-answer/): Instrumenting AI visibility.

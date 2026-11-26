@@ -57,6 +57,6 @@ One layer deeper: buyers **validate AI output with peers and review sites** befo
 
 The metric that matters is **Share of Answer**: the percentage of high-intent category questions where AI names or cites your brand. It's measurable, benchmarkable, and it moves when you work the levers above.
 
-This is the job of ORL's Visibility Engine — track how AI answers your category's buying questions, compare your Share of Answer against competitors, and run the improvement loop monthly. One client went from 34% to 61% in a quarter. Not magic; instrumentation.
+This is the job of Mathyra's Visibility Engine — track how AI answers your category's buying questions, compare your Share of Answer against competitors, and run the improvement loop monthly. One client went from 34% to 61% in a quarter. Not magic; instrumentation.
 
 The question is no longer whether buyers ask AI about your category. They already do. The only question is whether the answer includes you.

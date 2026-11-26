@@ -43,4 +43,4 @@ The economics are lopsided. Saving that $48K account costs a few hours of senior
 
 A health system tuned for risk also catches the happy inverse: usage up 60%, seats filling, a second team adopting. Those accounts are your expansion motion — detected by the same infrastructure, on the same alerts, with a different playbook attached.
 
-This is the design behind ORL's Retention Engine: product, support, and CRM signals wired into one account-health layer, with churn-risk and expansion alerts that arrive while there's still time to act. The system doesn't make the save. It makes the save *possible* — ninety days earlier than your renewal calendar would.
+This is the design behind Mathyra's Retention Engine: product, support, and CRM signals wired into one account-health layer, with churn-risk and expansion alerts that arrive while there's still time to act. The system doesn't make the save. It makes the save *possible* — ninety days earlier than your renewal calendar would.

@@ -745,7 +745,7 @@ html.hero-locked { padding-right: var(--sbw, 0px); }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   SECTION 3 — THE ORL GROWTH ENGINE
+   SECTION 3 — THE MATHYRA GROWTH ENGINE
    Warm editorial canvas + floating product-UI cards.
    Defaults = fully visible (no-JS / reduced-motion fallback).
    ═══════════════════════════════════════════════════════════ */
@@ -2936,7 +2936,7 @@ html.stack-measure .mlayer { padding-top: 3rem; padding-bottom: 2.5rem; }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   WHY ORL MEDIA — the stop-paying experiment
+   WHY MATHYRA — the stop-paying experiment
    Ivory editorial section between the dark Metrics layer and the
    Journal. Centerpiece is a simulation, not a claims table: flip
    the switch, end the retainer at month 12, watch the two models
@@ -3167,7 +3167,7 @@ html.stack-measure .mlayer { padding-top: 3rem; padding-bottom: 2.5rem; }
   padding-top: 4.5rem;       /* clearance under the floating island nav */
 }
 /* ══════════ PINNED SCENE + WORDMARK PASS ══════════
-   The scene holds at the top of the viewport while ORL MEDIA rises through it;
+   The scene holds at the top of the viewport while MATHYRA rises through it;
    the page resumes once the wordmark clears. Gated on a measured fit rather
    than a breakpoint — `top:0` sticky grabs the section the instant its top hits
    the ceiling, so a scene taller than the viewport would sit with its lower
@@ -4021,7 +4021,7 @@ html:not(.s3dpin-on) .s3dmark { display: none; }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   THE ORL JOURNAL — homepage Insights teaser + /blog pages
+   THE MATHYRA JOURNAL — homepage Insights teaser + /blog pages
    Same ivory editorial language as the rest of the site.
    ═══════════════════════════════════════════════════════════ */
 body.blg-body { min-height: 100dvh; background: #f6f2ea; color: #1f1d19; }
@@ -4699,7 +4699,7 @@ html.navmenu-lock { padding-right: var(--navmenu-sbw, 0px); }
 
 /* ═══════════════════════════════════════════════════════════
    BOOK A CALL — /book
-   Editorial left column + booking card. ORL ivory system:
+   Editorial left column + booking card. Mathyra ivory system:
    visible labels, blur validation, calendar + slots, confirm.
    ═══════════════════════════════════════════════════════════ */
 .bk { max-width: 74rem; margin: 0 auto; padding: 3.5rem 1.5rem 0; }

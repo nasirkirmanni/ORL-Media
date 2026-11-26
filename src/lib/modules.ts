@@ -55,12 +55,12 @@ export const MODULES: Record<string, Module> = {
   visibility: {
     num: '01', name: 'Visibility', accent: '#8a5320', accentDark: '#c49a5e', accentText: '#8a5320',
     pos: 'Get discovered.',
-    seoTitle: 'AI Search Visibility & Answer Engine Optimization | ORL',
+    seoTitle: 'AI Search Visibility & Answer Engine Optimization | Mathyra',
     seoDescription:
-      'Buyers ask AI before they search your name. ORL Visibility maps your category’s buying questions, engineers the answers, and tracks Share of Answer monthly.',
+      'Buyers ask AI before they search your name. Mathyra Visibility maps your category’s buying questions, engineers the answers, and tracks Share of Answer monthly.',
     sub: 'Buyers now ask AI before they ever search your name. Visibility is the system that puts you inside the answer — and keeps you there.',
     answer:
-      'ORL Visibility is an answer engine optimization system for any company buyers research with AI. It maps the 100+ real buying questions asked in your category, scores how four AI engines answer each one today, then engineers the content, entity and citation layers that get you cited. Progress is tracked monthly as Share of Answer against three competitors.',
+      'Mathyra Visibility is an answer engine optimization system for any company buyers research with AI. It maps the 100+ real buying questions asked in your category, scores how four AI engines answer each one today, then engineers the content, entity and citation layers that get you cited. Progress is tracked monthly as Share of Answer against three competitors.',
     faq: [
       {
         q: 'What is answer engine optimization (AEO)?',
@@ -134,12 +134,12 @@ export const MODULES: Record<string, Module> = {
   demand: {
     num: '02', name: 'Demand Intelligence', accent: '#c98b32', accentDark: '#d9a45c', accentText: '#9a6417',
     pos: 'Read the demand.',
-    seoTitle: 'AI Conversation Demand & Prompt Intelligence | ORL Media',
+    seoTitle: 'AI Conversation Demand & Prompt Intelligence | Mathyra',
     seoDescription:
-      'Your buyers ask AI thousands of questions a month. ORL Demand Intelligence tracks what they ask, how phrasings shift, and which questions you can win next.',
+      'Your buyers ask AI thousands of questions a month. Mathyra Demand Intelligence tracks what they ask, how phrasings shift, and which questions you can win next.',
     sub: 'Search volume told you what people typed. Demand Intelligence is the system that tells you what your buyers actually ask AI — and which questions are yours to win.',
     answer:
-      'ORL Demand Intelligence is a conversation-demand system for any company buyers research with AI. Buyers ask assistants longer, more decisive questions than they ever typed into search — about risk, timing and comparisons — and no keyword tool records them. Demand Intelligence maps that question space, tracks how phrasings rise and fall monthly, and flags the questions where a specific, well-sourced answer can win.',
+      'Mathyra Demand Intelligence is a conversation-demand system for any company buyers research with AI. Buyers ask assistants longer, more decisive questions than they ever typed into search — about risk, timing and comparisons — and no keyword tool records them. Demand Intelligence maps that question space, tracks how phrasings rise and fall monthly, and flags the questions where a specific, well-sourced answer can win.',
     faq: [
       {
         q: 'Why isn’t search volume enough anymore?',
@@ -213,12 +213,12 @@ export const MODULES: Record<string, Module> = {
   trust: {
     num: '03', name: 'Trust & Citations', accent: '#3e8e5a', accentDark: '#6fbb90', accentText: '#2f7d4c',
     pos: 'Be worth citing.',
-    seoTitle: 'AI Answer Accuracy, Citations & Brand Trust | ORL Media',
+    seoTitle: 'AI Answer Accuracy, Citations & Brand Trust | Mathyra',
     seoDescription:
-      'AI describes your brand every day — sometimes wrongly. ORL Trust monitors answer accuracy, corrects the record, and builds the citations engines rely on.',
+      'AI describes your brand every day — sometimes wrongly. Mathyra Trust monitors answer accuracy, corrects the record, and builds the citations engines rely on.',
     sub: 'AI systems describe your brand to buyers every day, whether you look or not. Trust is the system that keeps that description accurate — and worth repeating.',
     answer:
-      'ORL Trust & Citations is an answer-accuracy and corroboration system for any company AI talks about. Engines repeat what independent sources let them verify: when your facts are stale, contradictory or absent, answers hedge or recommend someone else. Trust monitors what every major engine says about you, traces each error to its source, corrects the record, and builds the third-party citation surface that makes engines confident naming you.',
+      'Mathyra Trust & Citations is an answer-accuracy and corroboration system for any company AI talks about. Engines repeat what independent sources let them verify: when your facts are stale, contradictory or absent, answers hedge or recommend someone else. Trust monitors what every major engine says about you, traces each error to its source, corrects the record, and builds the third-party citation surface that makes engines confident naming you.',
     faq: [
       {
         q: 'AI is saying something wrong about us. Can it be fixed?',
@@ -292,12 +292,12 @@ export const MODULES: Record<string, Module> = {
   analytics: {
     num: '04', name: 'AEO Analytics', accent: '#2b7f86', accentDark: '#64b4bb', accentText: '#1f6b72',
     pos: 'Prove the revenue.',
-    seoTitle: 'AI Traffic Attribution & AEO Analytics | ORL Media',
+    seoTitle: 'AI Traffic Attribution & AEO Analytics | Mathyra',
     seoDescription:
-      'AI-referred visitors already convert on your site — mostly unattributed. ORL Analytics instruments the AI channel and reports it like the channel it is.',
+      'AI-referred visitors already convert on your site — mostly unattributed. Mathyra Analytics instruments the AI channel and reports it like the channel it is.',
     sub: 'Buyers arrive pre-convinced by an answer you never see, and your dashboard files them under “direct.” Analytics is the system that makes the AI channel measurable.',
     answer:
-      'ORL AEO Analytics is an attribution and reporting system for the AI channel. Buyers who reach you through an AI recommendation arrive later, better-informed and closer to a decision — and standard analytics files most of them under direct or organic. Analytics instruments AI-referred sessions and agent traffic, ties them to enquiries and revenue, and reports Share of Answer alongside the pipeline it produced.',
+      'Mathyra AEO Analytics is an attribution and reporting system for the AI channel. Buyers who reach you through an AI recommendation arrive later, better-informed and closer to a decision — and standard analytics files most of them under direct or organic. Analytics instruments AI-referred sessions and agent traffic, ties them to enquiries and revenue, and reports Share of Answer alongside the pipeline it produced.',
     faq: [
       {
         q: 'Why does AI traffic show up as “direct”?',
