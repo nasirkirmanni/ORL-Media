@@ -4081,7 +4081,7 @@ body.blg-body .mono {
   align-items: center;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 300;
-  font-size: 1.6rem;
+  font-size: 0.96rem;
   letter-spacing: 0.06em;
   line-height: 1;
   text-decoration: none;
@@ -4160,7 +4160,7 @@ body.blg-body .mono {
     gap: 0.5rem;
     padding: 0.5rem 0.6rem;
   }
-  .sitenav--page .sitenav__brand { font-size: 1.35rem; }
+  .sitenav--page .sitenav__brand { font-size: 0.81rem; }
   .sitenav--page .sitenav__pill { padding: 0.6rem 1.05rem; font-size: 0.82rem; }
   /* lighter glass on phones — full blur+saturate over scrolling content is a
      GPU cost low-end devices feel; the pill still reads as glass */
