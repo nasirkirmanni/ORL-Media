@@ -79,15 +79,13 @@ const prune = (node: any): any => {
 const FOUNDER_NAME = 'TODO — Founder Full Name';
 export const FOUNDER_READY = !FOUNDER_NAME.includes('TODO');
 
-/* ⚠ TODO(brand) — THE ARTWORK STILL READS "ORL".
-
-   orl-mark-512.png was drawn 2026-07-22, before the 2026-11 rename, and the
-   favicon set at the site root is the same mark. The caption below is
-   SITE_NAME, so until these files are redrawn this node hands engines a logo
-   whose pixels contradict its own label. Replace the PNGs in place — one
-   mark, one file, so the icon Google shows beside a result and the logo it
-   reads from this graph cannot drift apart. */
-const LOGO_PATH: string | null = '/logos/orl-mark-512.png';
+/* The Mathyra monogram, cut 2026-11-26 to replace the ORL wordmark the rename
+   retired: a single M in Cormorant Garamond 400 — the nav's own face, and the
+   weight whose stem measures 0.117 of cap height, the same as the mark it
+   succeeds. Same artwork as the favicon set at the site root — one mark, one
+   file, so the icon Google shows beside a result and the logo it reads from
+   this graph cannot drift apart. */
+const LOGO_PATH: string | null = '/logos/mathyra-mark-512.png';
 const LOGO_SIZE = { width: 512, height: 512 };
 const LOGO = LOGO_PATH
   ? {
