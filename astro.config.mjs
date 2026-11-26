@@ -96,7 +96,7 @@ let stamped = 0;
 const unstamped = [];
 
 export default defineConfig({
-  site: 'https://www.orlmedia.agency',
+  site: 'https://www.mathyra.com',
   /* 2026-07 reposition: the three renamed system routes, and the blog's
      move to /resources (the Resources Hub). The old URLs are live and
      indexed, so they must keep resolving. */

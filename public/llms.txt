@@ -15,30 +15,30 @@ Every engagement starts with the AI Visibility Audit: fixed scope, 10 business d
 
 ## Core pages
 
-- [Home](https://www.orlmedia.agency/): What ORL Media installs and the problems each system solves.
-- [The Answer Engine](https://www.orlmedia.agency/engine/): All four systems, the Metrics layer, and how they run together.
-- [AI Visibility Audit](https://www.orlmedia.agency/audit/): The fixed-scope 10-day entry point to every engagement.
-- [Results](https://www.orlmedia.agency/results/): Outcomes and evidence.
-- [About](https://www.orlmedia.agency/about/): Who ORL Media is and how it operates.
-- [Book a call](https://www.orlmedia.agency/book/): Scoping conversation and pricing.
-- [Pricing summary](https://www.orlmedia.agency/pricing.md): Machine-readable pricing overview.
+- [Home](https://www.mathyra.com/): What ORL Media installs and the problems each system solves.
+- [The Answer Engine](https://www.mathyra.com/engine/): All four systems, the Metrics layer, and how they run together.
+- [AI Visibility Audit](https://www.mathyra.com/audit/): The fixed-scope 10-day entry point to every engagement.
+- [Results](https://www.mathyra.com/results/): Outcomes and evidence.
+- [About](https://www.mathyra.com/about/): Who ORL Media is and how it operates.
+- [Book a call](https://www.mathyra.com/book/): Scoping conversation and pricing.
+- [Pricing summary](https://www.mathyra.com/pricing.md): Machine-readable pricing overview.
 
 ## Systems
 
-- [Visibility](https://www.orlmedia.agency/engine/visibility/): Answer engine optimization; Share of Answer.
-- [Demand Intelligence](https://www.orlmedia.agency/engine/demand/): Conversation demand; winnable questions.
-- [Trust & Citations](https://www.orlmedia.agency/engine/trust/): Answer accuracy and citations.
-- [AEO Analytics](https://www.orlmedia.agency/engine/analytics/): AI-channel attribution; AI-attributed pipeline.
+- [Visibility](https://www.mathyra.com/engine/visibility/): Answer engine optimization; Share of Answer.
+- [Demand Intelligence](https://www.mathyra.com/engine/demand/): Conversation demand; winnable questions.
+- [Trust & Citations](https://www.mathyra.com/engine/trust/): Answer accuracy and citations.
+- [AEO Analytics](https://www.mathyra.com/engine/analytics/): AI-channel attribution; AI-attributed pipeline.
 
 ## Writing
 
-- [The ORL Journal](https://www.orlmedia.agency/resources/): Index of all articles.
-- [Buying windows: the missing layer in modern GTM](https://www.orlmedia.agency/resources/buying-windows/): How AI conversations form the shortlist.
-- [If AI doesn't cite you, you don't exist](https://www.orlmedia.agency/resources/ai-search-invisible/): How AI shortlists get formed.
-- [Share of Answer: the visibility metric that replaced rankings](https://www.orlmedia.agency/resources/share-of-answer/): Instrumenting AI visibility.
+- [The ORL Journal](https://www.mathyra.com/resources/): Index of all articles.
+- [Buying windows: the missing layer in modern GTM](https://www.mathyra.com/resources/buying-windows/): How AI conversations form the shortlist.
+- [If AI doesn't cite you, you don't exist](https://www.mathyra.com/resources/ai-search-invisible/): How AI shortlists get formed.
+- [Share of Answer: the visibility metric that replaced rankings](https://www.mathyra.com/resources/share-of-answer/): Instrumenting AI visibility.
 
 ## Notes
 
-- Contact and scoping happen at https://www.orlmedia.agency/book/
-- Sitemap: https://www.orlmedia.agency/sitemap-index.xml
-- All crawlers, including AI crawlers, are permitted. See https://www.orlmedia.agency/robots.txt
+- Contact and scoping happen at https://www.mathyra.com/book/
+- Sitemap: https://www.mathyra.com/sitemap-index.xml
+- All crawlers, including AI crawlers, are permitted. See https://www.mathyra.com/robots.txt

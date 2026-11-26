@@ -90,5 +90,5 @@ TODO — confirm these may be published as pricing. Taken verbatim from the "Mon
 
 Pricing is given directly on the scoping call, not gated behind a sequence.
 
-- Book: https://www.orlmedia.agency/book/
-- Start with the Audit: https://www.orlmedia.agency/audit/
+- Book: https://www.mathyra.com/book/
+- Start with the Audit: https://www.mathyra.com/audit/

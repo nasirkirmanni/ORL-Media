@@ -7,7 +7,7 @@
    lying to crawlers.
    ───────────────────────────────────────────────────────────── */
 
-export const SITE = 'https://www.orlmedia.agency';
+export const SITE = 'https://www.mathyra.com';
 export const SITE_NAME = 'ORL Media';
 
 const abs = (path: string) => new URL(path, SITE).href;
@@ -174,7 +174,7 @@ export const organization = () => ({
     '@type': 'ContactPoint',
     contactType: 'sales',
     // TODO(orl): real monitored sales inbox.
-    email: 'TODO@orlmedia.agency',
+    email: 'TODO@mathyra.com',
     url: abs('/book/'),
     availableLanguage: ['en'],
   },

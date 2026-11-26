@@ -4,9 +4,9 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.orlmedia.agency/sitemap-index.xml
+Sitemap: https://www.mathyra.com/sitemap-index.xml
 
 # Machine-readable context for AI systems and agents.
 # Non-standard directives; ignored by crawlers that don't read them.
-# https://www.orlmedia.agency/llms.txt
-# https://www.orlmedia.agency/pricing.md
+# https://www.mathyra.com/llms.txt
+# https://www.mathyra.com/pricing.md
